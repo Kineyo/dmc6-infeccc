@@ -1,0 +1,194 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/dmc6_core_system.gd" id="1_core"]
+[ext_resource type="FontFile" path="res://assets/fonts/BebasNeue-Regular.ttf" id="2_font"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_core")
+system_mode = 0
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.05, 0.08, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuLayout" type="VBoxContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/MenuLayout"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 64
+text = "DMC6: LA CASA DE LOS LOCOS"
+horizontal_alignment = 1
+
+[node name="MainButtonsBox" type="VBoxContainer" parent="CenterContainer/MenuLayout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BtnNewGame" type="Button" parent="CenterContainer/MenuLayout/MainButtonsBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Nueva Partida"
+
+[node name="BtnContinue" type="Button" parent="CenterContainer/MenuLayout/MainButtonsBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Continuar"
+
+[node name="BtnOptions" type="Button" parent="CenterContainer/MenuLayout/MainButtonsBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Opciones"
+
+[node name="BtnCredits" type="Button" parent="CenterContainer/MenuLayout/MainButtonsBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Créditos"
+
+[node name="BtnQuit" type="Button" parent="CenterContainer/MenuLayout/MainButtonsBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Salir"
+
+[node name="OptionsPanel" type="PanelContainer" parent="CenterContainer/MenuLayout"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="OptionsVBox" type="VBoxContainer" parent="CenterContainer/MenuLayout/OptionsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="OptionsTitle" type="Label" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsVBox"]
+layout_mode = 2
+text = "Opciones"
+horizontal_alignment = 1
+
+[node name="MasterLabel" type="Label" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsVBox"]
+layout_mode = 2
+text = "Volumen General"
+
+[node name="MasterVolumeSlider" type="HSlider" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MusicLabel" type="Label" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsVBox"]
+layout_mode = 2
+text = "Música"
+
+[node name="MusicVolumeSlider" type="HSlider" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="SFXLabel" type="Label" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsVBox"]
+layout_mode = 2
+text = "Efectos (SFX)"
+
+[node name="SFXVolumeSlider" type="HSlider" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.9
+
+[node name="FullscreenCheck" type="CheckButton" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Pantalla completa"
+
+[node name="VsyncCheck" type="CheckButton" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "V-Sync"
+
+[node name="BtnBackOptions" type="Button" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Volver"
+
+[node name="CreditsPanel" type="PanelContainer" parent="CenterContainer/MenuLayout"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="CreditsVBox" type="VBoxContainer" parent="CenterContainer/MenuLayout/CreditsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CreditsTitle" type="Label" parent="CenterContainer/MenuLayout/CreditsPanel/CreditsVBox"]
+layout_mode = 2
+text = "Créditos"
+horizontal_alignment = 1
+
+[node name="CreditsText" type="Label" parent="CenterContainer/MenuLayout/CreditsPanel/CreditsVBox"]
+layout_mode = 2
+text = "DMC6: La Casa de los Locos
+Desarrollado con Godot 4.6"
+horizontal_alignment = 1
+
+[node name="BtnBackCredits" type="Button" parent="CenterContainer/MenuLayout/CreditsPanel/CreditsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Volver"
+
+[node name="LoadingOverlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.85)
+
+[node name="LoadingCenter" type="CenterContainer" parent="LoadingOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LoadingVBox" type="VBoxContainer" parent="LoadingOverlay/LoadingCenter"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LoadingLabel" type="Label" parent="LoadingOverlay/LoadingCenter/LoadingVBox"]
+layout_mode = 2
+text = "Cargando..."
+horizontal_alignment = 1
+
+[node name="LoadingBar" type="ProgressBar" parent="LoadingOverlay/LoadingCenter/LoadingVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 24)
+layout_mode = 2

@@ -1,6 +1,3 @@
-Aquí tienes el código completo en un **solo archivo** (`dmc6_core_system.gd`), listo para copiar, pegar, guardar y subir a GitHub:
-
-```gdscript
 class_name DMC6CoreSystem
 extends Node
 
@@ -520,5 +517,3 @@ func _update_visual_rotation(delta: float) -> void:
 	if look_dir.length_squared() > 0.01:
 		var target_angle := atan2(-look_dir.x, -look_dir.z)
 		_visual_mesh.rotation.y = lerp_angle(_visual_mesh.rotation.y, target_angle, rotation_speed * delta)
-
-```
