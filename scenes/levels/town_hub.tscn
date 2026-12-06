@@ -1,0 +1,504 @@
+[gd_scene load_steps=45 format=3]
+
+[ext_resource type="Environment" path="res://assets/environments/ps3_town_fog.tres" id="1_env"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hub_ui.tscn" id="3_hub_ui"]
+[ext_resource type="Script" path="res://scripts/npc_interactable.gd" id="4_npc"]
+[ext_resource type="PackedScene" path="res://assets/models/environments/convent_church.glb" id="5_convent"]
+[ext_resource type="PackedScene" path="res://assets/models/environments/coastal_houses.glb" id="6_houses"]
+[ext_resource type="PackedScene" path="res://assets/models/environments/coastal_pier_lighthouse.glb" id="7_pier"]
+[ext_resource type="PackedScene" path="res://assets/models/environments/quest_board.glb" id="8_quest_board"]
+[ext_resource type="PackedScene" path="res://assets/models/environments/shop_stall.glb" id="9_shop_stall"]
+[ext_resource type="PackedScene" path="res://assets/models/environments/world_map_altar.glb" id="10_altar"]
+[ext_resource type="PackedScene" path="res://assets/models/environments/streetlamp.glb" id="11_lamp"]
+[ext_resource type="PackedScene" path="res://assets/models/environments/town_props.glb" id="12_props"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/priest_npc.glb" id="13_priest"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/villager_npc.glb" id="14_villager"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cobble"]
+albedo_color = Color(0.16, 0.17, 0.19, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+material = SubResource("StandardMaterial3D_cobble")
+size = Vector3(90, 1, 62)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(90, 1, 62)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plaza"]
+albedo_color = Color(0.24, 0.24, 0.27, 1)
+roughness = 0.88
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_plaza"]
+material = SubResource("StandardMaterial3D_plaza")
+top_radius = 11.5
+bottom_radius = 12.2
+height = 0.08
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sea"]
+albedo_color = Color(0.05, 0.09, 0.14, 1)
+roughness = 0.18
+metallic = 0.25
+
+[sub_resource type="BoxMesh" id="BoxMesh_sea"]
+material = SubResource("StandardMaterial3D_sea")
+size = Vector3(130, 0.5, 70)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_seawall"]
+albedo_color = Color(0.21, 0.22, 0.25, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="BoxMesh_seawall_w"]
+material = SubResource("StandardMaterial3D_seawall")
+size = Vector3(57.0, 1.6, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_seawall_w"]
+size = Vector3(57.0, 2.8, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_seawall_e"]
+material = SubResource("StandardMaterial3D_seawall")
+size = Vector3(29.0, 1.6, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_seawall_e"]
+size = Vector3(29.0, 2.8, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_convent_nave"]
+size = Vector3(10.6, 10.0, 13.0)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_convent_apse"]
+radius = 3.5
+height = 6.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_convent_steps"]
+size = Vector3(5.6, 0.9, 3.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_houses_row"]
+size = Vector3(19.4, 8.6, 8.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pier_ramp"]
+size = Vector3(3.6, 0.25, 3.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pier_deck"]
+size = Vector3(3.8, 0.3, 12.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pier_rail"]
+size = Vector3(0.3, 1.6, 12.0)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_lh_base"]
+radius = 3.7
+height = 2.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_lh_tower"]
+radius = 2.5
+height = 14.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_interact"]
+size = Vector3(4.2, 2.8, 4.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_altar_col"]
+size = Vector3(2.4, 1.6, 2.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_quest_col"]
+size = Vector3(2.4, 3.0, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_shop_col"]
+size = Vector3(3.3, 3.1, 2.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_props_col"]
+size = Vector3(2.5, 1.5, 1.7)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_lamp_col"]
+radius = 0.28
+height = 3.2
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_npc_col"]
+radius = 0.36
+height = 1.75
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ns"]
+size = Vector3(92.0, 4.0, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ew"]
+size = Vector3(1.5, 4.0, 64.0)
+
+[node name="TownHub" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("1_env")
+
+[node name="MoonDirectionalLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 20, 0)
+light_color = Color(0.68, 0.78, 0.96, 1)
+light_energy = 1.05
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -17)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape3D_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("BoxMesh_ground")
+
+[node name="PlazaPaving" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -3)
+mesh = SubResource("CylinderMesh_plaza")
+
+[node name="CoastalSea" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 49)
+mesh = SubResource("BoxMesh_sea")
+
+[node name="SeawallWest" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.4, 0.4, 14.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SeawallWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_seawall_w")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SeawallWest"]
+mesh = SubResource("BoxMesh_seawall_w")
+
+[node name="SeawallEast" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.4, 0.4, 14.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SeawallEast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_seawall_e")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SeawallEast"]
+mesh = SubResource("BoxMesh_seawall_e")
+
+[node name="ConventChurch" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
+
+[node name="Model" parent="ConventChurch" instance=ExtResource("5_convent")]
+
+[node name="ConventCollider" type="StaticBody3D" parent="ConventChurch"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="NaveShape" type="CollisionShape3D" parent="ConventChurch/ConventCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.0, -0.5)
+shape = SubResource("BoxShape3D_convent_nave")
+
+[node name="ApseShape" type="CollisionShape3D" parent="ConventChurch/ConventCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, -5.8)
+shape = SubResource("CylinderShape3D_convent_apse")
+
+[node name="StepsShape" type="CollisionShape3D" parent="ConventChurch/ConventCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 7.6)
+shape = SubResource("BoxShape3D_convent_steps")
+
+[node name="ConventRoseLight" type="OmniLight3D" parent="ConventChurch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.2, 6.4)
+light_color = Color(1.0, 0.72, 0.32, 1)
+light_energy = 2.4
+omni_range = 12.0
+
+[node name="CoastalHousesWest" type="Node3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -18, 0, -4)
+
+[node name="Model" parent="CoastalHousesWest" instance=ExtResource("6_houses")]
+
+[node name="HousesWestCollider" type="StaticBody3D" parent="CoastalHousesWest"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CoastalHousesWest/HousesWestCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 4.3, -0.35)
+shape = SubResource("BoxShape3D_houses_row")
+
+[node name="CoastalHousesEast" type="Node3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 20, 0, -7)
+
+[node name="Model" parent="CoastalHousesEast" instance=ExtResource("6_houses")]
+
+[node name="HousesEastCollider" type="StaticBody3D" parent="CoastalHousesEast"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CoastalHousesEast/HousesEastCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 4.3, -0.35)
+shape = SubResource("BoxShape3D_houses_row")
+
+[node name="CoastalPierLighthouse" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 19)
+
+[node name="Model" parent="CoastalPierLighthouse" instance=ExtResource("7_pier")]
+
+[node name="PierCollider" type="StaticBody3D" parent="CoastalPierLighthouse"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="RampShape" type="CollisionShape3D" parent="CoastalPierLighthouse/PierCollider"]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 0.78, -3.72)
+shape = SubResource("BoxShape3D_pier_ramp")
+
+[node name="DeckShape" type="CollisionShape3D" parent="CoastalPierLighthouse/PierCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.48, 3.8)
+shape = SubResource("BoxShape3D_pier_deck")
+
+[node name="RailLeftShape" type="CollisionShape3D" parent="CoastalPierLighthouse/PierCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 2.3, 3.5)
+shape = SubResource("BoxShape3D_pier_rail")
+
+[node name="RailRightShape" type="CollisionShape3D" parent="CoastalPierLighthouse/PierCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 2.3, 3.5)
+shape = SubResource("BoxShape3D_pier_rail")
+
+[node name="LighthouseBaseShape" type="CollisionShape3D" parent="CoastalPierLighthouse/PierCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 12.6)
+shape = SubResource("CylinderShape3D_lh_base")
+
+[node name="LighthouseTowerShape" type="CollisionShape3D" parent="CoastalPierLighthouse/PierCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.0, 12.6)
+shape = SubResource("CylinderShape3D_lh_tower")
+
+[node name="LighthouseBeaconLight" type="OmniLight3D" parent="CoastalPierLighthouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.5, 12.6)
+light_color = Color(1.0, 0.74, 0.28, 1)
+light_energy = 5.5
+omni_range = 30.0
+omni_attenuation = 1.1
+
+[node name="PriestConvent" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13.2)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("4_npc")
+interaction_type = 1
+display_name = "El Padre (Convento)"
+prompt_text = "[E] Hablar con El Padre"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PriestConvent"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("BoxShape3D_interact")
+
+[node name="PriestModel" parent="PriestConvent" instance=ExtResource("13_priest")]
+
+[node name="BodyCollider" type="StaticBody3D" parent="PriestConvent"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PriestConvent/BodyCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+shape = SubResource("CapsuleShape3D_npc_col")
+
+[node name="WorldMapPoint" type="Area3D" parent="."]
+transform = Transform3D(0.819152, 0, -0.573576, 0, 1, 0, 0.573576, 0, 0.819152, 8.5, 0, -5.5)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("4_npc")
+interaction_type = 2
+display_name = "Altar del Mapamundi (9 Niveles)"
+prompt_text = "[E] Abrir Mapamundi"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldMapPoint"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.4)
+shape = SubResource("BoxShape3D_interact")
+
+[node name="AltarModel" parent="WorldMapPoint" instance=ExtResource("10_altar")]
+
+[node name="AltarCollider" type="StaticBody3D" parent="WorldMapPoint"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldMapPoint/AltarCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_altar_col")
+
+[node name="AltarSigilLight" type="OmniLight3D" parent="WorldMapPoint"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0.2)
+light_color = Color(0.98, 0.56, 0.22, 1)
+light_energy = 2.2
+omni_range = 7.5
+
+[node name="QuestBoardPoint" type="Area3D" parent="."]
+transform = Transform3D(0.819152, 0, 0.573576, 0, 1, 0, -0.573576, 0, 0.819152, -8.5, 0, -5.5)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("4_npc")
+interaction_type = 3
+display_name = "Cartel de Encargos"
+prompt_text = "[E] Ver Encargos"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuestBoardPoint"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.5)
+shape = SubResource("BoxShape3D_interact")
+
+[node name="QuestBoardModel" parent="QuestBoardPoint" instance=ExtResource("8_quest_board")]
+
+[node name="QuestBoardCollider" type="StaticBody3D" parent="QuestBoardPoint"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuestBoardPoint/QuestBoardCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_quest_col")
+
+[node name="QuestBoardLight" type="OmniLight3D" parent="QuestBoardPoint"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 2.15, 0.45)
+light_color = Color(1.0, 0.72, 0.34, 1)
+light_energy = 2.0
+omni_range = 7.5
+
+[node name="ShopPoint" type="Area3D" parent="."]
+transform = Transform3D(0.422618, 0, 0.906308, 0, 1, 0, -0.906308, 0, 0.422618, -9.5, 0, 5.0)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("4_npc")
+interaction_type = 4
+display_name = "Tienda del Pueblo"
+prompt_text = "[E] Abrir Tienda"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ShopPoint"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.9)
+shape = SubResource("BoxShape3D_interact")
+
+[node name="ShopModel" parent="ShopPoint" instance=ExtResource("9_shop_stall")]
+
+[node name="ShopCollider" type="StaticBody3D" parent="ShopPoint"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ShopPoint/ShopCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+shape = SubResource("BoxShape3D_shop_col")
+
+[node name="ShopLanternLight" type="OmniLight3D" parent="ShopPoint"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 2.5, 0.9)
+light_color = Color(1.0, 0.74, 0.36, 1)
+light_energy = 2.3
+omni_range = 8.5
+
+[node name="VillagerMarta" type="Area3D" parent="."]
+transform = Transform3D(-0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, -0.707107, 6.5, 0, 5.5)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("4_npc")
+interaction_type = 0
+display_name = "Aldeana Marta"
+prompt_text = "[E] Hablar"
+dialogue_lines = PackedStringArray("Desde que llegó la secta del ex-pastor, la niebla no se disipa de la costa.", "Habla con el Padre en el Convento y usa el Altar del Mapamundi para purificar los sellos.")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VillagerMarta"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("BoxShape3D_interact")
+
+[node name="VillagerModel" parent="VillagerMarta" instance=ExtResource("14_villager")]
+
+[node name="BodyCollider" type="StaticBody3D" parent="VillagerMarta"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VillagerMarta/BodyCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+shape = SubResource("CapsuleShape3D_npc_col")
+
+[node name="StreetlampNW" type="StaticBody3D" parent="."]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -5.8, 0, -12.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="StreetlampNW" instance=ExtResource("11_lamp")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StreetlampNW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("CylinderShape3D_lamp_col")
+
+[node name="LampLight" type="OmniLight3D" parent="StreetlampNW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0.54)
+light_color = Color(1.0, 0.72, 0.34, 1)
+light_energy = 2.8
+omni_range = 11.0
+
+[node name="StreetlampNE" type="StaticBody3D" parent="."]
+transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, 5.8, 0, -12.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="StreetlampNE" instance=ExtResource("11_lamp")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StreetlampNE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("CylinderShape3D_lamp_col")
+
+[node name="LampLight" type="OmniLight3D" parent="StreetlampNE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0.54)
+light_color = Color(1.0, 0.72, 0.34, 1)
+light_energy = 2.8
+omni_range = 11.0
+
+[node name="StreetlampSW" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -11.2, 0, 0.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="StreetlampSW" instance=ExtResource("11_lamp")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StreetlampSW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("CylinderShape3D_lamp_col")
+
+[node name="StreetlampHarbor" type="StaticBody3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 10.6, 0, 12.6)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="StreetlampHarbor" instance=ExtResource("11_lamp")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StreetlampHarbor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("CylinderShape3D_lamp_col")
+
+[node name="TownPropsShop" type="StaticBody3D" parent="."]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -12.0, 0, 8.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="TownPropsShop" instance=ExtResource("12_props")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TownPropsShop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.75, 0)
+shape = SubResource("BoxShape3D_props_col")
+
+[node name="TownPropsHarbor" type="StaticBody3D" parent="."]
+transform = Transform3D(-0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, -0.866025, 8.2, 0, 12.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="TownPropsHarbor" instance=ExtResource("12_props")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TownPropsHarbor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.75, 0)
+shape = SubResource("BoxShape3D_props_col")
+
+[node name="BoundaryWalls" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="NorthWall" type="CollisionShape3D" parent="BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, -48.0)
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="WestWall" type="CollisionShape3D" parent="BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.0, 2.0, -17.0)
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="EastWall" type="CollisionShape3D" parent="BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.0, 2.0, -17.0)
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 4.0)
+
+[node name="HubUI" parent="." instance=ExtResource("3_hub_ui")]

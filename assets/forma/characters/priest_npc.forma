@@ -1,0 +1,97 @@
+# Proyect Mirror - El Padre (Convent Priest NPC)
+# Low Poly PS3 Gothic Style | Z-up meters | Grounded at Z=0 (~1.81m tall)
+# Facing -Y (front)
+
+# 1. BODY (Grounded Shoes, Long Dark Cassock, Pellegrina, Stole, Sash, Arms & Prayer Book)
+_shoe_l = box(0.10, 0.22, 0.05) | move(-0.11, -0.04, 0.025)
+_shoe_r = _shoe_l | mirror("x")
+
+# Long flowing cassock robe from hem (z=0.04) up to shoulders (z=1.45)
+_cassock = loft([
+    (0.04, [(-0.26, -0.17), (0.0, -0.20), (0.26, -0.17), (0.25, 0.16), (0.0, 0.21), (-0.25, 0.16)]),
+    (0.50, [(-0.22, -0.14), (0.0, -0.16), (0.22, -0.14), (0.21, 0.14), (0.0, 0.17), (-0.21, 0.14)]),
+    (0.95, [(-0.18, -0.11), (0.0, -0.13), (0.18, -0.11), (0.17, 0.11), (0.0, 0.13), (-0.17, 0.11)]),
+    (1.22, [(-0.19, -0.11), (0.0, -0.13), (0.19, -0.11), (0.18, 0.11), (0.0, 0.13), (-0.18, 0.11)]),
+    (1.44, [(-0.23, -0.11), (0.0, -0.13), (0.23, -0.11), (0.21, 0.11), (0.0, 0.13), (-0.21, 0.11)]),
+    (1.49, [(-0.09, -0.07), (0.0, -0.08), (0.09, -0.07), (0.09, 0.07), (0.0, 0.08), (-0.09, 0.07)])
+])
+
+# Shoulder mantle (pellegrina)
+_pellegrina = loft([
+    (1.28, [(-0.28, -0.11), (0.0, -0.14), (0.28, -0.11), (0.26, 0.13), (0.0, 0.16), (-0.26, 0.13)]),
+    (1.45, [(-0.23, -0.11), (0.0, -0.13), (0.23, -0.11), (0.21, 0.11), (0.0, 0.13), (-0.21, 0.11)])
+])
+
+# Continuous tube arms: Left arm holds bound scripture book; Right arm grips cross staff
+_arm_l = tube([(-0.22, 0.0, 1.38), (-0.26, 0.02, 1.15), (-0.16, -0.16, 1.05)], r=0.050, segs=6)
+_arm_r = tube([(0.22, 0.0, 1.38), (0.27, 0.02, 1.14), (0.24, -0.20, 1.08)], r=0.050, segs=6)
+_sleeve_cuff_l = cyl(0.064, 0.08, segs=6) | rot(50, -35, 0) | move(-0.18, -0.11, 1.07)
+_sleeve_cuff_r = cyl(0.064, 0.08, segs=6) | rot(65, 10, 0) | move(0.25, -0.16, 1.09)
+
+_hand_l = box(0.065, 0.085, 0.07) | move(-0.14, -0.18, 1.04)
+_hand_r = box(0.065, 0.085, 0.07) | move(0.24, -0.23, 1.08)
+
+# Clerical white collar & neck
+_clerical_collar = cyl(0.078, 0.045, segs=8) | move(0.0, 0.0, 1.495)
+_neck = cyl(0.055, 0.09, segs=6) | move(0.0, 0.0, 1.50)
+
+# Liturgical Stole sitting cleanly outside cassock + waist sash
+_stole_l = loft([
+    (0.32, [(-0.14, -0.195), (-0.06, -0.205), (-0.06, -0.170), (-0.14, -0.160)]),
+    (0.95, [(-0.12, -0.155), (-0.05, -0.165), (-0.05, -0.130), (-0.12, -0.120)]),
+    (1.44, [(-0.12, -0.155), (-0.05, -0.165), (-0.05, -0.130), (-0.12, -0.120)])
+])
+_stole_r = _stole_l | mirror("x")
+_sash = box(0.38, 0.27, 0.06) | move(0.0, 0.0, 0.98)
+_gold_cross_stole_l = box(0.04, 0.015, 0.06) | move(-0.10, -0.195, 0.42)
+_gold_cross_stole_r = _gold_cross_stole_l | mirror("x")
+
+# Bound liturgical prayer book held in left hand
+_book_cover = box(0.13, 0.17, 0.045) | rot(22, -12, 10) | move(-0.12, -0.22, 1.05)
+_book_pages = box(0.11, 0.15, 0.032) | rot(22, -12, 10) | move(-0.115, -0.225, 1.05)
+
+priest_shoes = _shoe_l | add(_shoe_r) | mat("leather_dark", color=(0.08, 0.07, 0.07), roughness=0.72) | flat() | unwrap() | group("priest/body")
+priest_cassock = _cassock | add(_pellegrina) | add(_arm_l) | add(_arm_r) | add(_sleeve_cuff_l) | add(_sleeve_cuff_r) | mat("cassock_black", color=(0.09, 0.09, 0.11), roughness=0.86) | flat() | unwrap() | group("priest/body")
+priest_collar = _clerical_collar | mat("collar_white", color=(0.88, 0.87, 0.84), roughness=0.72) | flat() | unwrap() | group("priest/body")
+priest_hands_neck = _hand_l | add(_hand_r) | add(_neck) | mat("skin_aged", color=(0.70, 0.58, 0.50), roughness=0.72) | flat() | unwrap() | group("priest/body")
+priest_stole = _stole_l | add(_stole_r) | add(_sash) | mat("stole_crimson", color=(0.38, 0.08, 0.12), roughness=0.76) | flat() | unwrap() | group("priest/body")
+priest_stole_trim = _gold_cross_stole_l | add(_gold_cross_stole_r) | mat("gold_tarnished", color=(0.76, 0.58, 0.24), metallic=0.82, roughness=0.35) | flat() | unwrap() | group("priest/body")
+priest_book = _book_cover | mat("leather_worn", color=(0.24, 0.12, 0.09), roughness=0.68) | flat() | unwrap() | group("priest/body")
+priest_book_pages = _book_pages | mat("parchment", color=(0.82, 0.77, 0.65), roughness=0.80) | flat() | unwrap() | group("priest/body")
+
+# 2. HEAD (Aged Stern Padre Face, Silver-Grey Hair & Beard, Clerical Zucchetto Skullcap)
+_head = loft([
+    (1.54, [(-0.045, -0.085), (0.045, -0.085), (0.068, 0.01), (0.0, 0.085), (-0.068, 0.01)]),
+    (1.63, [(-0.068, -0.100), (0.068, -0.100), (0.082, 0.025), (0.0, 0.098), (-0.082, 0.025)]),
+    (1.75, [(-0.068, -0.090), (0.068, -0.090), (0.080, 0.025), (0.0, 0.095), (-0.080, 0.025)]),
+    (1.79, [(-0.045, -0.055), (0.045, -0.055), (0.055, 0.02), (0.0, 0.06), (-0.055, 0.02)])
+])
+_nose = box(0.022, 0.042, 0.048) | rot(-14, 0, 0) | move(0.0, -0.102, 1.645)
+_beard = loft([
+    (1.48, [(-0.025, -0.095), (0.025, -0.095), (0.025, -0.055), (-0.025, -0.055)]),
+    (1.58, [(-0.055, -0.098), (0.055, -0.098), (0.055, -0.045), (-0.055, -0.045)])
+])
+_hair_ring = loft([
+    (1.61, [(-0.075, -0.02), (0.075, -0.02), (0.086, 0.05), (0.0, 0.11), (-0.086, 0.05)]),
+    (1.74, [(-0.074, -0.03), (0.074, -0.03), (0.084, 0.05), (0.0, 0.105), (-0.084, 0.05)])
+])
+_zucchetto = cone(0.068, 0.030, 0.040, segs=8) | move(0.0, 0.01, 1.795)
+_eye_l = box(0.024, 0.016, 0.012) | move(-0.030, -0.096, 1.675)
+_eye_r = _eye_l | mirror("x")
+
+priest_head_skin = _head | add(_nose) | mat("skin_aged", color=(0.70, 0.58, 0.50), roughness=0.72) | flat() | unwrap() | group("priest/head")
+priest_hair_beard = _beard | add(_hair_ring) | mat("hair_silver_grey", color=(0.56, 0.56, 0.58), roughness=0.82) | flat() | unwrap() | group("priest/head")
+priest_zucchetto = _zucchetto | mat("cassock_black", color=(0.09, 0.09, 0.11), roughness=0.86) | flat() | unwrap() | group("priest/head")
+priest_eyes = _eye_l | add(_eye_r) | mat("eye_dark", color=(0.18, 0.16, 0.18), roughness=0.35) | flat() | unwrap() | group("priest/head")
+
+# 3. CROSS (Grounded Tall Ceremonial Processional Cross Staff in Right Hand)
+# cyl is centered on Z, so move to z=0.73 spans Z=0.00..1.46 cleanly through hand at (0.24, -0.23, 1.08)
+_staff = cyl(0.018, 1.46, segs=6) | move(0.24, -0.23, 0.73)
+_cross_collar = cyl(0.032, 0.05, segs=6) | move(0.24, -0.23, 1.44)
+_cross_v = box(0.036, 0.030, 0.28) | move(0.24, -0.23, 1.59)
+_cross_h = box(0.20, 0.030, 0.036) | move(0.24, -0.23, 1.62)
+_cross_center_gem = box(0.044, 0.038, 0.044) | rot(0, 45, 0) | move(0.24, -0.23, 1.62)
+
+priest_staff = _staff | mat("wood_ebony", color=(0.16, 0.10, 0.07), roughness=0.70) | flat() | unwrap() | group("priest/cross")
+priest_cross_gold = _cross_collar | add(_cross_v) | add(_cross_h) | mat("gold_tarnished", color=(0.76, 0.58, 0.24), metallic=0.82, roughness=0.35) | flat() | unwrap() | group("priest/cross")
+priest_cross_gem = _cross_center_gem | mat("holy_amber_gem", color=(0.95, 0.72, 0.25), roughness=0.22, emissive=(0.85, 0.52, 0.12)) | flat() | unwrap() | group("priest/cross")

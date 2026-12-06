@@ -1,0 +1,106 @@
+# Grotesque Hound - Low Poly PS3 Coastal Demonic Beast (~1.1m tall, ~1.8m long, Z-up, facing -Y)
+
+# 1. BODY (hound/body)
+# Gaunt hunched torso: deep ribcage at front, sunken gaunt waist, muscular haunches
+_torso_raw = loft([
+    (-0.42, [(0.11, 0.01), (0.09, -0.06), (0.0, -0.08), (-0.09, -0.06), (-0.11, 0.01), (-0.08, 0.08), (0.0, 0.11), (0.08, 0.08)]),
+    (-0.14, [(0.065, 0.0), (0.055, -0.04), (0.0, -0.055), (-0.055, -0.04), (-0.065, 0.0), (-0.05, 0.07), (0.0, 0.10), (0.05, 0.07)]),
+    (0.10, [(0.105, 0.01), (0.09, -0.09), (0.0, -0.12), (-0.09, -0.09), (-0.105, 0.01), (-0.085, 0.11), (0.0, 0.15), (0.085, 0.11)]),
+    (0.32, [(0.165, 0.03), (0.135, -0.13), (0.0, -0.18), (-0.135, -0.13), (-0.165, 0.03), (-0.12, 0.16), (0.0, 0.21), (0.12, 0.16)]),
+    (0.46, [(0.125, 0.06), (0.10, -0.07), (0.0, -0.11), (-0.10, -0.07), (-0.125, 0.06), (-0.09, 0.16), (0.0, 0.20), (0.09, 0.16)])
+]) | rot(90, 0, 0) | move(0.0, -0.04, 0.67)
+
+# Thick hunched neck angling down toward predatory head
+_neck = cone(0.145, 0.105, 0.30, segs=6) | scale(0.88, 1.0, 1.0) | rot(62, 0, 0) | move(0.0, -0.52, 0.78)
+
+# Whip-like demonic tail with barbed tip extending back to Y=+0.90
+_tail_1 = cone(0.065, 0.038, 0.28, segs=6) | rot(-102, 0, 0) | move(0.0, 0.48, 0.70)
+_tail_2 = cone(0.038, 0.010, 0.32, segs=6) | rot(-72, 0, 0) | move(0.0, 0.75, 0.70)
+
+hound_flesh = _torso_raw | add(_neck) | add(_tail_1) | add(_tail_2) | mat("hound_hide", color=(0.14, 0.11, 0.15), roughness=0.86) | flat() | unwrap() | group("hound/body")
+
+# Exposed gaunt bone ribs protruding clearly along the sunken flanks (4 pairs)
+_rib_1 = torus(0.158, 0.020, segs=10) | scale(0.95, 0.90, 1.15) | rot(76, 0, 0) | move(0.0, -0.26, 0.65)
+_rib_2 = torus(0.145, 0.019, segs=10) | scale(0.94, 0.90, 1.14) | rot(76, 0, 0) | move(0.0, -0.15, 0.65)
+_rib_3 = torus(0.125, 0.018, segs=10) | scale(0.92, 0.90, 1.10) | rot(76, 0, 0) | move(0.0, -0.04, 0.66)
+_rib_4 = torus(0.105, 0.017, segs=10) | scale(0.90, 0.90, 1.05) | rot(76, 0, 0) | move(0.0, 0.07, 0.67)
+
+# Jagged dorsal bone spines (front peak Z ~ 1.10)
+_sp1 = cone(0.042, 0.005, 0.27, segs=4) | rot(-26, 0, 0) | move(0.0, -0.44, 0.97)
+_sp2 = cone(0.045, 0.005, 0.28, segs=4) | rot(-28, 0, 0) | move(0.0, -0.32, 0.95)
+_sp3 = cone(0.038, 0.005, 0.24, segs=4) | rot(-30, 0, 0) | move(0.0, -0.18, 0.90)
+_sp4 = cone(0.034, 0.005, 0.21, segs=4) | rot(-32, 0, 0) | move(0.0, -0.04, 0.87)
+_sp5 = cone(0.030, 0.005, 0.18, segs=4) | rot(-35, 0, 0) | move(0.0, 0.10, 0.84)
+_sp6 = cone(0.026, 0.005, 0.15, segs=4) | rot(-38, 0, 0) | move(0.0, 0.24, 0.82)
+_sp7 = cone(0.022, 0.005, 0.13, segs=4) | rot(-40, 0, 0) | move(0.0, 0.36, 0.80)
+
+hound_bones = _rib_1 | add(_rib_2) | add(_rib_3) | add(_rib_4) | add(_sp1) | add(_sp2) | add(_sp3) | add(_sp4) | add(_sp5) | add(_sp6) | add(_sp7) | mat("bone_pale", color=(0.58, 0.53, 0.45), roughness=0.70) | flat() | unwrap() | group("hound/body")
+
+# Subtle crimson scarred spinal ridge nestled into dorsal back
+_scar_strip = cone(0.055, 0.025, 0.72, segs=6) | rot(-92, 0, 0) | move(0.0, -0.02, 0.79)
+hound_scars = _scar_strip | mat("flesh_crimson", color=(0.35, 0.07, 0.09), roughness=0.75) | flat() | unwrap() | group("hound/body")
+
+# 2. HEAD (hound/head)
+_skull = loft([
+    (-0.14, [(0.115, 0.02), (0.095, -0.06), (0.0, -0.08), (-0.095, -0.06), (-0.115, 0.02), (-0.08, 0.09), (0.0, 0.115), (0.08, 0.09)]),
+    (0.02, [(0.105, 0.01), (0.085, -0.05), (0.0, -0.07), (-0.085, -0.05), (-0.105, 0.01), (-0.07, 0.085), (0.0, 0.105), (0.07, 0.085)]),
+    (0.18, [(0.06, 0.0), (0.048, -0.04), (0.0, -0.05), (-0.048, -0.04), (-0.06, 0.0), (-0.04, 0.05), (0.0, 0.06), (0.04, 0.05)]),
+    (0.25, [(0.036, -0.01), (0.026, -0.03), (0.0, -0.035), (-0.026, -0.03), (-0.036, -0.01), (-0.025, 0.02), (0.0, 0.03), (0.025, 0.02)])
+]) | rot(102, 0, 0) | move(0.0, -0.68, 0.84)
+
+# Swept-back demonic horn-ears
+_ear_l = cone(0.034, 0.005, 0.24, segs=4) | rot(-58, 18, 0) | move(-0.085, -0.55, 0.95)
+_ear_r = cone(0.034, 0.005, 0.24, segs=4) | rot(-58, -18, 0) | move(0.085, -0.55, 0.95)
+
+# Articulated lower jaw attached at skull rear hinge
+_jaw_l = box(0.095, 0.25, 0.045) | rot(-16, 0, 0) | move(0.0, -0.73, 0.74)
+
+hound_head_mesh = _skull | add(_ear_l) | add(_ear_r) | add(_jaw_l) | mat("hound_hide", color=(0.14, 0.11, 0.15), roughness=0.86) | flat() | unwrap() | group("hound/head")
+
+# Fangs
+_fang_ul = cone(0.013, 0.002, 0.06, segs=4) | rot(180, 0, 0) | move(-0.034, -0.87, 0.76)
+_fang_ur = cone(0.013, 0.002, 0.06, segs=4) | rot(180, 0, 0) | move(0.034, -0.87, 0.76)
+_fang_ll = cone(0.011, 0.002, 0.048, segs=4) | rot(12, 0, 0) | move(-0.028, -0.82, 0.74)
+_fang_lr = cone(0.011, 0.002, 0.048, segs=4) | rot(12, 0, 0) | move(0.028, -0.82, 0.74)
+hound_fangs = _fang_ul | add(_fang_ur) | add(_fang_ll) | add(_fang_lr) | mat("bone_pale", color=(0.58, 0.53, 0.45), roughness=0.70) | flat() | unwrap() | group("hound/head")
+
+# Glowing predatory eyes
+_eye_l = box(0.036, 0.048, 0.020) | rot(14, 20, -14) | move(-0.072, -0.73, 0.87)
+_eye_r = box(0.036, 0.048, 0.020) | rot(14, -20, 14) | move(0.072, -0.73, 0.87)
+hound_eyes = _eye_l | add(_eye_r) | mat("hound_eye", color=(1.0, 0.32, 0.06), emissive=(3.0, 0.70, 0.10), roughness=0.2) | flat() | unwrap() | group("hound/head")
+
+# 3. LEGS (hound/legs) - Predator digitigrade stance grounded at Z=0, exact connected joints
+# Front legs: Shoulder (-0.30, 0.64) -> Elbow (-0.20, 0.39) -> Wrist (-0.30, 0.04) -> Paw (-0.34, 0.028)
+_f_upper_l = cone(0.054, 0.084, 0.27, segs=6) | move(0.0, 0.0, -0.135) | rot(22, 0, 0) | move(-0.165, -0.30, 0.64)
+_f_elbow_l = sphere(0.060) | move(-0.165, -0.20, 0.39)
+_f_lower_l = cone(0.036, 0.052, 0.365, segs=6) | move(0.0, 0.0, -0.1825) | rot(-16, 0, 0) | move(-0.165, -0.20, 0.39)
+_f_paw_l = box(0.088, 0.145, 0.056) | bevel("top_rim", 0.015) | move(-0.165, -0.34, 0.028)
+
+_f_upper_r = _f_upper_l | mirror("x")
+_f_elbow_r = _f_elbow_l | mirror("x")
+_f_lower_r = _f_lower_l | mirror("x")
+_f_paw_r = _f_paw_l | mirror("x")
+
+# Hind legs: Hip (0.32, 0.65) -> Knee (0.18, 0.42) -> Hock (0.36, 0.22) -> Ankle (0.32, 0.04) -> Paw (0.28, 0.028)
+_h_thigh_l = cone(0.058, 0.094, 0.27, segs=6) | move(0.0, 0.0, -0.135) | rot(-31, 0, 0) | move(-0.165, 0.32, 0.65)
+_h_knee_l = sphere(0.064) | move(-0.165, 0.18, 0.42)
+_h_shin_l = cone(0.042, 0.056, 0.27, segs=6) | move(0.0, 0.0, -0.135) | rot(42, 0, 0) | move(-0.165, 0.18, 0.42)
+_h_hock_l = sphere(0.048) | move(-0.165, 0.36, 0.22)
+_h_meta_l = cone(0.036, 0.042, 0.185, segs=6) | move(0.0, 0.0, -0.0925) | rot(-13, 0, 0) | move(-0.165, 0.36, 0.22)
+_h_paw_l = box(0.085, 0.145, 0.056) | bevel("top_rim", 0.015) | move(-0.165, 0.28, 0.028)
+
+_h_thigh_r = _h_thigh_l | mirror("x")
+_h_knee_r = _h_knee_l | mirror("x")
+_h_shin_r = _h_shin_l | mirror("x")
+_h_hock_r = _h_hock_l | mirror("x")
+_h_meta_r = _h_meta_l | mirror("x")
+_h_paw_r = _h_paw_l | mirror("x")
+
+hound_legs_mesh = _f_upper_l | add(_f_elbow_l) | add(_f_lower_l) | add(_f_paw_l) | add(_f_upper_r) | add(_f_elbow_r) | add(_f_lower_r) | add(_f_paw_r) | add(_h_thigh_l) | add(_h_knee_l) | add(_h_shin_l) | add(_h_hock_l) | add(_h_meta_l) | add(_h_paw_l) | add(_h_thigh_r) | add(_h_knee_r) | add(_h_shin_r) | add(_h_hock_r) | add(_h_meta_r) | add(_h_paw_r) | mat("hound_hide", color=(0.14, 0.11, 0.15), roughness=0.86) | flat() | unwrap() | group("hound/legs")
+
+# Bone claws on all 4 paws
+_claws_fl = (cone(0.012, 0.002, 0.06, segs=4) | rot(82, 0, 0) | move(-0.190, -0.43, 0.018)) | add(cone(0.012, 0.002, 0.065, segs=4) | rot(82, 0, 0) | move(-0.165, -0.435, 0.018)) | add(cone(0.012, 0.002, 0.06, segs=4) | rot(82, 0, 0) | move(-0.140, -0.43, 0.018))
+_claws_fr = _claws_fl | mirror("x")
+_claws_hl = (cone(0.012, 0.002, 0.06, segs=4) | rot(82, 0, 0) | move(-0.190, 0.19, 0.018)) | add(cone(0.012, 0.002, 0.065, segs=4) | rot(82, 0, 0) | move(-0.165, 0.185, 0.018)) | add(cone(0.012, 0.002, 0.06, segs=4) | rot(82, 0, 0) | move(-0.140, 0.19, 0.018))
+_claws_hr = _claws_hl | mirror("x")
+hound_claws = _claws_fl | add(_claws_fr) | add(_claws_hl) | add(_claws_hr) | mat("bone_pale", color=(0.58, 0.53, 0.45), roughness=0.70) | flat() | unwrap() | group("hound/legs")

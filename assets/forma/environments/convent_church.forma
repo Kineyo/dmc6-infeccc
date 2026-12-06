@@ -1,0 +1,99 @@
+# Gothic Coastal Convent Church (convent_church.forma)
+# Target: ~12m W x 14m D x 14m H, Z-up meters, grounded at Z=0
+# Doorway opening >= 2.4m tall (3.6m tall pointed gothic arch)
+
+# --- Materials ---
+# Stone base, walls, trim, slate roof, timber, iron, warm stained glass
+
+# 1. Foundation plinth & front stone stairs (front faces -Y)
+plinth_main = box(10.6, 12.6, 0.8) | move(0, 0.5, 0.4) | mat("stone_dark", color=(0.20, 0.21, 0.24), roughness=0.92) | flat() | unwrap() | group("convent/foundation")
+plinth_porch = box(5.4, 2.2, 0.8) | move(0, -6.5, 0.4) | mat("stone_dark", color=(0.20, 0.21, 0.24), roughness=0.92) | flat() | unwrap() | group("convent/foundation")
+
+step_1 = box(5.8, 0.7, 0.20) | move(0, -8.55, 0.10) | mat("stone_trim", color=(0.34, 0.34, 0.37), roughness=0.88) | flat() | unwrap() | group("convent/stairs")
+step_2 = box(5.4, 0.7, 0.20) | move(0, -8.05, 0.30) | mat("stone_trim", color=(0.34, 0.34, 0.37), roughness=0.88) | flat() | unwrap() | group("convent/stairs")
+step_3 = box(5.0, 0.7, 0.20) | move(0, -7.55, 0.50) | mat("stone_trim", color=(0.34, 0.34, 0.37), roughness=0.88) | flat() | unwrap() | group("convent/stairs")
+step_4 = box(4.6, 0.6, 0.20) | move(0, -7.10, 0.70) | mat("stone_trim", color=(0.34, 0.34, 0.37), roughness=0.88) | flat() | unwrap() | group("convent/stairs")
+
+stair_wall_l = box(0.45, 2.5, 0.95) | move(-2.7, -7.6, 0.475) | mat("stone_dark", color=(0.22, 0.23, 0.26), roughness=0.92) | flat() | unwrap() | group("convent/stairs")
+stair_wall_r = box(0.45, 2.5, 0.95) | move(2.7, -7.6, 0.475) | mat("stone_dark", color=(0.22, 0.23, 0.26), roughness=0.92) | flat() | unwrap() | group("convent/stairs")
+
+# 2. Main Nave Body with Recessed Pointed Arch Portal Cutout
+_nave_outer = box(9.4, 11.4, 6.2) | move(0, 0.4, 3.9)
+_portal_cut_rect = box(2.6, 2.0, 2.8) | move(0, -5.0, 2.2)
+_portal_cut_arch = cyl(1.3, 2.0, segs=8, axis=y) | move(0, -5.0, 3.6)
+nave_walls = _nave_outer | cut(_portal_cut_rect) | cut(_portal_cut_arch) | mat("stone_wall", color=(0.34, 0.35, 0.38), roughness=0.90) | flat() | unwrap() | group("convent/nave")
+
+# Apse / Rear Sanctuary Extension (+Y)
+apse_body = cyl(3.2, 5.6, segs=8) | move(0, 5.8, 3.6) | mat("stone_wall", color=(0.28, 0.29, 0.32), roughness=0.90) | flat() | unwrap() | group("convent/apse")
+apse_roof = cone(3.5, 0.15, 2.6) | move(0, 5.8, 7.7) | mat("slate_roof", color=(0.15, 0.17, 0.22), roughness=0.78) | flat() | unwrap() | group("convent/apse")
+
+# 3. Pointed Arch Portal Frame, Recessed Doors, & Buttresses (Door height 3.6m >= 2.4m)
+portal_jamb_l = box(0.55, 0.9, 3.0) | move(-1.55, -5.45, 2.3) | mat("stone_trim", color=(0.40, 0.40, 0.43), roughness=0.85) | flat() | unwrap() | group("convent/portal")
+portal_jamb_r = box(0.55, 0.9, 3.0) | move(1.55, -5.45, 2.3) | mat("stone_trim", color=(0.40, 0.40, 0.43), roughness=0.85) | flat() | unwrap() | group("convent/portal")
+
+# Pointed gable pediment over portal
+_gable_pts = [(-2.1, 0.0), (2.1, 0.0), (0.0, 2.2)]
+portal_gable = extrude2d(_gable_pts, -0.45, 0.45) | rot(90, 0, 0) | move(0, -5.45, 3.6) | mat("stone_trim", color=(0.38, 0.38, 0.42), roughness=0.86) | flat() | unwrap() | group("convent/portal")
+_arch_ring_out = cyl(1.65, 0.85, segs=10, axis=y)
+_arch_ring_in = cyl(1.25, 1.10, segs=10, axis=y)
+_arch_cut_btm = box(3.8, 1.4, 2.0) | move(0, 0, -1.0)
+portal_arch_rim = _arch_ring_out | cut(_arch_ring_in) | cut(_arch_cut_btm) | move(0, -5.45, 3.6) | mat("stone_trim", color=(0.42, 0.42, 0.45), roughness=0.84) | flat() | unwrap() | group("convent/portal")
+
+# Heavy recessed oak doors
+door_l = box(1.22, 0.18, 3.55) | move(-0.62, -4.85, 2.58) | mat("dark_oak", color=(0.20, 0.14, 0.10), roughness=0.82) | flat() | unwrap() | group("convent/doors")
+door_r = box(1.22, 0.18, 3.55) | move(0.62, -4.85, 2.58) | mat("dark_oak", color=(0.20, 0.14, 0.10), roughness=0.82) | flat() | unwrap() | group("convent/doors")
+door_band_1 = box(2.45, 0.22, 0.12) | move(0, -4.85, 1.6) | mat("wrought_iron", color=(0.14, 0.14, 0.16), metallic=0.65, roughness=0.55) | flat() | unwrap() | group("convent/doors")
+door_band_2 = box(2.45, 0.22, 0.12) | move(0, -4.85, 3.0) | mat("wrought_iron", color=(0.14, 0.14, 0.16), metallic=0.65, roughness=0.55) | flat() | unwrap() | group("convent/doors")
+
+# Front & Side Gothic Buttresses (stepped)
+_buttress_proto = box(0.85, 1.1, 4.8) | add(box(0.65, 0.85, 1.8) | move(0, 0, 3.1)) | move(0, 0, 2.4) | mat("stone_dark", color=(0.23, 0.24, 0.27), roughness=0.90) | flat() | unwrap()
+buttresses = inst(_buttress_proto, at=[(-4.95, -5.0, 0.8), (-4.95, -1.8, 0.8), (-4.95, 1.4, 0.8), (-4.95, 4.6, 0.8), (4.95, -5.0, 0.8), (4.95, -1.8, 0.8), (4.95, 1.4, 0.8), (4.95, 4.6, 0.8)], group="convent/buttresses", name="buttress")
+
+# 4. Nave Pitched Roof & Front Gable Wall (overhanging eaves + rose cutout)
+_nave_gable_pts = [(-5.15, 0.0), (5.15, 0.0), (0.0, 4.05)]
+nave_roof_core = extrude2d(_nave_gable_pts, -5.85, 5.45) | rot(90, 0, 0) | move(0, 0.65, 6.95) | mat("slate_roof", color=(0.14, 0.16, 0.21), roughness=0.78) | flat() | unwrap() | group("convent/roof")
+
+# Stone front gable wall slightly proud of roof with circular rose cutout
+_front_gable_pts = [(-4.85, 0.0), (4.85, 0.0), (0.0, 4.15)]
+_rose_hole = cyl(1.12, 1.2, segs=12, axis=y) | move(0, -5.30, 7.65)
+front_gable_wall = extrude2d(_front_gable_pts, -0.32, 0.32) | rot(90, 0, 0) | move(0, -5.30, 7.0) | cut(_rose_hole) | mat("stone_wall", color=(0.35, 0.36, 0.39), roughness=0.90) | flat() | unwrap() | group("convent/nave")
+
+# 5. Rose Window (front facade above portal, Z=7.65, proudly visible)
+_rose_out = cyl(1.38, 0.40, segs=12, axis=y)
+_rose_in = cyl(1.04, 0.55, segs=12, axis=y)
+rose_frame = _rose_out | cut(_rose_in) | move(0, -5.52, 7.65) | mat("stone_trim", color=(0.48, 0.48, 0.52), roughness=0.84) | flat() | unwrap() | group("convent/windows")
+rose_glass = cyl(1.06, 0.14, segs=12, axis=y) | move(0, -5.42, 7.65) | mat("stained_glass", color=(0.98, 0.72, 0.30), emissive=(0.88, 0.55, 0.14), roughness=0.30) | flat() | unwrap() | group("convent/windows")
+_spoke = box(0.10, 0.20, 2.15)
+rose_spoke_1 = _spoke | move(0, -5.54, 7.65) | mat("stone_trim", color=(0.45, 0.45, 0.49), roughness=0.85) | flat() | unwrap() | group("convent/windows")
+rose_spoke_2 = _spoke | rot(0, 90, 0) | move(0, -5.54, 7.65) | mat("stone_trim", color=(0.45, 0.45, 0.49), roughness=0.85) | flat() | unwrap() | group("convent/windows")
+rose_spoke_3 = _spoke | rot(0, 45, 0) | move(0, -5.54, 7.65) | mat("stone_trim", color=(0.45, 0.45, 0.49), roughness=0.85) | flat() | unwrap() | group("convent/windows")
+rose_spoke_4 = _spoke | rot(0, -45, 0) | move(0, -5.54, 7.65) | mat("stone_trim", color=(0.45, 0.45, 0.49), roughness=0.85) | flat() | unwrap() | group("convent/windows")
+
+# Side Lancet Windows (warm emissive glow sitting clearly proud inside stone frames)
+_lancet_frame = box(0.18, 0.96, 2.4) | add(cyl(0.48, 0.18, segs=8, axis=x) | move(0, 0, 1.2))
+_lancet_glass = box(0.10, 0.66, 2.1) | add(cyl(0.33, 0.10, segs=8, axis=x) | move(0, 0, 1.05))
+lancets_frame_l = inst(_lancet_frame | mat("stone_trim", color=(0.46, 0.46, 0.50), roughness=0.86) | flat() | unwrap(), at=[(-4.72, -3.4, 4.2), (-4.72, -0.2, 4.2), (-4.72, 3.0, 4.2)], group="convent/windows", name="lancet_f_l")
+lancets_frame_r = inst(_lancet_frame | mat("stone_trim", color=(0.46, 0.46, 0.50), roughness=0.86) | flat() | unwrap(), at=[(4.72, -3.4, 4.2), (4.72, -0.2, 4.2), (4.72, 3.0, 4.2)], group="convent/windows", name="lancet_f_r")
+lancets_glass_l = inst(_lancet_glass | mat("stained_glass", color=(0.98, 0.72, 0.30), emissive=(0.86, 0.52, 0.14), roughness=0.30) | flat() | unwrap(), at=[(-4.80, -3.4, 4.2), (-4.80, -0.2, 4.2), (-4.80, 3.0, 4.2)], group="convent/windows", name="lancet_g_l")
+lancets_glass_r = inst(_lancet_glass | mat("stained_glass", color=(0.98, 0.72, 0.30), emissive=(0.86, 0.52, 0.14), roughness=0.30) | flat() | unwrap(), at=[(4.80, -3.4, 4.2), (4.80, -0.2, 4.2), (4.80, 3.0, 4.2)], group="convent/windows", name="lancet_g_r")
+
+# 6. Bell Tower (offset on front-right or rear-center? Let's place rising from rear-left/center or front-right corner for classic gothic coastal silhouette; placing centered at (3.6, -2.8) or centered rear (0, 3.4) up to Z=14m!)
+# Centered-rear or asymmetric front-right bell tower gives an iconic coastal gothic convent silhouette; let's do an asymmetric front-right tower at (3.6, -3.5) rising to 14.0m!
+_tower_base = box(3.4, 3.4, 8.8) | move(0, 0, 4.4)
+_belfry_cut_x = box(3.8, 1.4, 1.8) | move(0, 0, 7.6)
+_belfry_cut_y = box(1.4, 3.8, 1.8) | move(0, 0, 7.6)
+tower_shaft = _tower_base | cut(_belfry_cut_x) | cut(_belfry_cut_y) | move(3.5, -3.6, 0.8) | mat("stone_wall", color=(0.28, 0.29, 0.32), roughness=0.90) | flat() | unwrap() | group("convent/bell_tower")
+
+# Tower cornice + steep 4-sided gothic spire
+tower_cornice = box(3.8, 3.8, 0.4) | move(3.5, -3.6, 9.8) | mat("stone_trim", color=(0.40, 0.40, 0.44), roughness=0.85) | flat() | unwrap() | group("convent/bell_tower")
+tower_spire = cone(2.55, 0.12, 3.4, segs=4) | rot(0, 0, 45) | move(3.5, -3.6, 11.7) | mat("slate_roof", color=(0.14, 0.16, 0.21), roughness=0.76) | flat() | unwrap() | group("convent/bell_tower")
+
+# Bronze bell inside belfry
+tower_bell = cone(0.55, 0.22, 0.75, segs=8) | move(3.5, -3.6, 8.1) | mat("tarnished_bronze", color=(0.45, 0.37, 0.22), metallic=0.75, roughness=0.45) | flat() | unwrap() | group("convent/bell_tower")
+
+# Cross atop the bell tower spire (reaches ~14.4m) + small cross on front gable
+cross_spire_v = box(0.14, 0.14, 1.15) | move(3.5, -3.6, 13.85) | mat("wrought_iron", color=(0.16, 0.16, 0.19), metallic=0.7, roughness=0.5) | flat() | unwrap() | group("convent/cross")
+cross_spire_h = box(0.70, 0.14, 0.14) | move(3.5, -3.6, 14.05) | mat("wrought_iron", color=(0.16, 0.16, 0.19), metallic=0.7, roughness=0.5) | flat() | unwrap() | group("convent/cross")
+
+cross_gable_v = box(0.14, 0.14, 0.95) | move(0, -5.25, 11.45) | mat("stone_trim", color=(0.42, 0.42, 0.45), roughness=0.85) | flat() | unwrap() | group("convent/cross")
+cross_gable_h = box(0.58, 0.14, 0.14) | move(0, -5.25, 11.62) | mat("stone_trim", color=(0.42, 0.42, 0.45), roughness=0.85) | flat() | unwrap() | group("convent/cross")

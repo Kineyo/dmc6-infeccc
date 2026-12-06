@@ -1,0 +1,371 @@
+name: Release - Multi-Platform Build & GitHub Releases
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Etiqueta de la release (ej. v0.1.0)"
+        required: true
+        default: "v0.1.0"
+        type: string
+      release_title:
+        description: "Título de la release"
+        required: false
+        default: "Proyect Mirror"
+        type: string
+      release_message:
+        description: "Mensaje personalizado de la release (opcional)"
+        required: false
+        default: "Lanzamiento multiplataforma de Proyect Mirror (Godot 4.7 Low Poly PS3) para Windows, Linux y Android."
+        type: string
+      godot_tag:
+        description: "Tag oficial de Godot para compilar"
+        required: false
+        default: "4.7.2-stable"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  validate:
+    name: Pre-Release Static Audit & Tag Resolution
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+      godot_tag: ${{ steps.meta.outputs.godot_tag }}
+      godot_tpl_dir: ${{ steps.meta.outputs.godot_tpl_dir }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve release metadata
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            TAG="${GITHUB_REF_NAME}"
+          else
+            TAG="${{ inputs.tag_name }}"
+          fi
+          GODOT_TAG="${{ inputs.godot_tag || '4.7.2-stable' }}"
+          TPL_DIR="${GODOT_TAG//-/.}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "godot_tag=${GODOT_TAG}" >> "$GITHUB_OUTPUT"
+          echo "godot_tpl_dir=${TPL_DIR}" >> "$GITHUB_OUTPUT"
+
+      - name: Validate repository integrity
+        run: |
+          python3 .github/scripts/validate_repo.py
+
+  build-windows:
+    name: Build Windows (x86_64)
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Godot ${{ needs.validate.outputs.godot_tag }} & Export Templates
+        env:
+          GODOT_TAG: ${{ needs.validate.outputs.godot_tag }}
+          TPL_DIR: ${{ needs.validate.outputs.godot_tpl_dir }}
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://github.com/godotengine/godot/releases/download/${GODOT_TAG}/Godot_v${GODOT_TAG}_linux.x86_64.zip" -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot_bin
+          chmod +x "/tmp/godot_bin/Godot_v${GODOT_TAG}_linux.x86_64"
+          sudo mv "/tmp/godot_bin/Godot_v${GODOT_TAG}_linux.x86_64" /usr/local/bin/godot
+
+          curl -fsSL "https://github.com/godotengine/godot/releases/download/${GODOT_TAG}/Godot_v${GODOT_TAG}_export_templates.tpz" -o /tmp/templates.tpz
+          unzip -q /tmp/templates.tpz -d /tmp/tpl_unpack
+          mkdir -p "$HOME/.local/share/godot/export_templates/${TPL_DIR}"
+          mv /tmp/tpl_unpack/templates/* "$HOME/.local/share/godot/export_templates/${TPL_DIR}/"
+
+      - name: Prepare export presets & import project
+        run: |
+          cp .github/export_presets.ci.cfg export_presets.cfg
+          mkdir -p builds/windows dist
+          godot --headless --path . --import --quit
+
+      - name: Export Windows Desktop build
+        run: |
+          godot --headless --path . --export-release "Windows Desktop" builds/windows/ProyectMirror.exe
+          (cd builds/windows && zip -r "../../dist/ProyectMirror-${{ needs.validate.outputs.tag }}-Windows-x86_64.zip" .)
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-windows
+          path: dist/*.zip
+
+  build-linux:
+    name: Build Linux (x86_64)
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Godot ${{ needs.validate.outputs.godot_tag }} & Export Templates
+        env:
+          GODOT_TAG: ${{ needs.validate.outputs.godot_tag }}
+          TPL_DIR: ${{ needs.validate.outputs.godot_tpl_dir }}
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://github.com/godotengine/godot/releases/download/${GODOT_TAG}/Godot_v${GODOT_TAG}_linux.x86_64.zip" -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot_bin
+          chmod +x "/tmp/godot_bin/Godot_v${GODOT_TAG}_linux.x86_64"
+          sudo mv "/tmp/godot_bin/Godot_v${GODOT_TAG}_linux.x86_64" /usr/local/bin/godot
+
+          curl -fsSL "https://github.com/godotengine/godot/releases/download/${GODOT_TAG}/Godot_v${GODOT_TAG}_export_templates.tpz" -o /tmp/templates.tpz
+          unzip -q /tmp/templates.tpz -d /tmp/tpl_unpack
+          mkdir -p "$HOME/.local/share/godot/export_templates/${TPL_DIR}"
+          mv /tmp/tpl_unpack/templates/* "$HOME/.local/share/godot/export_templates/${TPL_DIR}/"
+
+      - name: Prepare export presets & import project
+        run: |
+          cp .github/export_presets.ci.cfg export_presets.cfg
+          mkdir -p builds/linux dist
+          godot --headless --path . --import --quit
+
+      - name: Export Linux build
+        run: |
+          godot --headless --path . --export-release "Linux" builds/linux/ProyectMirror.x86_64
+          chmod +x builds/linux/ProyectMirror.x86_64
+          cp assets/icons/icon_256.png builds/linux/ProyectMirror.png
+          printf '%s\n' \
+            '[Desktop Entry]' \
+            'Type=Application' \
+            'Name=Proyect Mirror' \
+            'Comment=Acción y exploración 3D de terror gótico salomónico' \
+            'Exec=./ProyectMirror.x86_64' \
+            'Icon=ProyectMirror' \
+            'Categories=Game;ActionGame;' \
+            'Terminal=false' \
+            > builds/linux/ProyectMirror.desktop
+          chmod +x builds/linux/ProyectMirror.desktop
+          tar -C builds/linux -czvf "dist/ProyectMirror-${{ needs.validate.outputs.tag }}-Linux-x86_64.tar.gz" .
+
+      - name: Upload Linux artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-linux
+          path: dist/*.tar.gz
+
+  build-android:
+    name: Build Android (ARM64 APK)
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17 (for Android signing/apksigner)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Install Godot ${{ needs.validate.outputs.godot_tag }} & Export Templates
+        env:
+          GODOT_TAG: ${{ needs.validate.outputs.godot_tag }}
+          TPL_DIR: ${{ needs.validate.outputs.godot_tpl_dir }}
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://github.com/godotengine/godot/releases/download/${GODOT_TAG}/Godot_v${GODOT_TAG}_linux.x86_64.zip" -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot_bin
+          chmod +x "/tmp/godot_bin/Godot_v${GODOT_TAG}_linux.x86_64"
+          sudo mv "/tmp/godot_bin/Godot_v${GODOT_TAG}_linux.x86_64" /usr/local/bin/godot
+
+          curl -fsSL "https://github.com/godotengine/godot/releases/download/${GODOT_TAG}/Godot_v${GODOT_TAG}_export_templates.tpz" -o /tmp/templates.tpz
+          unzip -q /tmp/templates.tpz -d /tmp/tpl_unpack
+          mkdir -p "$HOME/.local/share/godot/export_templates/${TPL_DIR}"
+          mv /tmp/tpl_unpack/templates/* "$HOME/.local/share/godot/export_templates/${TPL_DIR}/"
+
+      - name: Configure Android SDK & Keystore for Godot
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_USER: ${{ secrets.ANDROID_KEYSTORE_USER }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          SDK_PATH="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "Using Android SDK at: $SDK_PATH"
+          LATEST_BT=$(ls -1d "$SDK_PATH"/build-tools/* 2>/dev/null | sort -V | tail -n 1 || true)
+          if [ -n "$LATEST_BT" ]; then
+            echo "$LATEST_BT" >> "$GITHUB_PATH"
+            echo "Added build-tools to PATH: $LATEST_BT"
+          fi
+
+          KEYSTORE_PATH="$HOME/android_release.keystore"
+          if [ -n "${ANDROID_KEYSTORE_BASE64}" ]; then
+            echo "${ANDROID_KEYSTORE_BASE64}" | base64 -d > "$KEYSTORE_PATH"
+            KS_USER="${ANDROID_KEYSTORE_USER:-androiddebugkey}"
+            KS_PASS="${ANDROID_KEYSTORE_PASSWORD:-android}"
+          else
+            KEYSTORE_PATH="$HOME/debug.keystore"
+            KS_USER="androiddebugkey"
+            KS_PASS="android"
+            keytool -genkey -v \
+              -keystore "$KEYSTORE_PATH" \
+              -storepass "$KS_PASS" \
+              -alias "$KS_USER" \
+              -keypass "$KS_PASS" \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=ProyectMirror,O=ProyectMirror,C=US"
+          fi
+
+          mkdir -p "$HOME/.config/godot"
+          for cfg_name in "editor_settings-4.tres" "editor_settings-4.7.tres" "editor_settings-4.7.2.tres"; do
+            printf '%s\n' \
+              '[gd_resource type="EditorSettings" format=3]' \
+              '' \
+              '[resource]' \
+              "export/android/android_sdk_path = \"$SDK_PATH\"" \
+              "export/android/java_sdk_path = \"${JAVA_HOME:-}\"" \
+              "export/android/debug_keystore = \"$KEYSTORE_PATH\"" \
+              "export/android/debug_keystore_user = \"$KS_USER\"" \
+              "export/android/debug_keystore_pass = \"$KS_PASS\"" \
+              > "$HOME/.config/godot/${cfg_name}"
+          done
+
+          cp .github/export_presets.ci.cfg export_presets.cfg
+          printf '%s\n' \
+            "keystore/debug=\"$KEYSTORE_PATH\"" \
+            "keystore/debug_user=\"$KS_USER\"" \
+            "keystore/debug_password=\"$KS_PASS\"" \
+            "keystore/release=\"$KEYSTORE_PATH\"" \
+            "keystore/release_user=\"$KS_USER\"" \
+            "keystore/release_password=\"$KS_PASS\"" \
+            >> export_presets.cfg
+
+          mkdir -p builds/android dist
+          godot --headless --path . --import --quit
+
+      - name: Export Android APK
+        env:
+          HAS_RELEASE_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        run: |
+          set -euo pipefail
+          SDK_PATH="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          LATEST_BT=$(ls -1d "$SDK_PATH"/build-tools/* 2>/dev/null | sort -V | tail -n 1 || true)
+          OUT_APK="dist/ProyectMirror-${{ needs.validate.outputs.tag }}-Android.apk"
+          EXPORT_MODE="--export-debug"
+          if [ "${HAS_RELEASE_KEYSTORE}" = "true" ]; then
+            EXPORT_MODE="--export-release"
+          fi
+
+          if ! godot --headless --path . "$EXPORT_MODE" "Android" "$OUT_APK"; then
+            echo "Direct Godot signing failed; retrying unsigned export + zipalign/apksigner..."
+            sed -i 's/^package\/signed=true/package\/signed=false/' export_presets.cfg
+            RAW_APK="builds/android/ProyectMirror-unsigned.apk"
+            ALIGNED_APK="builds/android/ProyectMirror-aligned.apk"
+            godot --headless --path . "$EXPORT_MODE" "Android" "$RAW_APK"
+            if [ -n "$LATEST_BT" ] && [ -x "$LATEST_BT/zipalign" ] && [ -x "$LATEST_BT/apksigner" ]; then
+              "$LATEST_BT/zipalign" -f -p 4 "$RAW_APK" "$ALIGNED_APK"
+              KS_PATH="$HOME/debug.keystore"
+              KS_USER="androiddebugkey"
+              KS_PASS="android"
+              if [ "${HAS_RELEASE_KEYSTORE}" = "true" ]; then
+                KS_PATH="$HOME/android_release.keystore"
+                KS_USER="${ANDROID_KEYSTORE_USER:-androiddebugkey}"
+                KS_PASS="${ANDROID_KEYSTORE_PASSWORD:-android}"
+              fi
+              "$LATEST_BT/apksigner" sign \
+                --ks "$KS_PATH" \
+                --ks-key-alias "$KS_USER" \
+                --ks-pass "pass:$KS_PASS" \
+                --key-pass "pass:$KS_PASS" \
+                --out "$OUT_APK" \
+                "$ALIGNED_APK"
+            else
+              cp "$RAW_APK" "$OUT_APK"
+            fi
+          fi
+          ls -lh "$OUT_APK"
+
+      - name: Upload Android artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-android
+          path: dist/*.apk
+
+  publish-release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    needs: [validate, build-windows, build-linux, build-android]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download all platform artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256 checksums & release notes
+        id: notes
+        run: |
+          set -euo pipefail
+          TAG="${{ needs.validate.outputs.tag }}"
+          (cd release-assets && sha256sum * > SHA256SUMS.txt)
+
+          CUSTOM_MSG="${{ inputs.release_message }}"
+          if [ -z "$CUSTOM_MSG" ]; then
+            CUSTOM_MSG="Lanzamiento oficial multiplataforma de **Proyect Mirror** (Godot ${{ needs.validate.outputs.godot_tag }}, estética Low Poly PS3, cámara 3/4 y niebla atmosférica)."
+          fi
+
+          TITLE_BASE="${{ inputs.release_title }}"
+          if [ -z "$TITLE_BASE" ]; then
+            TITLE_BASE="Proyect Mirror"
+          fi
+          echo "title=${TITLE_BASE} ${TAG}" >> "$GITHUB_OUTPUT"
+
+          printf '%s\n' \
+            "## 🕯️ Proyect Mirror — Release \`${TAG}\`" \
+            "" \
+            "${CUSTOM_MSG}" \
+            "" \
+            "### 📦 Plataformas incluidas" \
+            "| Plataforma | Archivo | Arquitectura |" \
+            "| :--- | :--- | :--- |" \
+            "| **Windows PC** | \`ProyectMirror-${TAG}-Windows-x86_64.zip\` | x86_64 |" \
+            "| **Linux PC** | \`ProyectMirror-${TAG}-Linux-x86_64.tar.gz\` | x86_64 |" \
+            "| **Android (Móvil)** | \`ProyectMirror-${TAG}-Android.apk\` | arm64-v8a |" \
+            "" \
+            "### 🎮 Controles rápidos (PC)" \
+            "- **Movimiento:** \`WASD\` / Flechas (\`Shift\` correr, \`Espacio\` salto/doble salto)" \
+            "- **Combate:** \`Clic Izq.\` / \`J\` atacar, \`Ctrl\` / \`K\` esquivar, \`Clic Der.\` fijar objetivo" \
+            "- **Interactuar:** \`E\` / \`F\` | **Maldición de Yamagh:** \`V\` / \`Q\`" \
+            "" \
+            "### 🔒 Verificación de integridad" \
+            "Consulta \`SHA256SUMS.txt\` adjunto para validar los binarios descargados." \
+            > RELEASE_BODY.md
+
+      - name: Create Git Tag if triggered via workflow_dispatch
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          TAG="${{ needs.validate.outputs.tag }}"
+          if ! git rev-parse "$TAG" >/dev/null 2>&1; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag -a "$TAG" -m "Release $TAG - Proyect Mirror"
+            git push origin "$TAG"
+          fi
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.validate.outputs.tag }}
+          name: ${{ steps.notes.outputs.title }}
+          body_path: RELEASE_BODY.md
+          generate_release_notes: true
+          files: release-assets/*

@@ -1,0 +1,73 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/hub_ui_controller.gd" id="1_hub_ctrl"]
+[ext_resource type="PackedScene" path="res://scenes/ui/world_map.tscn" id="2_map"]
+[ext_resource type="PackedScene" path="res://scenes/ui/quest_board_ui.tscn" id="3_quest"]
+[ext_resource type="PackedScene" path="res://scenes/ui/shop_ui.tscn" id="4_shop"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialogue_bg"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+bg_color = Color(0.06, 0.05, 0.08, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.56, 0.34, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="HubUI" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hub_ctrl")
+
+[node name="DialoguePanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 80.0
+offset_top = -170.0
+offset_right = -80.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialogue_bg")
+
+[node name="VBox" type="VBoxContainer" parent="DialoguePanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DialogueSpeaker" type="Label" parent="DialoguePanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.8, 0.52, 1)
+theme_override_font_sizes/font_size = 20
+text = "El Padre"
+
+[node name="DialogueText" type="Label" parent="DialoguePanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 2
+text = "..."
+
+[node name="BtnCloseDialogue" type="Button" parent="DialoguePanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Continuar"
+
+[node name="WorldMapUI" parent="." instance=ExtResource("2_map")]
+visible = false
+
+[node name="QuestBoardUI" parent="." instance=ExtResource("3_quest")]
+visible = false
+
+[node name="ShopUI" parent="." instance=ExtResource("4_shop")]
+visible = false

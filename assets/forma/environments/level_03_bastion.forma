@@ -1,0 +1,70 @@
+# Level 03: Dark Solomonic Fortress Bastion Courtyard for King Beleth
+# Refined: grounded cleanly at Z=0.00 (courtyard slab Z=0.0..0.30), crenellated watchtower battlements,
+# detailed rear keep citadel with throne arch & buttress spires, arrow slits.
+# Target: ~38m W x 42m D, Z-up meters.
+
+# --- 1. COURTYARD FLOOR & APPROACH ROAD (grounded at Z=0.00, walkable surface Z=0.30) ---
+courtyard_floor = box(36.0, 40.0, 0.30) | move(0.0, 0.0, 0.15) | mat("basalt_floor", color=(0.18, 0.18, 0.21), roughness=0.92) | flat() | unwrap() | group("bastion/floor")
+approach_road = box(6.8, 13.0, 0.06) | move(0.0, -13.0, 0.33) | mat("stone_road", color=(0.27, 0.25, 0.28), roughness=0.88) | flat() | unwrap() | group("bastion/floor")
+entry_step = box(7.0, 1.0, 0.15) | move(0.0, -20.5, 0.075) | mat("stone_trim", color=(0.34, 0.32, 0.35), roughness=0.86) | flat() | unwrap() | group("bastion/floor")
+
+# --- 2. CENTRAL WAR DAIS FOR KING BELETH (at (0, 3.5), walkable Z=1.15m) ---
+dais_tier_1 = cyl(9.2, 0.42, segs=8) | move(0.0, 3.5, 0.51) | mat("basalt_dark", color=(0.15, 0.15, 0.18), roughness=0.92) | flat() | unwrap() | group("bastion/dais")
+dais_tier_2 = cyl(7.8, 0.43, segs=8) | move(0.0, 3.5, 0.935) | mat("stone_ash", color=(0.25, 0.24, 0.27), roughness=0.90) | flat() | unwrap() | group("bastion/dais")
+
+# Monumental front stair approach onto war dais (Z=0.30 -> 1.15)
+dais_step_f1 = box(6.4, 1.1, 0.21) | move(0.0, -5.9, 0.405) | mat("stone_trim", color=(0.34, 0.32, 0.35), roughness=0.86) | flat() | unwrap() | group("bastion/dais")
+dais_step_f2 = box(6.0, 1.0, 0.21) | move(0.0, -5.2, 0.615) | mat("stone_trim", color=(0.34, 0.32, 0.35), roughness=0.86) | flat() | unwrap() | group("bastion/dais")
+dais_step_f3 = box(5.6, 1.0, 0.22) | move(0.0, -4.5, 0.830) | mat("stone_trim", color=(0.34, 0.32, 0.35), roughness=0.86) | flat() | unwrap() | group("bastion/dais")
+dais_step_f4 = box(5.2, 1.0, 0.21) | move(0.0, -3.8, 1.045) | mat("stone_trim", color=(0.34, 0.32, 0.35), roughness=0.86) | flat() | unwrap() | group("bastion/dais")
+
+# Solomonic War Sigil on War Dais top (Z=1.175m)
+dais_sigil_out = pipe(4.6, 4.2, 0.05, segs=8) | move(0.0, 3.5, 1.175) | mat("rune_crimson", color=(0.86, 0.18, 0.14), emissive=(0.74, 0.14, 0.10), roughness=0.30) | flat() | unwrap() | group("bastion/sigil")
+dais_sigil_in = pipe(2.2, 1.9, 0.05, segs=8) | move(0.0, 3.5, 1.175) | mat("rune_gold", color=(0.92, 0.68, 0.22), emissive=(0.70, 0.46, 0.12), roughness=0.32) | flat() | unwrap() | group("bastion/sigil")
+
+# --- 3. CRENELLATED FORTRESS WALLS ---
+wall_front_l = box(13.2, 1.6, 1.3) | move(-10.4, -18.8, 0.95) | mat("basalt_dark", color=(0.19, 0.19, 0.22), roughness=0.92) | flat() | unwrap() | group("bastion/walls")
+wall_front_r = box(13.2, 1.6, 1.3) | move(10.4, -18.8, 0.95) | mat("basalt_dark", color=(0.19, 0.19, 0.22), roughness=0.92) | flat() | unwrap() | group("bastion/walls")
+gate_pier_l = box(1.8, 2.2, 3.8) | move(-3.9, -18.8, 2.2) | mat("stone_ash", color=(0.27, 0.26, 0.29), roughness=0.90) | flat() | unwrap() | group("bastion/walls")
+gate_pier_r = box(1.8, 2.2, 3.8) | move(3.9, -18.8, 2.2) | mat("stone_ash", color=(0.27, 0.26, 0.29), roughness=0.90) | flat() | unwrap() | group("bastion/walls")
+
+wall_side_l = box(1.8, 35.0, 3.0) | move(-17.2, 0.0, 1.8) | mat("basalt_dark", color=(0.19, 0.19, 0.22), roughness=0.92) | flat() | unwrap() | group("bastion/walls")
+wall_side_r = box(1.8, 35.0, 3.0) | move(17.2, 0.0, 1.8) | mat("basalt_dark", color=(0.19, 0.19, 0.22), roughness=0.92) | flat() | unwrap() | group("bastion/walls")
+
+_merlon_side = box(1.2, 1.5, 0.9) | move(0, 0, 0.45) | mat("stone_trim", color=(0.30, 0.29, 0.32), roughness=0.88) | flat() | unwrap()
+merlons_l = inst(_merlon_side, at=[(-17.2, -14.0 + i * 3.5, 3.3) for i in range(9)], group="bastion/walls", name="merlon_l")
+merlons_r = inst(_merlon_side, at=[(17.2, -14.0 + i * 3.5, 3.3) for i in range(9)], group="bastion/walls", name="merlon_r")
+
+# Rear +Y Bastion Keep Wall & Detailed War Citadel (Y = +18.8m)
+wall_rear = box(33.0, 2.2, 5.0) | move(0.0, 18.8, 2.8) | mat("basalt_dark", color=(0.18, 0.18, 0.21), roughness=0.92) | flat() | unwrap() | group("bastion/keep")
+_merlon_rear = box(1.6, 1.3, 1.0) | move(0, 0, 0.5) | mat("stone_trim", color=(0.30, 0.29, 0.32), roughness=0.88) | flat() | unwrap()
+merlons_rear = inst(_merlon_rear, at=[(-14.0 + i * 3.5, 18.8, 5.3) for i in range(9)], group="bastion/keep", name="merlon_rear")
+
+_citadel_arch = box(3.6, 4.2, 3.4) | move(0, 0, 1.7) | add(cyl(1.8, 4.2, segs=8, axis=y) | move(0, 0, 3.4))
+keep_citadel = box(9.4, 3.6, 8.8) | move(0, 0, 4.4) | cut(_citadel_arch) | move(0.0, 18.5, 0.30) | mat("stone_ash", color=(0.25, 0.24, 0.27), roughness=0.90) | flat() | unwrap() | group("bastion/keep")
+keep_throne_portal = box(3.2, 0.4, 3.2) | move(0, 0, 1.6) | add(cyl(1.6, 0.4, segs=8, axis=y) | move(0, 0, 3.2)) | move(0.0, 18.2, 0.30) | mat("rune_crimson", color=(0.76, 0.16, 0.14), emissive=(0.56, 0.10, 0.08), roughness=0.35) | flat() | unwrap() | group("bastion/keep")
+keep_buttress_l = box(1.6, 4.4, 10.2) | move(-4.6, 18.4, 5.4) | add(cone(1.1, 0.1, 2.2, segs=4) | rot(0, 0, 45) | move(-4.6, 18.4, 11.6)) | mat("basalt_dark", color=(0.17, 0.17, 0.20), roughness=0.90) | flat() | unwrap() | group("bastion/keep")
+keep_buttress_r = box(1.6, 4.4, 10.2) | move(4.6, 18.4, 5.4) | add(cone(1.1, 0.1, 2.2, segs=4) | rot(0, 0, 45) | move(4.6, 18.4, 11.6)) | mat("basalt_dark", color=(0.17, 0.17, 0.20), roughness=0.90) | flat() | unwrap() | group("bastion/keep")
+keep_merlons = inst(_merlon_rear, at=[(-3.0, 18.5, 9.1), (-1.0, 18.5, 9.1), (1.0, 18.5, 9.1), (3.0, 18.5, 9.1)], group="bastion/keep", name="keep_merlon")
+keep_sigil = box(0.9, 0.4, 2.2) | move(0.0, 16.65, 7.2) | mat("rune_crimson", color=(0.88, 0.18, 0.14), emissive=(0.76, 0.14, 0.10), roughness=0.30) | flat() | unwrap() | group("bastion/keep")
+
+# --- 4. FOUR CORNER WATCHTOWERS WITH CRENELLATED TOPS ---
+_tw_merlon = box(1.1, 1.1, 0.85) | move(0, 0, 0.425)
+_tower_rear = box(4.6, 4.6, 0.8) | move(0, 0, 0.4) | add(box(4.0, 4.0, 8.2) | move(0, 0, 4.9)) | add(box(4.6, 4.6, 0.6) | move(0, 0, 9.3)) | add(_tw_merlon | move(-1.6, -1.6, 9.6)) | add(_tw_merlon | move(1.6, -1.6, 9.6)) | add(_tw_merlon | move(-1.6, 1.6, 9.6)) | add(_tw_merlon | move(1.6, 1.6, 9.6)) | mat("stone_ash", color=(0.25, 0.24, 0.27), roughness=0.90) | flat() | unwrap()
+_tower_front = box(4.4, 4.4, 0.8) | move(0, 0, 0.4) | add(box(3.8, 3.8, 4.6) | move(0, 0, 3.1)) | add(box(4.4, 4.4, 0.5) | move(0, 0, 5.65)) | add(_tw_merlon | move(-1.5, -1.5, 5.9)) | add(_tw_merlon | move(1.5, -1.5, 5.9)) | add(_tw_merlon | move(-1.5, 1.5, 5.9)) | add(_tw_merlon | move(1.5, 1.5, 5.9)) | mat("stone_ash", color=(0.25, 0.24, 0.27), roughness=0.90) | flat() | unwrap()
+
+towers_rear = inst(_tower_rear, at=[(-17.2, 18.8, 0.30), (17.2, 18.8, 0.30)], group="bastion/towers", name="tower_rear")
+towers_front = inst(_tower_front, at=[(-17.2, -18.8, 0.30), (17.2, -18.8, 0.30)], group="bastion/towers", name="tower_front")
+
+_tw_beacon = cone(0.65, 0.08, 1.35, segs=6) | move(0, 0, 0.675) | mat("fire_flame", color=(1.0, 0.48, 0.14), emissive=(0.98, 0.36, 0.08), roughness=0.22) | flat() | unwrap()
+tower_beacons = inst(_tw_beacon, at=[(-17.2, 18.8, 9.9), (17.2, 18.8, 9.9), (-17.2, -18.8, 6.2), (17.2, -18.8, 6.2)], group="bastion/towers", name="tower_beacon")
+
+# --- 5. COURTYARD WAR BRAZIERS & OBELISKS ---
+_brazier_proto = cyl(0.55, 0.9, segs=8) | move(0, 0, 0.45) | add(cone(0.38, 0.72, 0.40, segs=8) | move(0, 0, 1.1)) | mat("wrought_iron", color=(0.15, 0.15, 0.18), metallic=0.70, roughness=0.50) | flat() | unwrap()
+_flame_proto = cone(0.34, 0.04, 0.75, segs=6) | move(0, 0, 1.62) | mat("fire_flame", color=(1.0, 0.52, 0.15), emissive=(0.98, 0.42, 0.10), roughness=0.22) | flat() | unwrap()
+_bz_pts = [(-3.9, -15.5, 0.30), (3.9, -15.5, 0.30), (-5.8, -2.5, 1.15), (5.8, -2.5, 1.15), (-5.8, 9.5, 1.15), (5.8, 9.5, 1.15)]
+bastion_braziers = inst(_brazier_proto, at=_bz_pts, group="bastion/braziers", name="bz_stand")
+bastion_flames = inst(_flame_proto, at=_bz_pts, group="bastion/braziers", name="bz_fire")
+
+_obelisk = box(1.2, 1.2, 0.5) | move(0, 0, 0.25) | add(cone(0.55, 0.18, 3.6, segs=4) | rot(0, 0, 45) | move(0, 0, 2.3)) | mat("basalt_dark", color=(0.16, 0.16, 0.19), roughness=0.90) | flat() | unwrap()
+bastion_obelisks = inst(_obelisk, at=[(-11.5, -8.5, 0.30), (11.5, -8.5, 0.30), (-11.5, 11.5, 0.30), (11.5, 11.5, 0.30)], group="bastion/props", name="obelisk")

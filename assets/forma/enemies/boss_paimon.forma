@@ -1,0 +1,111 @@
+# Solomonic King Paimon - Tall Crowned Spectral Monarch with Tattered Mantle & Ceremonial Halberd (~3.1m tall, Z-up, facing -Y)
+
+# 1. BODY (paimon/body)
+# Grounded spectral boots at Z=0
+_foot_l = box(0.16, 0.34, 0.12) | bevel("top_rim", 0.025) | move(-0.20, -0.04, 0.06)
+_foot_r = _foot_l | mirror("x")
+paimon_boots = _foot_l | add(_foot_r) | mat("paimon_iron", color=(0.20, 0.21, 0.26), metallic=0.80, roughness=0.40) | flat() | unwrap() | group("paimon/body")
+
+# Tall slender pleated spectral lower robe (grounded near Z=0.04, cinched waist Z=1.32)
+_skirt = loft([
+    (0.04, [(0.44, 0.0), (0.34, -0.28), (0.0, -0.34), (-0.34, -0.28), (-0.44, 0.0), (-0.34, 0.34), (0.0, 0.42), (0.34, 0.34)]),
+    (0.65, [(0.32, 0.0), (0.24, -0.20), (0.0, -0.24), (-0.24, -0.20), (-0.32, 0.0), (-0.24, 0.25), (0.0, 0.30), (0.24, 0.25)]),
+    (1.32, [(0.20, 0.0), (0.15, -0.14), (0.0, -0.17), (-0.15, -0.14), (-0.20, 0.0), (-0.15, 0.16), (0.0, 0.19), (0.15, 0.16)])
+])
+
+# Narrow aristocratic spectral torso (Z=1.30 to 2.38)
+_torso = loft([
+    (1.30, [(0.20, 0.0), (0.15, -0.14), (0.0, -0.17), (-0.15, -0.14), (-0.20, 0.0), (-0.15, 0.16), (0.0, 0.19), (0.15, 0.16)]),
+    (1.85, [(0.34, -0.01), (0.25, -0.19), (0.0, -0.23), (-0.25, -0.19), (-0.34, -0.01), (-0.25, 0.21), (0.0, 0.24), (0.25, 0.21)]),
+    (2.26, [(0.40, -0.02), (0.28, -0.20), (0.0, -0.24), (-0.28, -0.20), (-0.40, -0.02), (-0.28, 0.22), (0.0, 0.25), (0.28, 0.22)]),
+    (2.38, [(0.18, -0.02), (0.13, -0.13), (0.0, -0.16), (-0.13, -0.13), (-0.18, -0.02), (-0.13, 0.14), (0.0, 0.16), (0.13, 0.14)])
+])
+
+paimon_robe = _skirt | add(_torso) | mat("paimon_spectral_robe", color=(0.13, 0.12, 0.19), roughness=0.88) | flat() | unwrap() | group("paimon/body")
+
+# Tattered royal mantle & jagged high collar (deep violet-indigo cloth)
+_mantle_main = loft([
+    (0.22, [(0.68, 0.34), (0.45, 0.44), (0.0, 0.50), (-0.45, 0.44), (-0.68, 0.34), (-0.50, 0.22), (0.0, 0.26), (0.50, 0.22)]),
+    (1.15, [(0.52, 0.28), (0.34, 0.36), (0.0, 0.40), (-0.34, 0.36), (-0.52, 0.28), (-0.38, 0.18), (0.0, 0.20), (0.38, 0.18)]),
+    (2.22, [(0.44, 0.20), (0.28, 0.26), (0.0, 0.28), (-0.28, 0.26), (-0.44, 0.20), (-0.34, 0.12), (0.0, 0.14), (0.34, 0.12)])
+])
+# Tattered trailing shoulder ribbons & ragged lower mantle points
+_tatter_l = cone(0.11, 0.012, 1.38, segs=4) | scale(1.2, 0.3, 1.0) | move(0.0, 0.0, -0.69) | rot(8, 12, 0) | move(-0.46, 0.05, 2.22)
+_tatter_r = _tatter_l | mirror("x")
+_tatter_hem_l = cone(0.14, 0.01, 0.30, segs=4) | scale(1.1, 0.25, 1.0) | move(0.0, 0.0, -0.15) | move(-0.44, 0.38, 0.42)
+_tatter_hem_r = _tatter_hem_l | mirror("x")
+_tatter_hem_c = cone(0.16, 0.01, 0.32, segs=4) | scale(1.2, 0.25, 1.0) | move(0.0, 0.0, -0.16) | move(0.0, 0.44, 0.44)
+
+# High flared Gothic monarch collar behind neck
+_collar = loft([
+    (2.22, [(0.26, 0.0), (0.22, -0.14), (0.16, -0.18), (0.0, -0.06), (-0.16, -0.18), (-0.22, -0.14), (-0.26, 0.0), (-0.20, 0.22), (0.0, 0.28), (0.20, 0.22)]),
+    (2.58, [(0.34, 0.04), (0.28, -0.06), (0.20, -0.10), (0.0, 0.08), (-0.20, -0.10), (-0.28, -0.06), (-0.34, 0.04), (-0.26, 0.28), (0.0, 0.35), (0.26, 0.28)])
+])
+_tabard = box(0.18, 0.04, 1.18) | rot(3, 0, 0) | move(0.0, -0.21, 0.80)
+
+paimon_mantle = _mantle_main | add(_tatter_l) | add(_tatter_r) | add(_tatter_hem_l) | add(_tatter_hem_r) | add(_tatter_hem_c) | add(_collar) | add(_tabard) | mat("paimon_mantle_violet", color=(0.24, 0.10, 0.24), roughness=0.86) | flat() | unwrap() | group("paimon/body")
+
+# Winged silver-iron pauldrons, slender articulated arms, gauntlets, belt & spectral masked face
+_belt_gold = pipe(0.215, 0.16, 0.075, segs=8) | scale(1.0, 0.88, 1.0) | move(0.0, 0.0, 1.32)
+paimon_belt = _belt_gold | mat("paimon_tarnished_gold", color=(0.60, 0.48, 0.22), metallic=0.88, roughness=0.32) | flat() | unwrap() | group("paimon/body")
+
+_pauldron_l = cone(0.20, 0.06, 0.36, segs=4) | rot(0, -48, 0) | move(-0.48, -0.02, 2.26)
+_pauldron_r = _pauldron_l | mirror("x")
+
+_arm_l = tube([(-0.36, 0.0, 2.18), (-0.54, -0.12, 1.76), (-0.56, -0.46, 1.62)], r=0.075, segs=6)
+_gauntlet_l = box(0.12, 0.18, 0.12) | bevel("all", 0.02) | move(-0.56, -0.48, 1.62)
+
+_arm_r = tube([(0.36, 0.0, 2.18), (0.56, -0.14, 1.76), (0.68, -0.48, 1.60)], r=0.075, segs=6)
+_gauntlet_r = box(0.13, 0.16, 0.13) | bevel("all", 0.02) | move(0.68, -0.48, 1.60)
+
+_head_mask = loft([
+    (2.36, [(0.13, 0.0), (0.10, -0.14), (0.0, -0.18), (-0.10, -0.14), (-0.13, 0.0), (-0.11, 0.14), (0.0, 0.17), (0.11, 0.14)]),
+    (2.58, [(0.15, -0.01), (0.12, -0.16), (0.0, -0.20), (-0.12, -0.16), (-0.15, -0.01), (-0.12, 0.15), (0.0, 0.18), (0.12, 0.15)]),
+    (2.74, [(0.13, 0.0), (0.10, -0.13), (0.0, -0.16), (-0.10, -0.13), (-0.13, 0.0), (-0.10, 0.13), (0.0, 0.15), (0.10, 0.13)])
+])
+
+paimon_armor_silver = _pauldron_l | add(_pauldron_r) | add(_arm_l) | add(_gauntlet_l) | add(_arm_r) | add(_gauntlet_r) | add(_head_mask) | mat("paimon_silver_plate", color=(0.36, 0.38, 0.44), metallic=0.82, roughness=0.38) | flat() | unwrap() | group("paimon/body")
+
+# Spectral cyan-teal emissive eyes & chest sigil
+_eye_l = box(0.048, 0.032, 0.018) | rot(0, 14, 0) | move(-0.058, -0.192, 2.59)
+_eye_r = _eye_l | mirror("x")
+_chest_sigil_1 = box(0.04, 0.03, 0.36) | rot(-6, 0, 0) | move(0.0, -0.238, 1.98)
+_chest_sigil_2 = torus(0.11, 0.018, segs=8) | rot(84, 0, 0) | move(0.0, -0.238, 1.98)
+paimon_glow = _eye_l | add(_eye_r) | add(_chest_sigil_1) | add(_chest_sigil_2) | mat("paimon_spectral_glow", color=(0.15, 0.90, 0.88), emissive=(0.25, 2.20, 2.10), roughness=0.2) | flat() | unwrap() | group("paimon/body")
+
+# 2. CROWN (paimon/crown) - Tall multi-spired Solomonic sovereign crown + raised royal halo ring (top Z ~ 3.12m)
+_crown_band = pipe(0.165, 0.135, 0.09, segs=8) | move(0.0, -0.01, 2.71)
+_sp_c = cone(0.042, 0.006, 0.36, segs=4) | move(0.0, -0.15, 2.94)
+_sp_l1 = cone(0.034, 0.005, 0.29, segs=4) | rot(0, -12, 0) | move(-0.12, -0.10, 2.90)
+_sp_r1 = _sp_l1 | mirror("x")
+_sp_l2 = cone(0.032, 0.005, 0.25, segs=4) | rot(-8, -16, 0) | move(-0.14, 0.04, 2.88)
+_sp_r2 = _sp_l2 | mirror("x")
+_sp_b = cone(0.036, 0.005, 0.28, segs=4) | rot(-10, 0, 0) | move(0.0, 0.14, 2.89)
+
+# Regal Solomonic halo ring cleanly above collar
+_halo_ring = torus(0.32, 0.022, segs=12) | rot(90, 0, 0) | move(0.0, 0.16, 2.80)
+
+paimon_crown_gold = _crown_band | add(_sp_c) | add(_sp_l1) | add(_sp_r1) | add(_sp_l2) | add(_sp_r2) | add(_sp_b) | add(_halo_ring) | mat("paimon_tarnished_gold", color=(0.60, 0.48, 0.22), metallic=0.88, roughness=0.32) | flat() | unwrap() | group("paimon/crown")
+
+_crown_gem = box(0.042, 0.032, 0.08) | rot(0, 45, 0) | move(0.0, -0.175, 2.78)
+paimon_crown_gem = _crown_gem | mat("paimon_spectral_glow", color=(0.15, 0.90, 0.88), emissive=(0.25, 2.20, 2.10), roughness=0.2) | flat() | unwrap() | group("paimon/crown")
+
+# 3. WEAPON (paimon/weapon) - Tall Ceremonial Solomonic Halberd grounded at Z=0, finial up to Z=3.08
+_hx = 0.68
+_hy = -0.48
+_h_shaft = cyl(0.026, 2.44, segs=6) | move(_hx, _hy, 1.22)
+_h_butt = cone(0.042, 0.008, 0.16, segs=6) | rot(180, 0, 0) | move(_hx, _hy, 0.08)
+_h_collar = cyl(0.055, 0.12, segs=6) | move(_hx, _hy, 2.40)
+_h_spear = cone(0.065, 0.006, 0.62, segs=4) | scale(1.1, 0.35, 1.0) | move(_hx, _hy, 2.77)
+
+_axe_blade = loft([
+    (2.14, [(0.02, -0.02), (0.28, -0.015), (0.34, 0.0), (0.28, 0.015), (0.02, 0.02)]),
+    (2.38, [(0.02, -0.025), (0.36, -0.015), (0.44, 0.0), (0.36, 0.015), (0.02, 0.025)]),
+    (2.62, [(0.02, -0.02), (0.26, -0.015), (0.32, 0.0), (0.26, 0.015), (0.02, 0.02)])
+]) | move(_hx, _hy, 0.0)
+_hook_spike = cone(0.045, 0.005, 0.24, segs=4) | rot(0, -105, 0) | move(_hx - 0.14, _hy, 2.44)
+
+paimon_halberd_metal = _h_shaft | add(_h_butt) | add(_h_collar) | add(_h_spear) | add(_axe_blade) | add(_hook_spike) | mat("paimon_silver_plate", color=(0.36, 0.38, 0.44), metallic=0.85, roughness=0.34) | flat() | unwrap() | group("paimon/weapon")
+
+_halberd_gem = box(0.09, 0.075, 0.11) | rot(0, 45, 0) | move(_hx, _hy, 2.46)
+paimon_halberd_gem = _halberd_gem | mat("paimon_spectral_glow", color=(0.15, 0.90, 0.88), emissive=(0.25, 2.20, 2.10), roughness=0.2) | flat() | unwrap() | group("paimon/weapon")

@@ -1,0 +1,91 @@
+# Proyect Mirror - Coastal Villager NPC
+# Low Poly PS3 Gothic Style | Z-up meters | Grounded at Z=0 (~1.72m tall)
+# Facing -Y (front)
+
+# 1. BODY (Sturdy Boots, Trousers, Wool Tunic, Belt, Rope Coil, Arms, Draped Coastal Cloak)
+_boot_sole_l = box(0.105, 0.22, 0.04) | move(-0.12, -0.03, 0.02)
+_boot_shaft_l = loft([
+    (0.04, [(-0.052, -0.13), (0.052, -0.13), (0.048, 0.075), (-0.048, 0.075)]),
+    (0.32, [(-0.062, -0.062), (0.062, -0.062), (0.062, 0.062), (-0.062, 0.062)])
+]) | move(-0.12, 0.0, 0.0)
+_boot_l = _boot_sole_l | add(_boot_shaft_l)
+_boot_r = _boot_l | mirror("x")
+
+_leg_l = loft([
+    (0.32, [(-0.06, -0.06), (0.06, -0.06), (0.06, 0.06), (-0.06, 0.06)]),
+    (0.84, [(-0.082, -0.075), (0.082, -0.075), (0.082, 0.075), (-0.082, 0.075)])
+]) | move(-0.12, 0.0, 0.0)
+_leg_r = _leg_l | mirror("x")
+
+_pelvis = loft([
+    (0.80, [(-0.17, -0.095), (0.17, -0.095), (0.17, 0.095), (-0.17, 0.095)]),
+    (0.92, [(-0.18, -0.105), (0.18, -0.105), (0.18, 0.105), (-0.18, 0.105)])
+])
+_tunic = loft([
+    (0.75, [(-0.19, -0.12), (0.19, -0.12), (0.19, 0.12), (-0.19, 0.12)]),
+    (0.92, [(-0.17, -0.105), (0.17, -0.105), (0.17, 0.105), (-0.17, 0.105)]),
+    (1.16, [(-0.185, -0.11), (0.185, -0.11), (0.185, 0.11), (-0.185, 0.11)]),
+    (1.37, [(-0.22, -0.115), (0.22, -0.115), (0.22, 0.115), (-0.22, 0.115)]),
+    (1.42, [(-0.095, -0.065), (0.095, -0.065), (0.095, 0.065), (-0.095, 0.065)])
+])
+
+_neck = cyl(0.054, 0.09, segs=6) | move(0.0, 0.0, 1.43)
+
+# Continuous tube arms (natural coastal stance)
+_arm_l = tube([(-0.21, 0.0, 1.32), (-0.26, 0.02, 1.09), (-0.24, -0.08, 0.89)], r=0.048, segs=6)
+_arm_r = tube([(0.21, 0.0, 1.32), (0.26, 0.02, 1.09), (0.23, -0.11, 0.91)], r=0.048, segs=6)
+_hand_l = box(0.062, 0.075, 0.075) | rot(10, 0, 0) | move(-0.24, -0.09, 0.86)
+_hand_r = box(0.062, 0.075, 0.075) | rot(15, 0, 0) | move(0.23, -0.12, 0.88)
+
+# Belt, leather pouch, coiled coastal rope & warm wool scarf
+_belt = box(0.37, 0.24, 0.055) | move(0.0, 0.0, 0.91)
+_pouch = box(0.08, 0.13, 0.14) | move(0.19, -0.02, 0.83)
+_rope_coil = torus(0.065, 0.016, segs=8) | rot(0, 75, 0) | move(-0.19, -0.02, 0.84)
+_scarf = cyl(0.092, 0.085, segs=8) | move(0.0, 0.0, 1.42)
+_scarf_tail = box(0.065, 0.028, 0.16) | rot(-8, 8, 0) | move(-0.04, -0.115, 1.32)
+
+# Draped coastal rain-cloak with shoulder mantle & chest fastening strap
+_cloak_cape = loft([
+    (0.54, [(-0.16, 0.02), (-0.27, 0.09), (-0.24, 0.22), (0.0, 0.26), (0.24, 0.22), (0.27, 0.09), (0.16, 0.02), (0.13, 0.05), (0.21, 0.10), (0.19, 0.17), (0.0, 0.21), (-0.19, 0.17), (-0.21, 0.10), (-0.13, 0.05)]),
+    (0.95, [(-0.15, 0.01), (-0.24, 0.07), (-0.21, 0.18), (0.0, 0.21), (0.21, 0.18), (0.24, 0.07), (0.15, 0.01), (0.12, 0.04), (0.18, 0.08), (0.17, 0.14), (0.0, 0.17), (-0.17, 0.14), (-0.18, 0.08), (-0.12, 0.04)]),
+    (1.36, [(-0.13, -0.09), (-0.23, 0.01), (-0.21, 0.14), (0.0, 0.17), (0.21, 0.14), (0.23, 0.01), (0.13, -0.09), (0.11, -0.06), (0.18, 0.01), (0.17, 0.10), (0.0, 0.13), (-0.17, 0.10), (-0.18, 0.01), (-0.11, -0.06)])
+])
+_cloak_mantle = loft([
+    (1.26, [(-0.24, -0.10), (0.0, -0.13), (0.24, -0.10), (0.24, 0.14), (0.0, 0.17), (-0.24, 0.14)]),
+    (1.40, [(-0.18, -0.09), (0.0, -0.11), (0.18, -0.09), (0.18, 0.11), (0.0, 0.13), (-0.18, 0.11)])
+])
+_cloak_clasp = box(0.055, 0.032, 0.042) | move(0.0, -0.125, 1.35)
+
+villager_boots_belt = _boot_l | add(_boot_r) | add(_belt) | add(_pouch) | mat("leather_worn", color=(0.20, 0.14, 0.10), roughness=0.72) | flat() | unwrap() | group("villager/body")
+villager_rope = _rope_coil | mat("rope_hemp", color=(0.56, 0.48, 0.32), roughness=0.88) | flat() | unwrap() | group("villager/body")
+villager_trousers = _leg_l | add(_leg_r) | add(_pelvis) | mat("trousers_charcoal", color=(0.13, 0.13, 0.15), roughness=0.86) | flat() | unwrap() | group("villager/body")
+villager_tunic = _tunic | add(_arm_l) | add(_arm_r) | mat("sweater_navy", color=(0.15, 0.19, 0.25), roughness=0.85) | flat() | unwrap() | group("villager/body")
+villager_cloak = _cloak_cape | add(_cloak_mantle) | mat("cloak_seamoss", color=(0.21, 0.24, 0.22), roughness=0.88) | flat() | unwrap() | group("villager/body")
+villager_scarf = _scarf | add(_scarf_tail) | mat("scarf_ochre", color=(0.45, 0.31, 0.16), roughness=0.82) | flat() | unwrap() | group("villager/body")
+villager_clasp = _cloak_clasp | mat("brass_tarnished", color=(0.68, 0.52, 0.22), metallic=0.80, roughness=0.38) | flat() | unwrap() | group("villager/body")
+villager_skin_body = _neck | add(_hand_l) | add(_hand_r) | mat("skin_weathered", color=(0.72, 0.59, 0.51), roughness=0.70) | flat() | unwrap() | group("villager/body")
+
+# 2. HEAD (Weathered Coastal Face, Goatee/Beard, Dark Hair, Octagonal Tilted Beret)
+_head = loft([
+    (1.46, [(-0.045, -0.082), (0.045, -0.082), (0.066, 0.01), (0.0, 0.082), (-0.066, 0.01)]),
+    (1.54, [(-0.066, -0.096), (0.066, -0.096), (0.080, 0.025), (0.0, 0.094), (-0.080, 0.025)]),
+    (1.65, [(-0.066, -0.088), (0.066, -0.088), (0.078, 0.025), (0.0, 0.090), (-0.078, 0.025)])
+])
+_nose = box(0.022, 0.040, 0.044) | rot(-14, 0, 0) | move(0.0, -0.098, 1.56)
+_chin_beard = loft([
+    (1.445, [(-0.022, -0.088), (0.022, -0.088), (0.022, -0.055), (-0.022, -0.055)]),
+    (1.515, [(-0.045, -0.092), (0.045, -0.092), (0.045, -0.050), (-0.045, -0.050)])
+])
+_hair_back = box(0.145, 0.065, 0.13) | move(0.0, 0.070, 1.55)
+_eye_l = box(0.024, 0.016, 0.012) | move(-0.028, -0.092, 1.59)
+_eye_r = _eye_l | mirror("x")
+
+# Classic 8-sided (roundish low-poly) coastal beret, built at origin and tilted
+_beret_lower = cone(0.088, 0.125, 0.036, segs=8) | move(0.0, 0.0, 0.018)
+_beret_upper = cone(0.125, 0.065, 0.045, segs=8) | move(0.0, 0.0, 0.058)
+_beret_stem = cyl(0.010, 0.022, segs=6) | move(0.0, 0.0, 0.085)
+
+villager_head_skin = _head | add(_nose) | mat("skin_weathered", color=(0.72, 0.59, 0.51), roughness=0.70) | flat() | unwrap() | group("villager/head")
+villager_hair = _hair_back | add(_chin_beard) | mat("hair_dark_brown", color=(0.14, 0.10, 0.08), roughness=0.85) | flat() | unwrap() | group("villager/head")
+villager_eyes = _eye_l | add(_eye_r) | mat("eye_dark", color=(0.16, 0.15, 0.17), roughness=0.35) | flat() | unwrap() | group("villager/head")
+villager_beret = (_beret_lower | add(_beret_upper) | add(_beret_stem)) | rot(-6, 12, 0) | move(0.015, 0.005, 1.625) | mat("beret_navy_dark", color=(0.11, 0.13, 0.18), roughness=0.86) | flat() | unwrap() | group("villager/head")

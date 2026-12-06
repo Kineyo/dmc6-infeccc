@@ -1,9 +1,85 @@
+# ==========================================
 # Godot 4+ specific ignores
+# ==========================================
 .godot/
 /android/
+/ios/
 *.translation
 export_presets.cfg
+.export/
+*.import.tmp
 
+# Godot C# / Mono / GDExtension artifacts
+.mono/
+data_*/
+*.csproj
+*.sln
+*.user
+*.suo
+bin/
+obj/
+
+# Compiled / Exported builds
+builds/
+exports/
+*.pck
+*.apk
+*.aab
+*.ipa
+*.exe
+*.x86_64
+*.app/
+*.dmg
+*.zip
+*.tar.gz
+
+# ==========================================
+# IDEs & Editors
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.bak
+*.tmp
+
+# ==========================================
+# 3D & Asset authoring temp/backup files
+# (Mantiene intactos los fuentes de assets/prisma3d/)
+# ==========================================
+*.blend1
+*.blend2
+*.autosave
+*.tmp.*
+
+# ==========================================
 # OS generated files
+# ==========================================
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
 Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.Trash-*
+
+# ==========================================
+# Logs, crash dumps, Python cache & local environment
+# ==========================================
+*.log
+logs/
+crash_dumps/
+__pycache__/
+*.py[cod]
+.env
+.env.local
+.env.*.local
+*.pyc
+
+# ==========================================
+# Local planning documents
+# ==========================================
+PLAN_DESARROLLO.md

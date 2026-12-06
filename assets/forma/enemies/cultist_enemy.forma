@@ -1,0 +1,94 @@
+# Cultist Enemy - Low Poly PS3 Occult Sectary (~1.85m tall, Z-up, facing -Y)
+
+# 1. BODY (cultist/body)
+# Boots grounded cleanly at Z=0
+_boot_l = box(0.11, 0.22, 0.12) | bevel("top_rim", 0.02) | move(-0.13, -0.04, 0.06)
+_boot_r = box(0.11, 0.22, 0.12) | bevel("top_rim", 0.02) | move(0.13, -0.02, 0.06)
+boots = _boot_l | add(_boot_r) | mat("leather_dark", color=(0.08, 0.07, 0.07), roughness=0.85) | flat() | unwrap() | group("cultist/body")
+
+# Lower tattered robe (flared 8-sided skirt with angular gothic silhouette)
+robe_lower = loft([
+    (0.05, [(0.35, 0.0), (0.26, -0.24), (0.0, -0.32), (-0.26, -0.24), (-0.35, 0.0), (-0.25, 0.26), (0.0, 0.34), (0.25, 0.26)]),
+    (0.45, [(0.28, 0.0), (0.20, -0.20), (0.0, -0.25), (-0.20, -0.20), (-0.28, 0.0), (-0.20, 0.21), (0.0, 0.27), (0.20, 0.21)]),
+    (0.92, [(0.19, 0.0), (0.14, -0.14), (0.0, -0.16), (-0.14, -0.14), (-0.19, 0.0), (-0.14, 0.15), (0.0, 0.18), (0.14, 0.15)])
+]) | mat("robe_charcoal", color=(0.11, 0.10, 0.13), roughness=0.92) | flat() | unwrap() | group("cultist/body")
+
+# Torso & hunched upper robe
+robe_torso = loft([
+    (0.90, [(0.20, 0.0), (0.15, -0.14), (0.0, -0.17), (-0.15, -0.14), (-0.20, 0.0), (-0.15, 0.16), (0.0, 0.19), (0.15, 0.16)]),
+    (1.24, [(0.25, 0.01), (0.18, -0.14), (0.0, -0.18), (-0.18, -0.14), (-0.25, 0.01), (-0.19, 0.18), (0.0, 0.21), (0.19, 0.18)]),
+    (1.48, [(0.27, 0.0), (0.18, -0.12), (0.0, -0.15), (-0.18, -0.12), (-0.27, 0.0), (-0.19, 0.16), (0.0, 0.19), (0.19, 0.16)]),
+    (1.55, [(0.14, -0.02), (0.10, -0.10), (0.0, -0.12), (-0.10, -0.10), (-0.14, -0.02), (-0.10, 0.09), (0.0, 0.12), (0.10, 0.09)])
+]) | mat("robe_charcoal", color=(0.11, 0.10, 0.13), roughness=0.92) | flat() | unwrap() | group("cultist/body")
+
+# Crimson occult stole, waist sash & shoulder shawl (flush against torso)
+_belt = pipe(0.208, 0.15, 0.095) | scale(1.02, 0.88, 1.0) | move(0.0, 0.0, 0.90)
+_stole_front = box(0.11, 0.04, 0.60) | rot(8, 0, 0) | move(0.0, -0.17, 0.62)
+_stole_chest_l = box(0.075, 0.04, 0.42) | rot(-5, 10, 0) | move(-0.08, -0.165, 1.25)
+_stole_chest_r = box(0.075, 0.04, 0.42) | rot(-5, -10, 0) | move(0.08, -0.165, 1.25)
+_shawl = loft([
+    (1.34, [(0.29, 0.0), (0.21, -0.15), (0.0, -0.18), (-0.21, -0.15), (-0.29, 0.0), (-0.21, 0.18), (0.0, 0.21), (0.21, 0.18)]),
+    (1.50, [(0.24, -0.01), (0.17, -0.13), (0.0, -0.15), (-0.17, -0.13), (-0.24, -0.01), (-0.17, 0.15), (0.0, 0.18), (0.17, 0.15)])
+])
+cultist_trim = _belt | add(_stole_front) | add(_stole_chest_l) | add(_stole_chest_r) | add(_shawl) | mat("cult_crimson", color=(0.38, 0.06, 0.08), roughness=0.82) | flat() | unwrap() | group("cultist/body")
+
+# Tarnished iron buckle & chest sigil
+_buckle = box(0.095, 0.05, 0.095) | rot(0, 45, 0) | move(0.0, -0.19, 0.94)
+_sigil = cyl(0.055, 0.03, segs=6, axis=y) | move(0.0, -0.175, 1.28)
+cultist_metal = _buckle | add(_sigil) | mat("iron_tarnished", color=(0.24, 0.22, 0.25), metallic=0.75, roughness=0.45) | flat() | unwrap() | group("cultist/body")
+
+# Arms & wide draped sleeves (attached at shoulders ~(+/-0.22, 0, 1.40) to hands)
+_pauldron_r = sphere(0.11) | scale(1.0, 0.9, 1.1) | move(0.24, -0.02, 1.40)
+_pauldron_l = sphere(0.11) | scale(1.0, 0.9, 1.1) | move(-0.24, -0.02, 1.40)
+_sleeve_r = cone(0.085, 0.13, 0.44, segs=6) | rot(-45, 0, 14) | move(0.29, -0.18, 1.22)
+_sleeve_l = cone(0.085, 0.125, 0.42, segs=6) | rot(-32, 0, -16) | move(-0.28, -0.12, 1.23)
+cultist_sleeves = _pauldron_r | add(_pauldron_l) | add(_sleeve_r) | add(_sleeve_l) | mat("robe_charcoal", color=(0.11, 0.10, 0.13), roughness=0.92) | flat() | unwrap() | group("cultist/body")
+
+_hand_r = box(0.08, 0.09, 0.08) | rot(-15, 0, 10) | move(0.35, -0.33, 1.04)
+_hand_l = box(0.075, 0.09, 0.08) | rot(-10, 0, -15) | move(-0.33, -0.23, 1.06)
+cultist_hands = _hand_r | add(_hand_l) | mat("skin_pale", color=(0.48, 0.44, 0.41), roughness=0.78) | flat() | unwrap() | group("cultist/body")
+
+# 2. HEAD (cultist/head)
+# Open cowl hood: back/top overhang + side flaps framing a recessed dark face opening
+_hood_back = loft([
+    (1.46, [(0.16, 0.02), (0.14, -0.10), (0.09, -0.14), (0.0, -0.06), (-0.09, -0.14), (-0.14, -0.10), (-0.16, 0.02), (-0.13, 0.16), (0.0, 0.20), (0.13, 0.16)]),
+    (1.66, [(0.16, 0.0), (0.14, -0.15), (0.10, -0.21), (0.0, -0.12), (-0.10, -0.21), (-0.14, -0.15), (-0.16, 0.0), (-0.12, 0.16), (0.0, 0.19), (0.12, 0.16)]),
+    (1.78, [(0.09, 0.03), (0.07, -0.12), (0.04, -0.18), (0.0, -0.17), (-0.04, -0.18), (-0.07, -0.12), (-0.09, 0.03), (-0.07, 0.14), (0.0, 0.18), (0.07, 0.14)]),
+    (1.85, [(0.02, 0.10), (0.015, 0.05), (0.01, 0.02), (0.0, 0.01), (-0.01, 0.02), (-0.015, 0.05), (-0.02, 0.10), (-0.015, 0.14), (0.0, 0.16), (0.015, 0.14)])
+])
+# Top peak visor framing the brow
+_hood_brow = box(0.22, 0.10, 0.05) | rot(18, 0, 0) | move(0.0, -0.15, 1.71)
+cultist_hood = _hood_back | add(_hood_brow) | mat("robe_charcoal", color=(0.11, 0.10, 0.13), roughness=0.92) | flat() | unwrap() | group("cultist/head")
+
+# Abyssal shadowed face inside the cowl opening
+_face_void = cyl(0.095, 0.19, segs=8) | scale(0.95, 0.9, 1.0) | move(0.0, -0.09, 1.61)
+cultist_shadow = _face_void | mat("hood_abyss", color=(0.02, 0.02, 0.03), roughness=0.98) | flat() | unwrap() | group("cultist/head")
+
+# Pale gaunt chin protruding at bottom of hood opening
+_jaw = box(0.085, 0.085, 0.065) | bevel("top_rim", 0.015) | move(0.0, -0.14, 1.53)
+cultist_face = _jaw | mat("skin_pale", color=(0.48, 0.44, 0.41), roughness=0.78) | flat() | unwrap() | group("cultist/head")
+
+# Glowing crimson occult eyes clearly visible inside hood recess
+_eye_l = box(0.032, 0.035, 0.016) | rot(0, 14, 0) | move(-0.042, -0.175, 1.635)
+_eye_r = box(0.032, 0.035, 0.016) | rot(0, -14, 0) | move(0.042, -0.175, 1.635)
+cultist_eyes = _eye_l | add(_eye_r) | mat("eye_crimson", color=(1.0, 0.18, 0.10), emissive=(2.8, 0.25, 0.10), roughness=0.2) | flat() | unwrap() | group("cultist/head")
+
+# 3. WEAPON (cultist/weapon)
+# Right-hand Ritual Staff (grounded at Z=0.0, top sigil at Z=1.84)
+_staff_shaft = cyl(0.024, 1.56, segs=6) | move(0.35, -0.33, 0.78)
+_staff_collar = cyl(0.045, 0.09, segs=6) | move(0.35, -0.33, 1.54)
+_crescent_l = box(0.03, 0.04, 0.19) | rot(0, -28, 0) | move(0.285, -0.33, 1.66)
+_crescent_r = box(0.03, 0.04, 0.19) | rot(0, 28, 0) | move(0.415, -0.33, 1.66)
+_finial_top = cone(0.034, 0.006, 0.13, segs=4) | move(0.35, -0.33, 1.77)
+
+# Left-hand Ritual Dagger built cleanly at origin along -Y, then placed in left hand
+_d_hilt = cyl(0.018, 0.13, segs=6) | rot(90, 0, 0) | move(0.0, 0.04, 0.0)
+_d_guard = box(0.11, 0.025, 0.03) | move(0.0, -0.03, 0.0)
+_d_blade = cone(0.032, 0.004, 0.30, segs=4) | scale(0.45, 1.2, 1.0) | rot(90, 0, 0) | move(0.0, -0.18, 0.0)
+_dagger = (_d_hilt | add(_d_guard) | add(_d_blade)) | rot(-18, 0, -15) | move(-0.33, -0.23, 1.05)
+
+cultist_weapons_metal = _staff_shaft | add(_staff_collar) | add(_crescent_l) | add(_crescent_r) | add(_finial_top) | add(_dagger) | mat("ritual_iron", color=(0.24, 0.22, 0.26), metallic=0.82, roughness=0.38) | flat() | unwrap() | group("cultist/weapon")
+
+# Emissive ruby core floating inside the staff crescent
+_staff_gem = sphere(0.046) | scale(0.8, 0.6, 1.35) | move(0.35, -0.33, 1.66)
+cultist_weapon_gem = _staff_gem | mat("staff_ruby", color=(0.95, 0.12, 0.12), emissive=(2.4, 0.18, 0.12), roughness=0.15) | flat() | unwrap() | group("cultist/weapon")

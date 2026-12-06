@@ -1,0 +1,409 @@
+[gd_scene load_steps=29 format=3]
+
+[ext_resource type="Script" path="res://scripts/level_controller.gd" id="1_lvl_ctrl"]
+[ext_resource type="Environment" path="res://assets/environments/ps3_salomon_fog.tres" id="2_env"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hub_ui.tscn" id="5_hub_ui"]
+[ext_resource type="Script" path="res://scripts/npc_interactable.gd" id="6_npc"]
+[ext_resource type="PackedScene" path="res://assets/models/environments/solomonic_arch.glb" id="7_arch"]
+[ext_resource type="PackedScene" path="res://assets/models/environments/solomonic_pillar.glb" id="8_pillar"]
+[ext_resource type="PackedScene" path="res://assets/models/environments/brazier.glb" id="9_brazier"]
+[ext_resource type="PackedScene" path="res://assets/models/environments/return_portal.glb" id="10_portal"]
+[ext_resource type="PackedScene" path="res://assets/models/environments/lore_pedestal.glb" id="11_pedestal"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/villager_npc.glb" id="12_villager"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cultist_enemy.tscn" id="13_cultist"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/grotesque_hound.tscn" id="14_hound"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss_bael.tscn" id="15_boss_bael"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_basalt"]
+albedo_color = Color(0.15, 0.14, 0.16, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+material = SubResource("StandardMaterial3D_basalt")
+size = Vector3(44, 1, 52)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(44, 1, 52)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_runner"]
+albedo_color = Color(0.24, 0.21, 0.23, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_runner"]
+material = SubResource("StandardMaterial3D_runner")
+size = Vector3(5.6, 0.06, 36.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_side"]
+size = Vector3(1.5, 4.0, 52.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_end"]
+size = Vector3(44.0, 4.0, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_arch_pier"]
+size = Vector3(1.2, 5.5, 1.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pillar"]
+size = Vector3(1.3, 4.2, 1.3)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_brazier"]
+radius = 0.78
+height = 2.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pedestal_col"]
+size = Vector3(1.05, 1.4, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_portal_pier"]
+size = Vector3(0.7, 4.5, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_interact"]
+size = Vector3(3.2, 2.6, 3.2)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_npc_col"]
+radius = 0.36
+height = 1.75
+
+[node name="Level01Bael" type="Node3D"]
+script = ExtResource("1_lvl_ctrl")
+level_id = 1
+demon_king_name = "Bael"
+lore_pedestal_path = NodePath("LorePedestal")
+return_portal_path = NodePath("ReturnTownPortal")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_env")
+
+[node name="CrimsonMoonLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 18, 0)
+light_color = Color(0.82, 0.56, 0.54, 1)
+light_energy = 0.95
+shadow_enabled = true
+
+[node name="GroundCollision" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -4)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GroundCollision"]
+shape = SubResource("BoxShape3D_ground")
+
+[node name="FloorMesh" type="MeshInstance3D" parent="GroundCollision"]
+mesh = SubResource("BoxMesh_ground")
+
+[node name="ProcessionRunner" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -3)
+mesh = SubResource("BoxMesh_runner")
+
+[node name="BoundaryWalls" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WestWall" type="CollisionShape3D" parent="BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.5, 2.0, -4)
+shape = SubResource("BoxShape3D_wall_side")
+
+[node name="EastWall" type="CollisionShape3D" parent="BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 2.0, -4)
+shape = SubResource("BoxShape3D_wall_side")
+
+[node name="SouthWall" type="CollisionShape3D" parent="BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 21.5)
+shape = SubResource("BoxShape3D_wall_end")
+
+[node name="NorthWall" type="CollisionShape3D" parent="BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, -29.5)
+shape = SubResource("BoxShape3D_wall_end")
+
+[node name="SolomonicArchEntry" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="SolomonicArchEntry" instance=ExtResource("7_arch")]
+
+[node name="PierLeft" type="CollisionShape3D" parent="SolomonicArchEntry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.05, 2.75, 0)
+shape = SubResource("BoxShape3D_arch_pier")
+
+[node name="PierRight" type="CollisionShape3D" parent="SolomonicArchEntry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 2.75, 0)
+shape = SubResource("BoxShape3D_arch_pier")
+
+[node name="SolomonicArchSanctum" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="SolomonicArchSanctum" instance=ExtResource("7_arch")]
+
+[node name="PierLeft" type="CollisionShape3D" parent="SolomonicArchSanctum"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.05, 2.75, 0)
+shape = SubResource("BoxShape3D_arch_pier")
+
+[node name="PierRight" type="CollisionShape3D" parent="SolomonicArchSanctum"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 2.75, 0)
+shape = SubResource("BoxShape3D_arch_pier")
+
+[node name="PillarNW" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, -18)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="PillarNW" instance=ExtResource("8_pillar")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PillarNW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="PillarNE" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, -18)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="PillarNE" instance=ExtResource("8_pillar")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PillarNE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="PillarMidW" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, -4)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="PillarMidW" instance=ExtResource("8_pillar")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PillarMidW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="PillarMidE" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, -4)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="PillarMidE" instance=ExtResource("8_pillar")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PillarMidE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="PillarSW" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, 8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="PillarSW" instance=ExtResource("8_pillar")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PillarSW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="PillarSE" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="PillarSE" instance=ExtResource("8_pillar")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PillarSE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="BrazierEntryW" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 11.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="BrazierEntryW" instance=ExtResource("9_brazier")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BrazierEntryW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("CylinderShape3D_brazier")
+
+[node name="FlameLight" type="OmniLight3D" parent="BrazierEntryW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+light_color = Color(1.0, 0.56, 0.18, 1)
+light_energy = 3.2
+omni_range = 12.0
+
+[node name="BrazierEntryE" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 11.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="BrazierEntryE" instance=ExtResource("9_brazier")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BrazierEntryE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("CylinderShape3D_brazier")
+
+[node name="FlameLight" type="OmniLight3D" parent="BrazierEntryE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+light_color = Color(1.0, 0.56, 0.18, 1)
+light_energy = 3.2
+omni_range = 12.0
+
+[node name="BrazierMidW" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -2.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="BrazierMidW" instance=ExtResource("9_brazier")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BrazierMidW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("CylinderShape3D_brazier")
+
+[node name="BrazierMidE" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -2.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="BrazierMidE" instance=ExtResource("9_brazier")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BrazierMidE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("CylinderShape3D_brazier")
+
+[node name="BrazierBossW" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, -16.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="BrazierBossW" instance=ExtResource("9_brazier")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BrazierBossW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("CylinderShape3D_brazier")
+
+[node name="FlameLight" type="OmniLight3D" parent="BrazierBossW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+light_color = Color(1.0, 0.5, 0.18, 1)
+light_energy = 3.8
+omni_range = 14.0
+
+[node name="BrazierBossE" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -16.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="BrazierBossE" instance=ExtResource("9_brazier")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BrazierBossE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("CylinderShape3D_brazier")
+
+[node name="FlameLight" type="OmniLight3D" parent="BrazierBossE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+light_color = Color(1.0, 0.5, 0.18, 1)
+light_energy = 3.8
+omni_range = 14.0
+
+[node name="LorePedestal" type="Area3D" parent="."]
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 6.2, 0, 9.5)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("6_npc")
+interaction_type = 0
+display_name = "Crónica de Bael y el Ex-Pastor"
+prompt_text = "[E] Leer Crónica"
+dialogue_lines = PackedStringArray("Crónica I — Umbral del Rey Bael:", "Aquí rompió el ex-pastor el primer sello salomónico. Derrota a Bael para reclamar este fragmento de lore y abrir el camino hacia Paimon.")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LorePedestal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.4)
+shape = SubResource("BoxShape3D_interact")
+
+[node name="PedestalModel" parent="LorePedestal" instance=ExtResource("11_pedestal")]
+
+[node name="PedestalCollider" type="StaticBody3D" parent="LorePedestal"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LorePedestal/PedestalCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("BoxShape3D_pedestal_col")
+
+[node name="LoreLight" type="OmniLight3D" parent="LorePedestal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0.2)
+light_color = Color(0.95, 0.32, 0.24, 1)
+light_energy = 1.8
+omni_range = 6.0
+
+[node name="ReturnTownPortal" type="Area3D" parent="."]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -7.2, 0, 9.5)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("6_npc")
+interaction_type = 5
+display_name = "Portal de Regreso al Pueblo"
+prompt_text = "[E] Regresar al Pueblo"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ReturnTownPortal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.8)
+shape = SubResource("BoxShape3D_interact")
+
+[node name="PortalModel" parent="ReturnTownPortal" instance=ExtResource("10_portal")]
+
+[node name="PortalCollider" type="StaticBody3D" parent="ReturnTownPortal"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="PierLeft" type="CollisionShape3D" parent="ReturnTownPortal/PortalCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 2.2, 0)
+shape = SubResource("BoxShape3D_portal_pier")
+
+[node name="PierRight" type="CollisionShape3D" parent="ReturnTownPortal/PortalCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 2.2, 0)
+shape = SubResource("BoxShape3D_portal_pier")
+
+[node name="PortalLight" type="OmniLight3D" parent="ReturnTownPortal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0.5)
+light_color = Color(0.38, 0.82, 1.0, 1)
+light_energy = 3.2
+omni_range = 9.0
+
+[node name="SideQuestNPC" type="Area3D" parent="."]
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 4.2, 0, 6.2)
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("6_npc")
+interaction_type = 0
+display_name = "Sobreviviente del Puerto"
+prompt_text = "[E] Hablar"
+dialogue_lines = PackedStringArray("¡Ten cuidado, exorcista! Los sectarios y sabuesos custodian el camino hacia el Rey Bael.", "Cuando derrotes a Bael, el sello quedará purificado y podrás volver al pueblo por el espejo.")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SideQuestNPC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("BoxShape3D_interact")
+
+[node name="VillagerModel" parent="SideQuestNPC" instance=ExtResource("12_villager")]
+
+[node name="BodyCollider" type="StaticBody3D" parent="SideQuestNPC"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SideQuestNPC/BodyCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+shape = SubResource("CapsuleShape3D_npc_col")
+
+[node name="CultistNorthW" parent="." instance=ExtResource("13_cultist")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.05, 0.5)
+
+[node name="CultistNorthE" parent="." instance=ExtResource("13_cultist")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.05, 0.5)
+
+[node name="HoundGuardW" parent="." instance=ExtResource("14_hound")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0.05, -9.5)
+
+[node name="HoundGuardE" parent="." instance=ExtResource("14_hound")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.05, -9.5)
+
+[node name="BossBael" parent="." instance=ExtResource("15_boss_bael")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -16.5)
+level_controller_path = NodePath("..")
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 9.5)
+
+[node name="HubUI" parent="." instance=ExtResource("5_hub_ui")]
