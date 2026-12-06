@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://t3pbwo8oixoq"
 path.s3tc="res://.godot/imported/francisco_coat.png-754eca62e1592612a7435af8510b3409.s3tc.ctex"
+path.etc2="res://.godot/imported/francisco_coat.png-754eca62e1592612a7435af8510b3409.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/francisco_coat.png"
-dest_files=["res://.godot/imported/francisco_coat.png-754eca62e1592612a7435af8510b3409.s3tc.ctex"]
+dest_files=["res://.godot/imported/francisco_coat.png-754eca62e1592612a7435af8510b3409.s3tc.ctex", "res://.godot/imported/francisco_coat.png-754eca62e1592612a7435af8510b3409.etc2.ctex"]
 
 [params]
 

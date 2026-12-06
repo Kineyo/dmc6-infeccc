@@ -25,13 +25,20 @@ extends Node3D
 @onready var spring_arm: SpringArm3D = get_node_or_null("SpringArm3D")
 @onready var camera: Camera3D = get_node_or_null("SpringArm3D/Camera3D")
 
+const SETTINGS_PATH: String = "user://mirror_settings.cfg"
+
 var _follow_target: Node3D
 var _locked_target: Node3D
 var _target_yaw: float = 0.0
 var _target_pitch: float = 0.0
+var _camera_sensitivity_mult: float = 1.0
+var _camera_touch_id: int = -1
 
 
 func _ready() -> void:
+	add_to_group("camera_orbit")
+	reload_settings()
+
 	_follow_target = get_parent() as Node3D
 	_target_yaw = deg_to_rad(yaw_deg)
 	_target_pitch = deg_to_rad(clampf(pitch_deg, min_pitch_deg, max_pitch_deg))
@@ -51,7 +58,16 @@ func _ready() -> void:
 	if camera:
 		camera.fov = camera_fov
 
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if not OS.has_feature("mobile"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func reload_settings() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(SETTINGS_PATH) == OK:
+		_camera_sensitivity_mult = clampf(float(cfg.get_value("controls", "camera_sensitivity", 1.0)), 0.2, 2.5)
+	else:
+		_camera_sensitivity_mult = 1.0
 
 
 func set_locked_target(target: Node3D) -> void:
@@ -66,17 +82,35 @@ func _is_hub_modal_open() -> bool:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _is_hub_modal_open():
+	if _is_hub_modal_open() or get_tree().paused:
+		_camera_touch_id = -1
 		return
 
-	if event.is_action_pressed("ui_cancel"):
-		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		else:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if event is InputEventScreenTouch:
+		var touch := event as InputEventScreenTouch
+		if touch.pressed:
+			if _camera_touch_id == -1:
+				var vp_w := get_viewport().get_visible_rect().size.x
+				if touch.position.x >= vp_w * 0.5:
+					_camera_touch_id = touch.index
+		elif touch.index == _camera_touch_id:
+			_camera_touch_id = -1
 		return
 
-	if event is InputEventMouseButton:
+	if event is InputEventScreenDrag:
+		var drag := event as InputEventScreenDrag
+		if drag.index == _camera_touch_id:
+			var touch_sens := sensitivity * 1.4 * _camera_sensitivity_mult
+			_target_yaw -= drag.relative.x * touch_sens
+			if allow_mouse_pitch:
+				_target_pitch = clampf(
+					_target_pitch - drag.relative.y * touch_sens,
+					deg_to_rad(min_pitch_deg),
+					deg_to_rad(max_pitch_deg)
+				)
+		return
+
+	if not OS.has_feature("mobile") and event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
 		if mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
 			if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
@@ -86,10 +120,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var mm := event as InputEventMouseMotion
-		_target_yaw -= mm.relative.x * sensitivity
+		var mouse_sens := sensitivity * _camera_sensitivity_mult
+		_target_yaw -= mm.relative.x * mouse_sens
 		if allow_mouse_pitch:
 			_target_pitch = clampf(
-				_target_pitch - mm.relative.y * sensitivity,
+				_target_pitch - mm.relative.y * mouse_sens,
 				deg_to_rad(min_pitch_deg),
 				deg_to_rad(max_pitch_deg)
 			)

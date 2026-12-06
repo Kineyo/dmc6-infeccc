@@ -34,7 +34,7 @@ const SAVE_PATH: String = "user://mirror_savegame.dat"
 @export var max_hp: int = 100
 @export var base_attack_damage: int = 18
 @export var hit_invuln_duration: float = 0.55
-@export var stagger_duration: float = 0.24
+@export var stagger_duration: float = 0.16
 @export var respawn_delay: float = 1.2
 
 @export_group("Player Movement (Francisco)")
@@ -51,10 +51,10 @@ const SAVE_PATH: String = "user://mirror_savegame.dat"
 @export var dodge_duration: float = 0.28
 @export var dodge_cooldown: float = 0.45
 @export var max_combo_hits: int = 4
-@export var combo_reset_time: float = 0.85
+@export var combo_reset_time: float = 0.75
 @export var lock_on_range: float = 20.0
 @export var attack_impulse: float = 5.5
-@export var attack_recovery_duration: float = 0.36
+@export var attack_recovery_duration: float = 0.24
 @export var yamagh_speed_multiplier: float = 1.2
 @export var yamagh_damage_multiplier: float = 1.35
 
@@ -81,6 +81,13 @@ const SAVE_PATH: String = "user://mirror_savegame.dat"
 var _body: CharacterBody3D
 var _visual_mesh: Node3D
 var _weapon_node: Node3D
+var _arm_l_pivot: Node3D
+var _arm_r_pivot: Node3D
+var _leg_l_pivot: Node3D
+var _leg_r_pivot: Node3D
+var _head_pivot: Node3D
+var _coat_node: Node3D
+var _body_node: Node3D
 var _camera_pivot: Node3D
 var _hitbox_area: Area3D
 var _hurtbox_area: Area3D
@@ -161,7 +168,7 @@ func _resolve_3d_references() -> void:
 		_yamagh_node = _body.get_node_or_null("YamaghCompanion")
 
 		if _visual_mesh:
-			_weapon_node = _visual_mesh.find_child("*weapon*", true, false) as Node3D
+			_setup_limb_pivots()
 			if _weapon_node:
 				_weapon_base_rot = _weapon_node.rotation
 
@@ -502,12 +509,34 @@ func _request_scene_load(target_path: String) -> void:
 	if _is_loading:
 		return
 	if not ResourceLoader.exists(target_path):
-		push_warning("Escena no encontrada aún: " + target_path)
+		var msg := "Escena no encontrada aún: " + target_path
+		push_warning(msg)
+		if loading_overlay:
+			var loading_label := loading_overlay.find_child("LoadingLabel", true, false) as Label
+			if loading_label:
+				loading_label.text = msg
+			if loading_bar:
+				loading_bar.visible = false
+			loading_overlay.visible = true
+			get_tree().create_timer(2.5).timeout.connect(func() -> void:
+				if not _is_loading and is_instance_valid(loading_overlay):
+					loading_overlay.visible = false
+					if loading_bar:
+						loading_bar.visible = true
+					if loading_label and is_instance_valid(loading_label):
+						loading_label.text = "Cargando..."
+			)
+		else:
+			get_tree().call_group("gameplay_hud", "show_banner", msg, 4.0)
 		return
 	_is_loading = true
 	if loading_overlay:
+		var loading_label := loading_overlay.find_child("LoadingLabel", true, false) as Label
+		if loading_label:
+			loading_label.text = "Cargando..."
 		loading_overlay.visible = true
 	if loading_bar:
+		loading_bar.visible = true
 		loading_bar.value = 0.0
 	ResourceLoader.load_threaded_request(target_path)
 
@@ -721,12 +750,20 @@ func _start_melee_attack() -> void:
 
 func _process_attack_state(delta: float) -> void:
 	_attack_recovery_timer -= delta
-	_body.velocity.x = move_toward(_body.velocity.x, 0.0, 28.0 * delta)
-	_body.velocity.z = move_toward(_body.velocity.z, 0.0, 28.0 * delta)
 
-	if not _body.is_on_floor():
-		_body.velocity.y = move_toward(_body.velocity.y, -1.5, _gravity * delta)
+	# Allow running and strafing while attacking so the player is never rooted in place.
+	var dir := _get_camera_relative_input()
+	if dir != Vector3.ZERO:
+		var base_spd := (sprint_speed * 0.78) if (Input.is_action_pressed("sprint") and not locked_target) else (move_speed * 0.85)
+		var yamagh_mult := (yamagh_speed_multiplier * (1.08 if _yamagh_buff_mult > 1.0 else 1.0)) if _is_yamagh_curse_active else 1.0
+		var spd := base_spd * yamagh_mult
+		_body.velocity.x = move_toward(_body.velocity.x, dir.x * spd, acceleration * 0.85 * delta)
+		_body.velocity.z = move_toward(_body.velocity.z, dir.z * spd, acceleration * 0.85 * delta)
+	else:
+		_body.velocity.x = move_toward(_body.velocity.x, 0.0, 22.0 * delta)
+		_body.velocity.z = move_toward(_body.velocity.z, 0.0, 22.0 * delta)
 
+	_apply_gravity(delta)
 	_body.move_and_slide()
 
 	if Input.is_action_just_pressed("attack_melee"):
@@ -736,6 +773,12 @@ func _process_attack_state(delta: float) -> void:
 		if _hitbox_area:
 			_hitbox_area.monitoring = false
 		_start_dodge()
+		return
+
+	if Input.is_action_just_pressed("jump") and _body.is_on_floor() and _attack_recovery_timer <= attack_recovery_duration * 0.55:
+		if _hitbox_area:
+			_hitbox_area.monitoring = false
+		_perform_jump(jump_velocity)
 		return
 
 	if _attack_recovery_timer <= 0.0:
@@ -753,6 +796,10 @@ func _process_stagger_state(delta: float) -> void:
 	_body.velocity.z = move_toward(_body.velocity.z, 0.0, 24.0 * delta)
 	_apply_gravity(delta)
 	_body.move_and_slide()
+
+	if Input.is_action_just_pressed("dodge") and _dodge_cooldown_timer <= 0.0 and _stagger_timer <= stagger_duration * 0.65:
+		_start_dodge()
+		return
 
 	if _stagger_timer <= 0.0:
 		current_state = PlayerState.IDLE_RUN if _body.is_on_floor() else PlayerState.AIRBORNE
@@ -809,6 +856,50 @@ func _update_visual_rotation(delta: float) -> void:
 		_visual_mesh.rotation.y = lerp_angle(_visual_mesh.rotation.y, target_angle, rotation_speed * delta)
 
 
+func _wrap_limb_pivot(node_name: String, joint_pos: Vector3, pivot_suffix: String = "_pivot") -> Node3D:
+	if not _visual_mesh:
+		return null
+	var target := _visual_mesh.find_child(node_name, true, false) as Node3D
+	if not target or not target.get_parent():
+		return null
+	var parent_node := target.get_parent()
+	var pivot := Node3D.new()
+	pivot.name = node_name + pivot_suffix
+	pivot.position = joint_pos
+	parent_node.add_child(pivot)
+	parent_node.remove_child(target)
+	pivot.add_child(target)
+	target.position -= joint_pos
+	return pivot
+
+
+func _setup_limb_pivots() -> void:
+	_body_node = _visual_mesh.find_child("body", true, false) as Node3D
+	_coat_node = _visual_mesh.find_child("coat", true, false) as Node3D
+	_arm_l_pivot = _wrap_limb_pivot("arm_l", Vector3(-0.23, 1.33, 0.0))
+	_arm_r_pivot = _wrap_limb_pivot("arm_r", Vector3(0.23, 1.33, 0.0))
+	_leg_l_pivot = _wrap_limb_pivot("leg_l", Vector3(-0.12, 0.85, 0.0))
+	_leg_r_pivot = _wrap_limb_pivot("leg_r", Vector3(0.12, 0.85, 0.0))
+	_head_pivot = _wrap_limb_pivot("head", Vector3(0.0, 1.48, 0.0))
+
+	var raw_weapon := _visual_mesh.find_child("weapon", true, false) as Node3D
+	if not raw_weapon:
+		raw_weapon = _visual_mesh.find_child("*weapon*", true, false) as Node3D
+	if raw_weapon and _arm_r_pivot:
+		# Parent sword under right-shoulder pivot with a wrist pivot at the right hand (0.30, 1.00, 0.23).
+		var wrist := Node3D.new()
+		wrist.name = "weapon_wrist_pivot"
+		wrist.position = Vector3(0.07, -0.33, 0.23)
+		_arm_r_pivot.add_child(wrist)
+		if raw_weapon.get_parent():
+			raw_weapon.get_parent().remove_child(raw_weapon)
+		wrist.add_child(raw_weapon)
+		raw_weapon.position = Vector3(-0.30, -1.00, -0.23)
+		_weapon_node = wrist
+	else:
+		_weapon_node = raw_weapon
+
+
 func _update_procedural_animation(delta: float) -> void:
 	if not _visual_mesh:
 		return
@@ -817,49 +908,107 @@ func _update_procedural_animation(delta: float) -> void:
 	var horiz_speed := Vector2(_body.velocity.x, _body.velocity.z).length()
 	var target_pos_y := 0.0
 	var target_pitch := 0.0
+	var target_yaw_twist := 0.0
 	var target_roll := 0.0
 	var target_scale := Vector3.ONE
+
+	var arm_l_rot := Vector3(0.06, 0.0, 0.05)
+	var arm_r_rot := Vector3(-0.10, 0.0, -0.08)
+	var leg_l_rot := Vector3.ZERO
+	var leg_r_rot := Vector3.ZERO
+	var head_rot := Vector3.ZERO
 	var weapon_rot_offset := Vector3.ZERO
 
 	match current_state:
 		PlayerState.IDLE_RUN:
 			if horiz_speed > 0.45:
-				var stride_freq := clampf(horiz_speed * 1.15, 7.0, 14.5)
-				target_pos_y = absf(sin(_anim_time * stride_freq)) * 0.065
-				target_pitch = -clampf(horiz_speed / sprint_speed, 0.0, 1.0) * 0.14
-				target_roll = sin(_anim_time * stride_freq) * 0.055
+				var stride_freq := clampf(horiz_speed * 1.15, 6.5, 14.0)
+				var stride_amp := clampf(horiz_speed / move_speed, 0.25, 1.15)
+				var phase := _anim_time * stride_freq
+				var s := sin(phase)
+				target_pos_y = absf(s) * 0.075 * stride_amp
+				target_pitch = -clampf(horiz_speed / sprint_speed, 0.0, 1.0) * 0.16
+				target_roll = s * 0.045 * stride_amp
+				target_yaw_twist = s * 0.09 * stride_amp
+
+				leg_l_rot = Vector3(s * 0.68 * stride_amp, 0.0, 0.0)
+				leg_r_rot = Vector3(-s * 0.68 * stride_amp, 0.0, 0.0)
+				arm_l_rot = Vector3(-s * 0.52 * stride_amp + 0.14, 0.0, 0.10)
+				arm_r_rot = Vector3(s * 0.48 * stride_amp - 0.18, 0.0, -0.14)
+				head_rot = Vector3(-target_pitch * 0.5, -target_yaw_twist * 0.6, 0.0)
 			else:
-				target_pos_y = sin(_anim_time * 2.4) * 0.022
+				var breath := sin(_anim_time * 2.2)
+				target_pos_y = breath * 0.020
+				arm_l_rot = Vector3(0.08 + breath * 0.05, 0.0, 0.06)
+				arm_r_rot = Vector3(-0.12 - breath * 0.04, 0.0, -0.08)
+				head_rot = Vector3(breath * 0.03, sin(_anim_time * 0.85) * 0.08, 0.0)
 		PlayerState.AIRBORNE:
 			target_pitch = clampf(-_body.velocity.y * 0.025, -0.22, 0.22)
 			target_scale = Vector3(0.96, 1.06, 0.96)
+			leg_l_rot = Vector3(0.38, 0.0, 0.0)
+			leg_r_rot = Vector3(-0.28, 0.0, 0.0)
+			arm_l_rot = Vector3(-0.35, 0.0, 0.48)
+			arm_r_rot = Vector3(-0.35, 0.0, -0.48)
 		PlayerState.DODGING:
 			target_pos_y = -0.14
-			target_pitch = -0.28
+			target_pitch = -0.32
 			target_scale = Vector3(1.08, 0.84, 1.08)
+			arm_l_rot = Vector3(-0.75, 0.0, 0.20)
+			arm_r_rot = Vector3(-0.75, 0.0, -0.20)
+			leg_l_rot = Vector3(0.45, 0.0, 0.0)
+			leg_r_rot = Vector3(-0.55, 0.0, 0.0)
 		PlayerState.ATTACKING:
 			var t := 1.0 - clampf(_attack_recovery_timer / maxf(attack_recovery_duration, 0.01), 0.0, 1.0)
 			var swing := sin(t * PI)
+			var stride_run := 0.0
+			if horiz_speed > 0.6:
+				stride_run = sin(_anim_time * 10.5) * 0.42
 			match _combo_step:
 				1:
+					# Wide forehand horizontal slash (right shoulder + torso twist)
 					target_pitch = -0.18 * swing
-					target_roll = -0.22 * swing
-					weapon_rot_offset = Vector3(0.85 * swing, 1.1 * (t - 0.5), 0.4 * swing)
+					target_yaw_twist = lerpf(-0.35, 0.42, t)
+					target_roll = -0.15 * swing
+					arm_r_rot = Vector3(lerpf(-0.95, 1.15, t), lerpf(-0.85, 1.05, t), -0.55 * swing)
+					arm_l_rot = Vector3(-0.45 * swing, 0.0, 0.25 * swing)
+					leg_l_rot = Vector3(0.35 + stride_run, 0.0, 0.0)
+					leg_r_rot = Vector3(-0.35 - stride_run, 0.0, 0.0)
+					weapon_rot_offset = Vector3(0.55 * swing, 0.65 * (t - 0.5), 0.30 * swing)
 				2:
-					target_pitch = -0.2 * swing
-					target_roll = 0.24 * swing
-					weapon_rot_offset = Vector3(0.9 * swing, -1.2 * (t - 0.5), -0.45 * swing)
+					# Backhand reverse slash
+					target_pitch = -0.20 * swing
+					target_yaw_twist = lerpf(0.40, -0.42, t)
+					target_roll = 0.16 * swing
+					arm_r_rot = Vector3(lerpf(1.05, -0.85, t), lerpf(0.95, -0.95, t), 0.35 * swing)
+					arm_l_rot = Vector3(0.35 * swing, 0.0, 0.22)
+					leg_l_rot = Vector3(-0.35 + stride_run, 0.0, 0.0)
+					leg_r_rot = Vector3(0.35 - stride_run, 0.0, 0.0)
+					weapon_rot_offset = Vector3(0.60 * swing, -0.75 * (t - 0.5), -0.35 * swing)
 				3:
+					# Rising diagonal uppercut
 					target_pitch = -0.12 * swing
-					weapon_rot_offset = Vector3(-1.1 * swing, 0.6 * swing, 0.2 * swing)
+					target_yaw_twist = lerpf(-0.25, 0.30, t)
+					arm_r_rot = Vector3(lerpf(1.15, -1.55, t), lerpf(0.45, -0.55, t), -0.35 * swing)
+					arm_l_rot = Vector3(-0.55 * swing, 0.0, 0.32)
+					leg_l_rot = Vector3(0.42 + stride_run, 0.0, 0.0)
+					leg_r_rot = Vector3(-0.42 - stride_run, 0.0, 0.0)
+					weapon_rot_offset = Vector3(-0.65 * swing, 0.35 * swing, 0.15 * swing)
 				_:
+					# Overhead finisher slam
 					target_pos_y = 0.12 * swing
-					target_pitch = -0.34 * swing
+					target_pitch = lerpf(0.18, -0.36, t)
 					target_scale = Vector3(1.06, 0.94, 1.06)
-					weapon_rot_offset = Vector3(1.35 * swing, 0.0, 0.0)
+					arm_r_rot = Vector3(lerpf(-2.15, 1.35, t), 0.0, -0.15)
+					arm_l_rot = Vector3(lerpf(-1.20, 0.55, t), 0.0, 0.25)
+					leg_l_rot = Vector3(0.50 + stride_run, 0.0, 0.0)
+					leg_r_rot = Vector3(-0.45 - stride_run, 0.0, 0.0)
+					weapon_rot_offset = Vector3(0.85 * swing, 0.0, 0.0)
 		PlayerState.STAGGERED:
 			target_pitch = 0.26
 			target_scale = Vector3(1.06, 0.92, 1.06)
+			arm_l_rot = Vector3(-0.45, 0.0, 0.45)
+			arm_r_rot = Vector3(-0.45, 0.0, -0.45)
+			head_rot = Vector3(-0.25, 0.0, 0.0)
 		PlayerState.DEAD:
 			target_pos_y = -0.55
 			target_pitch = 1.25
@@ -867,12 +1016,26 @@ func _update_procedural_animation(delta: float) -> void:
 	if _hit_flash_timer > 0.0:
 		target_scale *= 1.04
 
-	var anim_t := clampf(16.0 * delta, 0.0, 1.0)
+	var anim_t := clampf(18.0 * delta, 0.0, 1.0)
 	_visual_mesh.position.y = lerpf(_visual_mesh.position.y, target_pos_y, anim_t)
 	_visual_mesh.rotation.x = lerpf(_visual_mesh.rotation.x, target_pitch, anim_t)
 	_visual_mesh.rotation.z = lerpf(_visual_mesh.rotation.z, target_roll, anim_t)
 	_visual_mesh.scale = _visual_mesh.scale.lerp(target_scale, anim_t)
 
+	if _body_node:
+		_body_node.rotation.y = lerpf(_body_node.rotation.y, target_yaw_twist, anim_t)
+	if _coat_node:
+		_coat_node.rotation.y = lerpf(_coat_node.rotation.y, target_yaw_twist * 0.85, anim_t)
+	if _arm_l_pivot:
+		_arm_l_pivot.rotation = _arm_l_pivot.rotation.lerp(arm_l_rot, anim_t)
+	if _arm_r_pivot:
+		_arm_r_pivot.rotation = _arm_r_pivot.rotation.lerp(arm_r_rot, anim_t)
+	if _leg_l_pivot:
+		_leg_l_pivot.rotation = _leg_l_pivot.rotation.lerp(leg_l_rot, anim_t)
+	if _leg_r_pivot:
+		_leg_r_pivot.rotation = _leg_r_pivot.rotation.lerp(leg_r_rot, anim_t)
+	if _head_pivot:
+		_head_pivot.rotation = _head_pivot.rotation.lerp(head_rot, anim_t)
 	if _weapon_node:
 		_weapon_node.rotation = _weapon_node.rotation.lerp(_weapon_base_rot + weapon_rot_offset, anim_t)
 

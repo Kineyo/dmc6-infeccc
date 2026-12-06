@@ -40,16 +40,16 @@ _bbuckle2_l = box(0.024, 0.020, 0.032) | bevel("all", 0.004) | move(-0.197, -0.0
 _bbuckle3_l = box(0.024, 0.020, 0.032) | bevel("all", 0.004) | move(-0.200, -0.02, 0.36)
 
 _bstraps_l = _bstrap1_l | add(_bstrap2_l) | add(_bstrap3_l)
-_bstraps_r = _bstraps_l | mirror("x")
+_bstraps_r = _bstraps_l | scale(-1, 1, 1)
 _bbuckles_l = _bbuckle1_l | add(_bbuckle2_l) | add(_bbuckle3_l)
-_bbuckles_r = _bbuckles_l | mirror("x")
+_bbuckles_r = _bbuckles_l | scale(-1, 1, 1)
 
 _leg_l = loft([
     (0.41, [(-0.058, -0.062), (0.0, -0.068), (0.058, -0.062), (0.064, 0.0), (0.058, 0.062), (0.0, 0.068), (-0.058, 0.062), (-0.064, 0.0)]),
     (0.62, [(-0.068, -0.070), (0.0, -0.078), (0.068, -0.070), (0.075, 0.0), (0.068, 0.070), (0.0, 0.078), (-0.068, 0.070), (-0.075, 0.0)]),
     (0.88, [(-0.082, -0.082), (0.0, -0.090), (0.082, -0.082), (0.090, 0.0), (0.082, 0.082), (0.0, 0.090), (-0.082, 0.082), (-0.090, 0.0)])
 ]) | move(-0.13, 0.0, 0.0)
-_leg_r = _leg_l | mirror("x")
+_leg_r = _leg_l | scale(-1, 1, 1)
 
 _pelvis = loft([
     (0.83, [(-0.16, -0.09), (0.0, -0.105), (0.16, -0.09), (0.185, 0.0), (0.16, 0.095), (0.0, 0.11), (-0.16, 0.095), (-0.185, 0.0)]),
@@ -310,20 +310,34 @@ def part_lantern(e, grp) = e | mat("lantern_glow", color=(0.98, 0.70, 0.24), rou
 def part_crimson(e, grp) = e | mat("rune_crimson", color=(0.48, 0.09, 0.11), roughness=0.68, emissive=(0.35, 0.05, 0.04)) | flat() | unwrap(angle=45, margin=0.015) | group(grp)
 
 # Body parts
-f_boot_heels = part_ldark(_heel_l | add(_heel_l | mirror("x")), "francisco/body")
-f_boot_soles = part_ldark(_sole_l | add(_sole_l | mirror("x")), "francisco/body")
-f_boot_bodies = part_ldark(_boot_body_l | add(_boot_body_l | mirror("x")), "francisco/body")
-f_boot_cuffs = part_ldark(_boot_cuff_l | add(_boot_cuff_l | mirror("x")), "francisco/body")
-f_boot_straps = part_lworn(_bstraps_l | add(_bstraps_r), "francisco/body")
-f_boot_buckles = part_brass(_bbuckles_l | add(_bbuckles_r), "francisco/body")
+f_boot_heels_l = part_ldark(_heel_l, "francisco/leg_l")
+f_boot_soles_l = part_ldark(_sole_l, "francisco/leg_l")
+f_boot_bodies_l = part_ldark(_boot_body_l, "francisco/leg_l")
+f_boot_cuffs_l = part_ldark(_boot_cuff_l, "francisco/leg_l")
+f_boot_straps_l = part_lworn(_bstraps_l, "francisco/leg_l")
+f_boot_buckles_l = part_brass(_bbuckles_l, "francisco/leg_l")
+f_leg_l = part_vest(_leg_l, "francisco/leg_l")
 
-f_legs = part_vest(_leg_l | add(_leg_r), "francisco/body")
+f_boot_heels_r = part_ldark(_heel_l | scale(-1, 1, 1), "francisco/leg_r")
+f_boot_soles_r = part_ldark(_sole_l | scale(-1, 1, 1), "francisco/leg_r")
+f_boot_bodies_r = part_ldark(_boot_body_l | scale(-1, 1, 1), "francisco/leg_r")
+f_boot_cuffs_r = part_ldark(_boot_cuff_l | scale(-1, 1, 1), "francisco/leg_r")
+f_boot_straps_r = part_lworn(_bstraps_r, "francisco/leg_r")
+f_boot_buckles_r = part_brass(_bbuckles_r, "francisco/leg_r")
+f_leg_r = part_vest(_leg_r, "francisco/leg_r")
+
 f_pelvis_torso = part_vest(_pelvis | add(_torso), "francisco/body")
 f_vest_seam = part_ldark(_vest_seam, "francisco/body")
 f_vest_btns = part_brass(_btn1 | add(_btn2) | add(_btn3) | add(_btn4), "francisco/body")
 f_neck = part_skin(_neck, "francisco/body")
-f_arms = part_vest(_arm_l | add(_arm_r), "francisco/body")
-f_gloves = part_ldark(_glove_l | add(_glove_r), "francisco/body")
+
+f_arm_l = part_vest(_arm_l, "francisco/arm_l")
+f_glove_l = part_ldark(_glove_l, "francisco/arm_l")
+f_coat_cuff_l = part_coat(_cuff_l, "francisco/arm_l")
+
+f_arm_r = part_vest(_arm_r, "francisco/arm_r")
+f_glove_r = part_ldark(_glove_r, "francisco/arm_r")
+f_coat_cuff_r = part_coat(_cuff_r, "francisco/arm_r")
 
 f_belt = part_lworn(_belt, "francisco/body")
 f_buckle = part_brass(_buckle_frame | add(_buckle_pin), "francisco/body")
@@ -335,11 +349,11 @@ f_satchel_latch = part_brass(_satchel_latch, "francisco/body")
 f_pouch_r = part_lworn(_pouch_r, "francisco/body")
 f_chest_cross = part_silver(_chest_cross_v | add(_chest_cross_h), "francisco/body")
 
-f_lantern_cap = part_brass(_lantern_cap, "francisco/body")
-f_lantern_base = part_brass(_lantern_base, "francisco/body")
-f_lantern_rings = part_brass(_lantern_mid_ring | add(_lantern_handle), "francisco/body")
-f_lantern_struts = part_brass(_l_s1 | add(_l_s2) | add(_l_s3) | add(_l_s4) | add(_l_s5) | add(_l_s6), "francisco/body")
-f_lantern_core = part_lantern(_lantern_core, "francisco/body")
+f_lantern_cap = part_brass(_lantern_cap, "francisco/arm_l")
+f_lantern_base = part_brass(_lantern_base, "francisco/arm_l")
+f_lantern_rings = part_brass(_lantern_mid_ring | add(_lantern_handle), "francisco/arm_l")
+f_lantern_struts = part_brass(_l_s1 | add(_l_s2) | add(_l_s3) | add(_l_s4) | add(_l_s5) | add(_l_s6), "francisco/arm_l")
+f_lantern_core = part_lantern(_lantern_core, "francisco/arm_l")
 
 # Coat parts
 f_coat_skirt = part_coat(_coat_skirt, "francisco/coat")
@@ -347,7 +361,6 @@ f_coat_lapels = part_crimson(_lapel_l | add(_lapel_r), "francisco/coat")
 f_coat_capelet_lo = part_coat(_capelet_lower, "francisco/coat")
 f_coat_capelet_hi = part_coat(_capelet_upper, "francisco/coat")
 f_coat_collar = part_coat(_coat_collar, "francisco/coat")
-f_coat_cuffs = part_coat(_cuff_l | add(_cuff_r), "francisco/coat")
 f_coat_scarf = part_crimson(_scarf_ring, "francisco/coat")
 f_coat_scarf_tails = part_crimson(_scarf_tail_l | add(_scarf_tail_r), "francisco/coat")
 f_coat_clasps = part_brass(_clasp_l | add(_clasp_r), "francisco/coat")

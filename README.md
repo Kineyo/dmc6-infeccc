@@ -1,8 +1,8 @@
+<h1 align="center">🕯️ Proyect Mirror</h1>
 <p align="center">
   <img src="assets/ui/banner_proyect_mirror.png" alt="Proyect Mirror Banner" width="100%" />
 </p>
 
-<h1 align="center">🕯️ Proyect Mirror</h1>
 
 <p align="center">
   <em>Acción y exploración 3D de terror gótico salomónico en Godot 4.7</em>

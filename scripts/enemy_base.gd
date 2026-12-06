@@ -56,6 +56,13 @@ var _attack_dir: Vector3 = Vector3.FORWARD
 var _visual_mesh: Node3D
 var _weapon_node: Node3D
 var _weapon_base_rot: Vector3 = Vector3.ZERO
+var _arm_l_pivot: Node3D
+var _arm_r_pivot: Node3D
+var _leg_l_pivot: Node3D
+var _leg_r_pivot: Node3D
+var _legs_pivot: Node3D
+var _head_pivot: Node3D
+var _body_node: Node3D
 var _hurtbox: Area3D
 var _attack_hitbox: Area3D
 var _body_shape: CollisionShape3D
@@ -84,7 +91,7 @@ func _ready() -> void:
 	_body_shape = get_node_or_null("CollisionShape3D")
 
 	if _visual_mesh:
-		_weapon_node = _visual_mesh.find_child("*weapon*", true, false) as Node3D
+		_setup_enemy_pivots()
 		if _weapon_node:
 			_weapon_base_rot = _weapon_node.rotation
 		_collect_mesh_instances(_visual_mesh)
@@ -304,6 +311,8 @@ func _begin_attack() -> void:
 	velocity.z = _attack_dir.z * lunge
 	if _attack_hitbox:
 		_attack_hitbox.monitoring = true
+		for area: Area3D in _attack_hitbox.get_overlapping_areas():
+			_on_attack_hitbox_area_entered(area)
 
 
 func _get_attack_duration() -> float:
@@ -449,48 +458,141 @@ func _rotate_toward(dir: Vector3, delta: float) -> void:
 		rotation.y = lerp_angle(rotation.y, target_yaw, turn_speed * delta)
 
 
+func _wrap_enemy_pivot(node_name: String, joint_pos: Vector3) -> Node3D:
+	if not _visual_mesh:
+		return null
+	var target := _visual_mesh.find_child(node_name, true, false) as Node3D
+	if not target or not target.get_parent():
+		return null
+	var parent_node := target.get_parent()
+	var pivot := Node3D.new()
+	pivot.name = node_name + "_pivot"
+	pivot.position = joint_pos
+	parent_node.add_child(pivot)
+	parent_node.remove_child(target)
+	pivot.add_child(target)
+	target.position -= joint_pos
+	return pivot
+
+
+func _setup_enemy_pivots() -> void:
+	_body_node = _visual_mesh.find_child("body", true, false) as Node3D
+	_arm_l_pivot = _wrap_enemy_pivot("arm_l", Vector3(-0.24, 1.38, 0.0))
+	_arm_r_pivot = _wrap_enemy_pivot("arm_r", Vector3(0.24, 1.38, 0.0))
+	_leg_l_pivot = _wrap_enemy_pivot("leg_l", Vector3(-0.13, 0.72, 0.0))
+	_leg_r_pivot = _wrap_enemy_pivot("leg_r", Vector3(0.13, 0.72, 0.0))
+	_legs_pivot = _wrap_enemy_pivot("legs", Vector3(0.0, 0.55, 0.0))
+
+	for head_name: String in ["head", "crown", "horns"]:
+		_head_pivot = _wrap_enemy_pivot(head_name, Vector3(0.0, 1.48, 0.0))
+		if _head_pivot:
+			break
+
+	var raw_weapon := _visual_mesh.find_child("weapon", true, false) as Node3D
+	if not raw_weapon:
+		raw_weapon = _visual_mesh.find_child("*weapon*", true, false) as Node3D
+	if raw_weapon and _arm_r_pivot:
+		var hand_pivot := Node3D.new()
+		hand_pivot.name = "weapon_hand_pivot"
+		hand_pivot.position = Vector3(0.11, -0.34, -0.28)
+		_arm_r_pivot.add_child(hand_pivot)
+		if raw_weapon.get_parent():
+			raw_weapon.get_parent().remove_child(raw_weapon)
+		hand_pivot.add_child(raw_weapon)
+		raw_weapon.position = Vector3(-0.35, -1.04, 0.28)
+		_weapon_node = hand_pivot
+	elif raw_weapon:
+		_weapon_node = _wrap_enemy_pivot(raw_weapon.name, Vector3(0.35, 1.35, 0.0))
+
+
 func _update_procedural_visuals(delta: float) -> void:
 	if not _visual_mesh:
 		return
 
 	var pos_y := 0.0
 	var pitch := 0.0
+	var yaw_twist := 0.0
 	var roll := 0.0
 	var target_scale := Vector3.ONE
 	var weapon_rot_offset := Vector3.ZERO
+	var arm_l_rot := Vector3.ZERO
+	var arm_r_rot := Vector3.ZERO
+	var leg_l_rot := Vector3.ZERO
+	var leg_r_rot := Vector3.ZERO
+	var legs_rot := Vector3.ZERO
+	var head_rot := Vector3.ZERO
 	var horiz_speed := Vector2(velocity.x, velocity.z).length()
 
 	match current_state:
 		AIState.IDLE:
-			pos_y = sin(_anim_time * 2.1) * 0.025
+			var breath := sin(_anim_time * 2.1)
+			pos_y = breath * 0.025
+			arm_l_rot = Vector3(breath * 0.06, 0.0, 0.04)
+			arm_r_rot = Vector3(-breath * 0.06, 0.0, -0.04)
+			head_rot = Vector3(breath * 0.04, sin(_anim_time * 0.9) * 0.08, 0.0)
 		AIState.PATROL, AIState.CHASE:
-			var freq := clampf(horiz_speed * 1.4, 5.0, 12.0)
-			pos_y = absf(sin(_anim_time * freq)) * 0.06
-			pitch = -0.1
-			roll = sin(_anim_time * freq) * 0.05
+			var freq := clampf(horiz_speed * 1.45, 5.5, 13.0)
+			var s := sin(_anim_time * freq)
+			var amp := clampf(horiz_speed / maxf(move_speed, 0.1), 0.35, 1.15)
+			pos_y = absf(s) * 0.075 * amp
+			pitch = -0.11 * amp
+			roll = s * 0.055 * amp
+			yaw_twist = s * 0.10 * amp
+			leg_l_rot = Vector3(s * 0.62 * amp, 0.0, 0.0)
+			leg_r_rot = Vector3(-s * 0.62 * amp, 0.0, 0.0)
+			legs_rot = Vector3(s * 0.38 * amp, 0.0, 0.0)
+			arm_l_rot = Vector3(-s * 0.48 * amp, 0.0, 0.08)
+			arm_r_rot = Vector3(s * 0.45 * amp, 0.0, -0.08)
+			head_rot = Vector3(-pitch * 0.4, -yaw_twist * 0.5, 0.0)
 		AIState.TELEGRAPH:
 			pos_y = -0.08
 			pitch = 0.24
+			yaw_twist = -0.25
 			target_scale = Vector3(1.06, 0.92, 1.06)
-			weapon_rot_offset = Vector3(-0.95, 0.25, 0.0)
+			arm_r_rot = Vector3(-1.35, -0.35, -0.25)
+			arm_l_rot = Vector3(0.45, 0.0, 0.30)
+			head_rot = Vector3(-0.18, 0.15, 0.0)
+			weapon_rot_offset = Vector3(-0.65, 0.20, 0.0)
 		AIState.ATTACK:
 			pos_y = 0.04
 			pitch = -0.28
+			yaw_twist = 0.32
 			target_scale = Vector3(0.96, 1.05, 1.06)
-			weapon_rot_offset = Vector3(1.25, -0.35, 0.0)
+			arm_r_rot = Vector3(1.25, 0.45, 0.20)
+			arm_l_rot = Vector3(-0.65, 0.0, 0.25)
+			leg_l_rot = Vector3(0.35, 0.0, 0.0)
+			leg_r_rot = Vector3(-0.35, 0.0, 0.0)
+			weapon_rot_offset = Vector3(0.85, -0.30, 0.0)
 		AIState.STAGGER:
 			pitch = 0.32
 			target_scale = Vector3(1.08, 0.9, 1.08)
+			arm_l_rot = Vector3(-0.4, 0.0, 0.4)
+			arm_r_rot = Vector3(-0.4, 0.0, -0.4)
+			head_rot = Vector3(-0.25, 0.0, 0.0)
 		AIState.DEAD:
 			pos_y = -0.45
 			pitch = 1.35
 
-	var t := clampf(14.0 * delta, 0.0, 1.0)
+	var t := clampf(15.0 * delta, 0.0, 1.0)
 	_visual_mesh.position.y = lerpf(_visual_mesh.position.y, pos_y, t)
 	_visual_mesh.rotation.x = lerpf(_visual_mesh.rotation.x, pitch, t)
 	_visual_mesh.rotation.z = lerpf(_visual_mesh.rotation.z, roll, t)
 	_visual_mesh.scale = _visual_mesh.scale.lerp(target_scale, t)
 
+	if _body_node:
+		_body_node.rotation.y = lerpf(_body_node.rotation.y, yaw_twist, t)
+	if _arm_l_pivot:
+		_arm_l_pivot.rotation = _arm_l_pivot.rotation.lerp(arm_l_rot, t)
+	if _arm_r_pivot:
+		_arm_r_pivot.rotation = _arm_r_pivot.rotation.lerp(arm_r_rot, t)
+	if _leg_l_pivot:
+		_leg_l_pivot.rotation = _leg_l_pivot.rotation.lerp(leg_l_rot, t)
+	if _leg_r_pivot:
+		_leg_r_pivot.rotation = _leg_r_pivot.rotation.lerp(leg_r_rot, t)
+	if _legs_pivot:
+		_legs_pivot.rotation = _legs_pivot.rotation.lerp(legs_rot, t)
+	if _head_pivot:
+		_head_pivot.rotation = _head_pivot.rotation.lerp(head_rot, t)
 	if _weapon_node:
 		_weapon_node.rotation = _weapon_node.rotation.lerp(_weapon_base_rot + weapon_rot_offset, t)
 

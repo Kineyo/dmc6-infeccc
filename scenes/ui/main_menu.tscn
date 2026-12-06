@@ -1,7 +1,143 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=13 format=3]
 
-[ext_resource type="Script" path="res://scripts/mirror_core_system.gd" id="1_core"]
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_menu"]
 [ext_resource type="FontFile" path="res://assets/fonts/BebasNeue-Regular.ttf" id="2_font"]
+[ext_resource type="Texture2D" path="res://assets/ui/banner_proyect_mirror.png" id="3_banner"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.0588235, 0.0784314, 0.117647, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85098, 0.466667, 0.0235294, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.0588235, 0.0784314, 0.117647, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6, 0.105882, 0.105882, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.14, 0.07, 0.1, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85098, 0.466667, 0.0235294, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.42, 0.08, 0.1, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.96, 0.68, 0.2, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_focus"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.14, 0.07, 0.1, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85098, 0.466667, 0.0235294, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_disabled"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.04, 0.05, 0.08, 0.55)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.24, 0.24, 0.5)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.0588235, 0.0784314, 0.117647, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6, 0.105882, 0.105882, 0.85)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_fill"]
+bg_color = Color(0.6, 0.105882, 0.105882, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="Theme" id="Theme_gothic"]
+Button/colors/font_color = Color(0.93, 0.9, 0.84, 1)
+Button/colors/font_disabled_color = Color(0.5, 0.48, 0.46, 0.65)
+Button/colors/font_focus_color = Color(0.98, 0.86, 0.58, 1)
+Button/colors/font_hover_color = Color(0.98, 0.86, 0.58, 1)
+Button/colors/font_pressed_color = Color(1, 0.94, 0.82, 1)
+Button/styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+Button/styles/focus = SubResource("StyleBoxFlat_btn_focus")
+Button/styles/hover = SubResource("StyleBoxFlat_btn_hover")
+Button/styles/normal = SubResource("StyleBoxFlat_btn_normal")
+Button/styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+OptionButton/styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+OptionButton/styles/focus = SubResource("StyleBoxFlat_btn_focus")
+OptionButton/styles/hover = SubResource("StyleBoxFlat_btn_hover")
+OptionButton/styles/normal = SubResource("StyleBoxFlat_btn_normal")
+OptionButton/styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_panel")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_bar_bg")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_bar_fill")
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -10,17 +146,30 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_core")
-system_mode = 0
+theme = SubResource("Theme_gothic")
+script = ExtResource("1_menu")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="BackgroundTexture" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.06, 0.05, 0.08, 1)
+mouse_filter = 2
+texture = ExtResource("3_banner")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BackgroundVignette" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.04, 0.04, 0.07, 0.72)
 
 [node name="CenterContainer" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -31,15 +180,18 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="MenuLayout" type="VBoxContainer" parent="CenterContainer"]
-custom_minimum_size = Vector2(380, 0)
+custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 16
 
 [node name="TitleLabel" type="Label" parent="CenterContainer/MenuLayout"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.6, 0.105882, 0.105882, 1)
+theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 64
-text = "PROYECT MIRROR"
+text = "PROJECT MIRROR"
 horizontal_alignment = 1
 
 [node name="MainButtonsBox" type="VBoxContainer" parent="CenterContainer/MenuLayout"]
@@ -47,28 +199,48 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="BtnNewGame" type="Button" parent="CenterContainer/MenuLayout/MainButtonsBox"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Nueva Partida"
-
 [node name="BtnContinue" type="Button" parent="CenterContainer/MenuLayout/MainButtonsBox"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 48)
 layout_mode = 2
 text = "Continuar"
 
+[node name="SaveSummaryLabel" type="Label" parent="CenterContainer/MenuLayout/MainButtonsBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85098, 0.466667, 0.0235294, 1)
+theme_override_font_sizes/font_size = 14
+text = "Partida guardada: 0/9 reinos | 150 monedas"
+horizontal_alignment = 1
+
+[node name="BtnNewGame" type="Button" parent="CenterContainer/MenuLayout/MainButtonsBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 48)
+layout_mode = 2
+text = "Nueva Partida"
+
 [node name="BtnOptions" type="Button" parent="CenterContainer/MenuLayout/MainButtonsBox"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 48)
 layout_mode = 2
 text = "Opciones"
 
+[node name="BtnControls" type="Button" parent="CenterContainer/MenuLayout/MainButtonsBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 48)
+layout_mode = 2
+text = "Controles"
+
 [node name="BtnCredits" type="Button" parent="CenterContainer/MenuLayout/MainButtonsBox"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 48)
 layout_mode = 2
 text = "Créditos"
 
 [node name="BtnQuit" type="Button" parent="CenterContainer/MenuLayout/MainButtonsBox"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 48)
 layout_mode = 2
 text = "Salir"
 
@@ -77,61 +249,147 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 
-[node name="OptionsVBox" type="VBoxContainer" parent="CenterContainer/MenuLayout/OptionsPanel"]
+[node name="OptionsScroll" type="ScrollContainer" parent="CenterContainer/MenuLayout/OptionsPanel"]
+custom_minimum_size = Vector2(420, 340)
 layout_mode = 2
-theme_override_constants/separation = 8
+horizontal_scroll_mode = 0
 
-[node name="OptionsTitle" type="Label" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsVBox"]
+[node name="OptionsVBox" type="VBoxContainer" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsScroll"]
 layout_mode = 2
-text = "Opciones"
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="OptionsTitle" type="Label" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsScroll/OptionsVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.84, 0.58, 1)
+theme_override_font_sizes/font_size = 24
+text = "OPCIONES"
 horizontal_alignment = 1
 
-[node name="MasterLabel" type="Label" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsVBox"]
+[node name="MasterLabel" type="Label" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsScroll/OptionsVBox"]
 layout_mode = 2
 text = "Volumen General"
 
-[node name="MasterVolumeSlider" type="HSlider" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsVBox"]
+[node name="MasterVolumeSlider" type="HSlider" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsScroll/OptionsVBox"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 max_value = 1.0
 step = 0.05
 value = 1.0
 
-[node name="MusicLabel" type="Label" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsVBox"]
+[node name="MusicLabel" type="Label" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsScroll/OptionsVBox"]
 layout_mode = 2
 text = "Música"
 
-[node name="MusicVolumeSlider" type="HSlider" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsVBox"]
+[node name="MusicVolumeSlider" type="HSlider" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsScroll/OptionsVBox"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 max_value = 1.0
 step = 0.05
 value = 0.8
 
-[node name="SFXLabel" type="Label" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsVBox"]
+[node name="SFXLabel" type="Label" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsScroll/OptionsVBox"]
 layout_mode = 2
 text = "Efectos (SFX)"
 
-[node name="SFXVolumeSlider" type="HSlider" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsVBox"]
+[node name="SFXVolumeSlider" type="HSlider" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsScroll/OptionsVBox"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 max_value = 1.0
 step = 0.05
 value = 0.9
 
-[node name="FullscreenCheck" type="CheckButton" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsVBox"]
+[node name="CameraSensValueLabel" type="Label" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsScroll/OptionsVBox"]
 unique_name_in_owner = true
+layout_mode = 2
+text = "Sensibilidad de Cámara: 1.00x"
+
+[node name="CameraSensitivitySlider" type="HSlider" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsScroll/OptionsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+min_value = 0.2
+max_value = 2.5
+step = 0.05
+value = 1.0
+
+[node name="TouchModeLabel" type="Label" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsScroll/OptionsVBox"]
+layout_mode = 2
+text = "Controles Táctiles"
+
+[node name="TouchModeOption" type="OptionButton" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsScroll/OptionsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="FullscreenCheck" type="CheckButton" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsScroll/OptionsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 text = "Pantalla completa"
 
-[node name="VsyncCheck" type="CheckButton" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsVBox"]
+[node name="VsyncCheck" type="CheckButton" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsScroll/OptionsVBox"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 button_pressed = true
 text = "V-Sync"
 
-[node name="BtnBackOptions" type="Button" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsVBox"]
+[node name="BtnBackOptions" type="Button" parent="CenterContainer/MenuLayout/OptionsPanel/OptionsScroll/OptionsVBox"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Volver"
+
+[node name="ControlsPanel" type="PanelContainer" parent="CenterContainer/MenuLayout"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="ControlsScroll" type="ScrollContainer" parent="CenterContainer/MenuLayout/ControlsPanel"]
+custom_minimum_size = Vector2(420, 340)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="ControlsVBox" type="VBoxContainer" parent="CenterContainer/MenuLayout/ControlsPanel/ControlsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="ControlsTitle" type="Label" parent="CenterContainer/MenuLayout/ControlsPanel/ControlsScroll/ControlsVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.84, 0.58, 1)
+theme_override_font_sizes/font_size = 24
+text = "CONTROLES"
+horizontal_alignment = 1
+
+[node name="ControlsKeyboardText" type="Label" parent="CenterContainer/MenuLayout/ControlsPanel/ControlsScroll/ControlsVBox"]
+layout_mode = 2
+text = "Teclado y Ratón:
+• Movimiento: WASD / Flechas
+• Esprintar: Shift
+• Saltar / Doble Salto: Espacio
+• Esquivar: Ctrl / K
+• Ataque Cuerpo a Cuerpo: Clic Izquierdo (LMB) / J
+• Fijar Objetivo (Lock-on): Clic Derecho (RMB)
+• Interactuar: E / F
+• Maldición de Yamagh: V / Q
+• Pausa: ESC"
+autowrap_mode = 3
+
+[node name="ControlsTouchText" type="Label" parent="CenterContainer/MenuLayout/ControlsPanel/ControlsScroll/ControlsVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85098, 0.466667, 0.0235294, 1)
+text = "Controles Táctiles (Móvil):
+Joystick virtual izquierdo para moverse, deslizar en el lado derecho para girar la cámara y botones en pantalla para salto, esquive, ataque, interacción y maldición de Yamagh."
+autowrap_mode = 3
+
+[node name="BtnBackControls" type="Button" parent="CenterContainer/MenuLayout/ControlsPanel/ControlsScroll/ControlsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 text = "Volver"
 
@@ -140,26 +398,93 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 
-[node name="CreditsVBox" type="VBoxContainer" parent="CenterContainer/MenuLayout/CreditsPanel"]
+[node name="CreditsScroll" type="ScrollContainer" parent="CenterContainer/MenuLayout/CreditsPanel"]
+custom_minimum_size = Vector2(420, 240)
 layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="CreditsVBox" type="VBoxContainer" parent="CenterContainer/MenuLayout/CreditsPanel/CreditsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 12
 
-[node name="CreditsTitle" type="Label" parent="CenterContainer/MenuLayout/CreditsPanel/CreditsVBox"]
+[node name="CreditsTitle" type="Label" parent="CenterContainer/MenuLayout/CreditsPanel/CreditsScroll/CreditsVBox"]
 layout_mode = 2
-text = "Créditos"
+theme_override_colors/font_color = Color(0.95, 0.84, 0.58, 1)
+theme_override_font_sizes/font_size = 24
+text = "CRÉDITOS"
 horizontal_alignment = 1
 
-[node name="CreditsText" type="Label" parent="CenterContainer/MenuLayout/CreditsPanel/CreditsVBox"]
+[node name="CreditsText" type="Label" parent="CenterContainer/MenuLayout/CreditsPanel/CreditsScroll/CreditsVBox"]
 layout_mode = 2
-text = "Proyect Mirror
+text = "PROJECT MIRROR
 Francisco & Yamagh
 Desarrollado con Godot 4.7"
 horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="BtnBackCredits" type="Button" parent="CenterContainer/MenuLayout/CreditsPanel/CreditsVBox"]
+[node name="BtnBackCredits" type="Button" parent="CenterContainer/MenuLayout/CreditsPanel/CreditsScroll/CreditsVBox"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 text = "Volver"
+
+[node name="ConfirmNewGamePanel" type="PanelContainer" parent="CenterContainer/MenuLayout"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="ConfirmVBox" type="VBoxContainer" parent="CenterContainer/MenuLayout/ConfirmNewGamePanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ConfirmTitle" type="Label" parent="CenterContainer/MenuLayout/ConfirmNewGamePanel/ConfirmVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.84, 0.58, 1)
+theme_override_font_sizes/font_size = 22
+text = "NUEVA PARTIDA"
+horizontal_alignment = 1
+
+[node name="ConfirmText" type="Label" parent="CenterContainer/MenuLayout/ConfirmNewGamePanel/ConfirmVBox"]
+layout_mode = 2
+text = "Ya existe una partida guardada. Si inicias una nueva partida, se perderá el progreso actual. ¿Continuar?"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ConfirmButtonsHBox" type="HBoxContainer" parent="CenterContainer/MenuLayout/ConfirmNewGamePanel/ConfirmVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BtnCancelNewGame" type="Button" parent="CenterContainer/MenuLayout/ConfirmNewGamePanel/ConfirmVBox/ConfirmButtonsHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cancelar"
+
+[node name="BtnConfirmNewGame" type="Button" parent="CenterContainer/MenuLayout/ConfirmNewGamePanel/ConfirmVBox/ConfirmButtonsHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Iniciar Nueva"
+
+[node name="VersionLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -36.0
+offset_right = -16.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.75, 0.72, 0.68, 0.85)
+text = "v0.1.0"
+horizontal_alignment = 2
 
 [node name="LoadingOverlay" type="ColorRect" parent="."]
 unique_name_in_owner = true
@@ -170,7 +495,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.85)
+color = Color(0.03, 0.03, 0.05, 0.9)
 
 [node name="LoadingCenter" type="CenterContainer" parent="LoadingOverlay"]
 layout_mode = 1
@@ -182,9 +507,10 @@ grow_vertical = 2
 
 [node name="LoadingVBox" type="VBoxContainer" parent="LoadingOverlay/LoadingCenter"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 14
 
 [node name="LoadingLabel" type="Label" parent="LoadingOverlay/LoadingCenter/LoadingVBox"]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Cargando..."
 horizontal_alignment = 1
@@ -193,3 +519,11 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(360, 24)
 layout_mode = 2
+
+[node name="BtnLoadingBack" type="Button" parent="LoadingOverlay/LoadingCenter/LoadingVBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Volver al Menú"
