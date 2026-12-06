@@ -204,24 +204,28 @@ jobs:
           fi
 
           mkdir -p "$HOME/.config/godot"
-          printf '%s\n' \
-            '[gd_resource type="EditorSettings" format=3]' \
-            '' \
-            '[resource]' \
-            "export/android/android_sdk_path = \"$SDK_PATH\"" \
-            "export/android/debug_keystore = \"$KEYSTORE_PATH\"" \
-            "export/android/debug_keystore_user = \"$KS_USER\"" \
-            "export/android/debug_keystore_pass = \"$KS_PASS\"" \
-            > "$HOME/.config/godot/editor_settings-4.tres"
+          for cfg_name in "editor_settings-4.tres" "editor_settings-4.7.tres"; do
+            printf '%s\n' \
+              '[gd_resource type="EditorSettings" format=3]' \
+              '' \
+              '[resource]' \
+              "export/android/android_sdk_path = \"$SDK_PATH\"" \
+              "export/android/java_sdk_path = \"${JAVA_HOME:-}\"" \
+              "export/android/debug_keystore = \"$KEYSTORE_PATH\"" \
+              "export/android/debug_keystore_user = \"$KS_USER\"" \
+              "export/android/debug_keystore_pass = \"$KS_PASS\"" \
+              > "$HOME/.config/godot/${cfg_name}"
+          done
 
           cp .github/export_presets.ci.cfg export_presets.cfg
-          if [ -n "${ANDROID_KEYSTORE_BASE64}" ]; then
-            printf '%s\n' \
-              "keystore/release=\"$KEYSTORE_PATH\"" \
-              "keystore/release_user=\"$KS_USER\"" \
-              "keystore/release_password=\"$KS_PASS\"" \
-              >> export_presets.cfg
-          fi
+          printf '%s\n' \
+            "keystore/debug=\"$KEYSTORE_PATH\"" \
+            "keystore/debug_user=\"$KS_USER\"" \
+            "keystore/debug_password=\"$KS_PASS\"" \
+            "keystore/release=\"$KEYSTORE_PATH\"" \
+            "keystore/release_user=\"$KS_USER\"" \
+            "keystore/release_password=\"$KS_PASS\"" \
+            >> export_presets.cfg
 
           mkdir -p builds/android dist
           godot --headless --path . --import --quit
