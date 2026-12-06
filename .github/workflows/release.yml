@@ -209,7 +209,7 @@ jobs:
           fi
 
           mkdir -p "$HOME/.config/godot"
-          for cfg_name in "editor_settings-4.tres" "editor_settings-4.7.tres"; do
+          for cfg_name in "editor_settings-4.tres" "editor_settings-4.7.tres" "editor_settings-4.7.2.tres"; do
             printf '%s\n' \
               '[gd_resource type="EditorSettings" format=3]' \
               '' \
@@ -240,11 +240,40 @@ jobs:
           HAS_RELEASE_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
         run: |
           set -euo pipefail
+          SDK_PATH="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          LATEST_BT=$(ls -1d "$SDK_PATH"/build-tools/* 2>/dev/null | sort -V | tail -n 1 || true)
           OUT_APK="dist/ProyectMirror-${{ needs.validate.outputs.tag }}-Android.apk"
+          EXPORT_MODE="--export-debug"
           if [ "${HAS_RELEASE_KEYSTORE}" = "true" ]; then
-            godot --headless --path . --export-release "Android" "$OUT_APK"
-          else
-            godot --headless --path . --export-debug "Android" "$OUT_APK"
+            EXPORT_MODE="--export-release"
+          fi
+
+          if ! godot --headless --path . "$EXPORT_MODE" "Android" "$OUT_APK"; then
+            echo "Direct Godot signing failed; retrying unsigned export + zipalign/apksigner..."
+            sed -i 's/^package\/signed=true/package\/signed=false/' export_presets.cfg
+            RAW_APK="builds/android/ProyectMirror-unsigned.apk"
+            ALIGNED_APK="builds/android/ProyectMirror-aligned.apk"
+            godot --headless --path . "$EXPORT_MODE" "Android" "$RAW_APK"
+            if [ -n "$LATEST_BT" ] && [ -x "$LATEST_BT/zipalign" ] && [ -x "$LATEST_BT/apksigner" ]; then
+              "$LATEST_BT/zipalign" -f -p 4 "$RAW_APK" "$ALIGNED_APK"
+              KS_PATH="$HOME/debug.keystore"
+              KS_USER="androiddebugkey"
+              KS_PASS="android"
+              if [ "${HAS_RELEASE_KEYSTORE}" = "true" ]; then
+                KS_PATH="$HOME/android_release.keystore"
+                KS_USER="${ANDROID_KEYSTORE_USER:-androiddebugkey}"
+                KS_PASS="${ANDROID_KEYSTORE_PASSWORD:-android}"
+              fi
+              "$LATEST_BT/apksigner" sign \
+                --ks "$KS_PATH" \
+                --ks-key-alias "$KS_USER" \
+                --ks-pass "pass:$KS_PASS" \
+                --key-pass "pass:$KS_PASS" \
+                --out "$OUT_APK" \
+                "$ALIGNED_APK"
+            else
+              cp "$RAW_APK" "$OUT_APK"
+            fi
           fi
           ls -lh "$OUT_APK"
 
