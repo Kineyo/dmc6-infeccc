@@ -21,17 +21,14 @@ on:
         required: false
         default: "Lanzamiento multiplataforma de Proyect Mirror (Godot 4.7 Low Poly PS3) para Windows, Linux y Android."
         type: string
-      godot_version:
-        description: "Versión de Godot para compilar"
+      godot_tag:
+        description: "Tag oficial de Godot para compilar"
         required: false
-        default: "4.7"
+        default: "4.7.2-stable"
         type: string
 
 permissions:
   contents: write
-
-env:
-  GODOT_STATUS: "stable"
 
 jobs:
   validate:
@@ -39,7 +36,8 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.meta.outputs.tag }}
-      godot_version: ${{ steps.meta.outputs.godot_version }}
+      godot_tag: ${{ steps.meta.outputs.godot_tag }}
+      godot_tpl_dir: ${{ steps.meta.outputs.godot_tpl_dir }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -52,9 +50,11 @@ jobs:
           else
             TAG="${{ inputs.tag_name }}"
           fi
-          GODOT_VER="${{ inputs.godot_version || '4.7' }}"
+          GODOT_TAG="${{ inputs.godot_tag || '4.7.2-stable' }}"
+          TPL_DIR="${GODOT_TAG//-/.}"
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
-          echo "godot_version=${GODOT_VER}" >> "$GITHUB_OUTPUT"
+          echo "godot_tag=${GODOT_TAG}" >> "$GITHUB_OUTPUT"
+          echo "godot_tpl_dir=${TPL_DIR}" >> "$GITHUB_OUTPUT"
 
       - name: Validate repository integrity
         run: |
@@ -68,13 +68,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Godot ${{ needs.validate.outputs.godot_version }} + Export Templates
-        uses: chickensoft-games/setup-godot@v2
-        with:
-          version: ${{ needs.validate.outputs.godot_version }}
-          status: ${{ env.GODOT_STATUS }}
-          use-dotnet: false
-          include-templates: true
+      - name: Install Godot ${{ needs.validate.outputs.godot_tag }} & Export Templates
+        env:
+          GODOT_TAG: ${{ needs.validate.outputs.godot_tag }}
+          TPL_DIR: ${{ needs.validate.outputs.godot_tpl_dir }}
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://github.com/godotengine/godot/releases/download/${GODOT_TAG}/Godot_v${GODOT_TAG}_linux.x86_64.zip" -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot_bin
+          chmod +x "/tmp/godot_bin/Godot_v${GODOT_TAG}_linux.x86_64"
+          sudo mv "/tmp/godot_bin/Godot_v${GODOT_TAG}_linux.x86_64" /usr/local/bin/godot
+
+          curl -fsSL "https://github.com/godotengine/godot/releases/download/${GODOT_TAG}/Godot_v${GODOT_TAG}_export_templates.tpz" -o /tmp/templates.tpz
+          unzip -q /tmp/templates.tpz -d /tmp/tpl_unpack
+          mkdir -p "$HOME/.local/share/godot/export_templates/${TPL_DIR}"
+          mv /tmp/tpl_unpack/templates/* "$HOME/.local/share/godot/export_templates/${TPL_DIR}/"
 
       - name: Prepare export presets & import project
         run: |
@@ -101,13 +109,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Godot ${{ needs.validate.outputs.godot_version }} + Export Templates
-        uses: chickensoft-games/setup-godot@v2
-        with:
-          version: ${{ needs.validate.outputs.godot_version }}
-          status: ${{ env.GODOT_STATUS }}
-          use-dotnet: false
-          include-templates: true
+      - name: Install Godot ${{ needs.validate.outputs.godot_tag }} & Export Templates
+        env:
+          GODOT_TAG: ${{ needs.validate.outputs.godot_tag }}
+          TPL_DIR: ${{ needs.validate.outputs.godot_tpl_dir }}
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://github.com/godotengine/godot/releases/download/${GODOT_TAG}/Godot_v${GODOT_TAG}_linux.x86_64.zip" -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot_bin
+          chmod +x "/tmp/godot_bin/Godot_v${GODOT_TAG}_linux.x86_64"
+          sudo mv "/tmp/godot_bin/Godot_v${GODOT_TAG}_linux.x86_64" /usr/local/bin/godot
+
+          curl -fsSL "https://github.com/godotengine/godot/releases/download/${GODOT_TAG}/Godot_v${GODOT_TAG}_export_templates.tpz" -o /tmp/templates.tpz
+          unzip -q /tmp/templates.tpz -d /tmp/tpl_unpack
+          mkdir -p "$HOME/.local/share/godot/export_templates/${TPL_DIR}"
+          mv /tmp/tpl_unpack/templates/* "$HOME/.local/share/godot/export_templates/${TPL_DIR}/"
 
       - name: Prepare export presets & import project
         run: |
@@ -141,13 +157,21 @@ jobs:
           distribution: "temurin"
           java-version: "17"
 
-      - name: Set up Godot ${{ needs.validate.outputs.godot_version }} + Export Templates
-        uses: chickensoft-games/setup-godot@v2
-        with:
-          version: ${{ needs.validate.outputs.godot_version }}
-          status: ${{ env.GODOT_STATUS }}
-          use-dotnet: false
-          include-templates: true
+      - name: Install Godot ${{ needs.validate.outputs.godot_tag }} & Export Templates
+        env:
+          GODOT_TAG: ${{ needs.validate.outputs.godot_tag }}
+          TPL_DIR: ${{ needs.validate.outputs.godot_tpl_dir }}
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://github.com/godotengine/godot/releases/download/${GODOT_TAG}/Godot_v${GODOT_TAG}_linux.x86_64.zip" -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot_bin
+          chmod +x "/tmp/godot_bin/Godot_v${GODOT_TAG}_linux.x86_64"
+          sudo mv "/tmp/godot_bin/Godot_v${GODOT_TAG}_linux.x86_64" /usr/local/bin/godot
+
+          curl -fsSL "https://github.com/godotengine/godot/releases/download/${GODOT_TAG}/Godot_v${GODOT_TAG}_export_templates.tpz" -o /tmp/templates.tpz
+          unzip -q /tmp/templates.tpz -d /tmp/tpl_unpack
+          mkdir -p "$HOME/.local/share/godot/export_templates/${TPL_DIR}"
+          mv /tmp/tpl_unpack/templates/* "$HOME/.local/share/godot/export_templates/${TPL_DIR}/"
 
       - name: Configure Android SDK & Keystore for Godot
         env:
@@ -237,7 +261,7 @@ jobs:
 
           CUSTOM_MSG="${{ inputs.release_message }}"
           if [ -z "$CUSTOM_MSG" ]; then
-            CUSTOM_MSG="Lanzamiento oficial multiplataforma de **Proyect Mirror** (Godot ${{ needs.validate.outputs.godot_version }}, estética Low Poly PS3, cámara 3/4 y niebla atmosférica)."
+            CUSTOM_MSG="Lanzamiento oficial multiplataforma de **Proyect Mirror** (Godot ${{ needs.validate.outputs.godot_tag }}, estética Low Poly PS3, cámara 3/4 y niebla atmosférica)."
           fi
 
           TITLE_BASE="${{ inputs.release_title }}"

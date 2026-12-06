@@ -12,8 +12,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  GODOT_VERSION: "4.7"
-  GODOT_STATUS: "stable"
+  GODOT_TAG: "4.7.2-stable"
+  GODOT_BIN_ZIP: "Godot_v4.7.2-stable_linux.x86_64.zip"
+  GODOT_BIN_NAME: "Godot_v4.7.2-stable_linux.x86_64"
 
 jobs:
   static-audit:
@@ -32,7 +33,7 @@ jobs:
         run: |
           python3 -m py_compile .github/scripts/validate_repo.py tools/bind_character_textures.py
 
-      - name: Validate res:// paths, .tscn integrity and GDScript static guards
+      - name: Validate res:// paths, .tscn/.tres integrity, .import validity and GDScript guards
         run: |
           python3 .github/scripts/validate_repo.py
 
@@ -44,13 +45,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Godot ${{ env.GODOT_VERSION }}
-        uses: chickensoft-games/setup-godot@v2
-        with:
-          version: ${{ env.GODOT_VERSION }}
-          status: ${{ env.GODOT_STATUS }}
-          use-dotnet: false
-          include-templates: false
+      - name: Download & install Godot ${{ env.GODOT_TAG }}
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://github.com/godotengine/godot/releases/download/${GODOT_TAG}/${GODOT_BIN_ZIP}" -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot_bin
+          chmod +x "/tmp/godot_bin/${GODOT_BIN_NAME}"
+          sudo mv "/tmp/godot_bin/${GODOT_BIN_NAME}" /usr/local/bin/godot
+          godot --version
 
       - name: Import project resources headless
         run: |
