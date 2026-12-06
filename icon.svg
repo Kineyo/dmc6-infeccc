@@ -1,1 +1,116 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect width="124" height="124" x="2" y="2" fill="#363d52" stroke="#212532" stroke-width="4" rx="14"/><g fill="#fff" transform="translate(12.322 12.322)scale(.101)"><path d="M105 673v33q407 354 814 0v-33z"/><path fill="#478cbf" d="m105 673 152 14q12 1 15 14l4 67 132 10 8-61q2-11 15-15h162q13 4 15 15l8 61 132-10 4-67q3-13 15-14l152-14V427q30-39 56-81-35-59-83-108-43 20-82 47-40-37-88-64 7-51 8-102-59-28-123-42-26 43-46 89-49-7-98 0-20-46-46-89-64 14-123 42 1 51 8 102-48 27-88 64-39-27-82-47-48 49-83 108 26 42 56 81zm0 33v39c0 276 813 276 814 0v-39l-134 12-5 69q-2 10-14 13l-162 11q-12 0-16-11l-10-65H446l-10 65q-4 11-16 11l-162-11q-12-3-14-13l-5-69z"/><path d="M483 600c0 34 58 34 58 0v-86c0-34-58-34-58 0z"/><circle cx="725" cy="526" r="90"/><circle cx="299" cy="526" r="90"/></g><g fill="#414042" transform="translate(12.322 12.322)scale(.101)"><circle cx="307" cy="532" r="60"/><circle cx="717" cy="532" r="60"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Deep coastal night & fog gradient -->
+    <radialGradient id="bgGrad" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#070b12"/>
+    </radialGradient>
+
+    <!-- Mirror glass reflection gradient -->
+    <linearGradient id="glassGrad" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="38%" stop-color="#141e2e"/>
+      <stop offset="72%" stop-color="#0a0f18"/>
+      <stop offset="100%" stop-color="#1e1b2e"/>
+    </linearGradient>
+
+    <!-- Tarnished silver gothic frame -->
+    <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="45%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+
+    <!-- Lantern / Solomonic amber glow -->
+    <radialGradient id="amberGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="35%" stop-color="#f59e0b"/>
+      <stop offset="75%" stop-color="#b45309" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#78350f" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Crimson curse aura -->
+    <radialGradient id="crimsonAura" cx="50%" cy="54%" r="48%">
+      <stop offset="0%" stop-color="#dc2626" stop-opacity="0.45"/>
+      <stop offset="65%" stop-color="#7f1d1d" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#450a0a" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Blade metallic sheen -->
+    <linearGradient id="bladeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+
+    <clipPath id="mirrorClip">
+      <path d="M256 76 C318 112 362 162 362 224 L362 376 L256 436 L150 376 L150 224 C150 162 194 112 256 76 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- App Icon Rounded Square Base -->
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="url(#bgGrad)" stroke="#334155" stroke-width="8"/>
+  <rect x="28" y="28" width="456" height="456" rx="84" fill="none" stroke="#1e293b" stroke-width="3"/>
+
+  <!-- Subtle Solomonic Outer Ring -->
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#7f1d1d" stroke-width="3" stroke-dasharray="14 10" opacity="0.75"/>
+  <circle cx="256" cy="256" r="182" fill="none" stroke="#b45309" stroke-width="2" opacity="0.45"/>
+
+  <!-- Gothic Pointed-Arch Mirror Outer Frame -->
+  <path d="M256 54 C332 98 382 156 382 226 L382 388 L256 458 L130 388 L130 226 C130 156 180 98 256 54 Z"
+        fill="#0b1018" stroke="url(#silverGrad)" stroke-width="14" stroke-linejoin="round"/>
+
+  <!-- Mirror Inner Bevel -->
+  <path d="M256 76 C318 112 362 162 362 224 L362 376 L256 436 L150 376 L150 224 C150 162 194 112 256 76 Z"
+        fill="url(#glassGrad)" stroke="#475569" stroke-width="4"/>
+
+  <!-- Contents Clipped Inside the Mirror -->
+  <g clip-path="url(#mirrorClip)">
+    <!-- Crimson demonic aura -->
+    <circle cx="256" cy="270" r="130" fill="url(#crimsonAura)"/>
+
+    <!-- Solomonic Seal (Octagram inside mirror) -->
+    <g stroke="#d97706" stroke-width="2.5" fill="none" opacity="0.65">
+      <rect x="192" y="192" width="128" height="128"/>
+      <rect x="192" y="192" width="128" height="128" transform="rotate(45 256 256)"/>
+      <circle cx="256" cy="256" r="92"/>
+    </g>
+
+    <!-- Diagonal Glass Reflection Sheen -->
+    <polygon points="140,145 205,105 160,340 130,315" fill="#e2e8f0" opacity="0.08"/>
+    <polygon points="225,95 255,80 175,390 155,375" fill="#f8fafc" opacity="0.05"/>
+
+    <!-- Yamagh Spectral Silhouette (Twin glowing eyes + shadow wisps) -->
+    <path d="M256 150 C295 150 322 182 320 225 C318 258 300 282 294 316 C288 345 298 370 278 394 C268 374 264 360 256 360 C248 360 244 374 234 394 C214 370 224 345 218 316 C212 282 194 258 192 225 C190 182 217 150 256 150 Z"
+          fill="#05070b" stroke="#991b1b" stroke-width="2.5" opacity="0.92"/>
+
+    <!-- Mirror Crack Lines -->
+    <path d="M256 256 L325 190 M256 256 L195 318 M256 256 L310 338 M256 256 L186 198"
+          stroke="#94a3b8" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+
+    <!-- Exorcist Lantern / Flame Core -->
+    <circle cx="256" cy="258" r="76" fill="url(#amberGlow)"/>
+    <path d="M256 214 C272 238 278 256 272 276 C267 290 256 296 256 296 C256 296 245 290 240 276 C234 256 240 238 256 214 Z"
+          fill="#fef08a" stroke="#f59e0b" stroke-width="2"/>
+
+    <!-- Spectral Eyes of Yamagh above the flame -->
+    <path d="M214 206 L238 214 L222 222 Z" fill="#f59e0b"/>
+    <path d="M298 206 L274 214 L290 222 Z" fill="#f59e0b"/>
+  </g>
+
+  <!-- Exorcist Silver Sword Crossing the Mirror -->
+  <g transform="rotate(34 256 266)">
+    <!-- Blade -->
+    <polygon points="256,82 266,282 256,292 246,282" fill="url(#bladeGrad)" stroke="#1e293b" stroke-width="2"/>
+    <!-- Crossguard -->
+    <path d="M218 282 L294 282 L286 294 L226 294 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+    <!-- Grip & Pommel -->
+    <rect x="250" y="294" width="12" height="36" rx="3" fill="#451a03" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="256" cy="336" r="9" fill="#d97706" stroke="#0f172a" stroke-width="2"/>
+  </g>
+
+  <!-- Top & Bottom Gothic Frame Finials -->
+  <polygon points="256,34 270,58 256,74 242,58" fill="#e2e8f0" stroke="#1e293b" stroke-width="3"/>
+  <polygon points="256,474 268,452 256,438 244,452" fill="#94a3b8" stroke="#1e293b" stroke-width="3"/>
+</svg>

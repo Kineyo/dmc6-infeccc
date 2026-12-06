@@ -135,6 +135,18 @@ jobs:
         run: |
           godot --headless --path . --export-release "Linux" builds/linux/ProyectMirror.x86_64
           chmod +x builds/linux/ProyectMirror.x86_64
+          cp assets/icons/icon_256.png builds/linux/ProyectMirror.png
+          printf '%s\n' \
+            '[Desktop Entry]' \
+            'Type=Application' \
+            'Name=Proyect Mirror' \
+            'Comment=Acción y exploración 3D de terror gótico salomónico' \
+            'Exec=./ProyectMirror.x86_64' \
+            'Icon=ProyectMirror' \
+            'Categories=Game;ActionGame;' \
+            'Terminal=false' \
+            > builds/linux/ProyectMirror.desktop
+          chmod +x builds/linux/ProyectMirror.desktop
           tar -C builds/linux -czvf "dist/ProyectMirror-${{ needs.validate.outputs.tag }}-Linux-x86_64.tar.gz" .
 
       - name: Upload Linux artifact
