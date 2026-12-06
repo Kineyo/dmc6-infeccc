@@ -1,0 +1,104 @@
+# Solomonic King Bael - Heavy Horned Triple-Crowned Demon Lord (~3.2m tall, Z-up, facing -Y)
+
+# 1. BODY (bael/body) - Heavy occult armor, greaves, cape, pauldrons, head, and crimson runes
+# Heavy armored sabatons & greaves grounded at Z=0
+_foot_l = box(0.24, 0.42, 0.16) | bevel("top_rim", 0.03) | move(-0.28, -0.06, 0.08)
+_greave_l = cone(0.14, 0.17, 0.62, segs=6) | move(0.0, 0.0, 0.31) | rot(4, 0, 0) | move(-0.28, 0.02, 0.14)
+_knee_l = cone(0.16, 0.04, 0.22, segs=4) | rot(90, 0, 0) | move(-0.28, -0.14, 0.76)
+_thigh_l = cone(0.16, 0.21, 0.56, segs=6) | move(0.0, 0.0, 0.28) | rot(-4, 0, 0) | move(-0.28, 0.0, 0.74)
+
+_legs_l = _foot_l | add(_greave_l) | add(_knee_l) | add(_thigh_l)
+_legs_r = _legs_l | mirror("x")
+
+# Armored waist, flared tassets & massive heroic torso (Z = 1.24 to 2.44)
+_pelvis = box(0.58, 0.38, 0.28) | bevel("all", 0.03) | move(0.0, 0.0, 1.32)
+_tasset_l = box(0.26, 0.08, 0.54) | rot(-10, -16, 0) | move(-0.34, -0.18, 1.08)
+_tasset_r = _tasset_l | mirror("x")
+_tasset_f = box(0.24, 0.07, 0.56) | rot(10, 0, 0) | move(0.0, -0.22, 1.05)
+
+_torso_armor = loft([
+    (1.38, [(0.32, 0.0), (0.24, -0.20), (0.0, -0.24), (-0.24, -0.20), (-0.32, 0.0), (-0.25, 0.22), (0.0, 0.26), (0.25, 0.22)]),
+    (1.85, [(0.48, -0.02), (0.36, -0.26), (0.0, -0.32), (-0.36, -0.26), (-0.48, -0.02), (-0.35, 0.26), (0.0, 0.30), (0.35, 0.26)]),
+    (2.28, [(0.56, -0.02), (0.42, -0.28), (0.0, -0.34), (-0.42, -0.28), (-0.56, -0.02), (-0.40, 0.28), (0.0, 0.34), (0.40, 0.28)]),
+    (2.44, [(0.28, -0.02), (0.21, -0.18), (0.0, -0.22), (-0.21, -0.18), (-0.28, -0.02), (-0.20, 0.18), (0.0, 0.22), (0.20, 0.18)])
+])
+
+# Massive horned pauldrons with outward spikes
+_pauldron_l = cone(0.29, 0.18, 0.34, segs=6) | rot(0, -28, 0) | move(-0.62, -0.02, 2.24)
+_pspike_l = cone(0.06, 0.008, 0.26, segs=4) | rot(0, -55, 0) | move(-0.78, -0.02, 2.40)
+_pauldron_r = _pauldron_l | mirror("x")
+_pspike_r = _pspike_l | mirror("x")
+
+# Continuous articulated arms using tube() + gauntlets + elbow plates (zero gaps!)
+_arm_l = tube([(-0.50, 0.0, 2.18), (-0.72, -0.14, 1.76), (-0.76, -0.50, 1.62)], r=0.115, segs=6)
+_elbow_spike_l = cone(0.08, 0.01, 0.20, segs=4) | rot(-55, -25, 0) | move(-0.74, -0.10, 1.75)
+_gauntlet_l = box(0.18, 0.22, 0.18) | bevel("all", 0.025) | move(-0.76, -0.52, 1.62)
+
+_arm_r = tube([(0.50, 0.0, 2.18), (0.72, -0.14, 1.76), (0.76, -0.52, 1.60)], r=0.115, segs=6)
+_elbow_spike_r = _elbow_spike_l | mirror("x")
+_gauntlet_r = box(0.18, 0.20, 0.18) | bevel("all", 0.025) | move(0.76, -0.52, 1.60)
+
+# Armored demonic head / helmeted visage (Z = 2.40 to 2.82)
+_head_skull = loft([
+    (2.40, [(0.18, 0.0), (0.14, -0.16), (0.0, -0.20), (-0.14, -0.16), (-0.18, 0.0), (-0.14, 0.15), (0.0, 0.18), (0.14, 0.15)]),
+    (2.62, [(0.20, -0.01), (0.16, -0.18), (0.0, -0.23), (-0.16, -0.18), (-0.20, -0.01), (-0.15, 0.16), (0.0, 0.19), (0.15, 0.16)]),
+    (2.82, [(0.17, 0.0), (0.13, -0.14), (0.0, -0.17), (-0.13, -0.14), (-0.17, 0.0), (-0.13, 0.14), (0.0, 0.16), (0.13, 0.14)])
+])
+
+bael_armor = _legs_l | add(_legs_r) | add(_pelvis) | add(_tasset_l) | add(_tasset_r) | add(_tasset_f) | add(_torso_armor) | add(_pauldron_l) | add(_pspike_l) | add(_pauldron_r) | add(_pspike_r) | add(_arm_l) | add(_elbow_spike_l) | add(_gauntlet_l) | add(_arm_r) | add(_elbow_spike_r) | add(_gauntlet_r) | add(_head_skull) | mat("bael_obsidian_plate", color=(0.14, 0.12, 0.16), metallic=0.78, roughness=0.42) | flat() | unwrap() | group("bael/body")
+
+# Tattered dark-crimson war cape (grounded hem Z=0.14)
+_cape = loft([
+    (0.14, [(0.74, 0.36), (0.45, 0.44), (0.0, 0.48), (-0.45, 0.44), (-0.74, 0.36), (-0.56, 0.24), (0.0, 0.28), (0.56, 0.24)]),
+    (1.20, [(0.56, 0.30), (0.34, 0.36), (0.0, 0.38), (-0.34, 0.36), (-0.56, 0.30), (-0.42, 0.20), (0.0, 0.22), (0.42, 0.20)]),
+    (2.30, [(0.48, 0.22), (0.28, 0.28), (0.0, 0.30), (-0.28, 0.28), (-0.48, 0.22), (-0.36, 0.14), (0.0, 0.16), (0.36, 0.14)])
+])
+bael_cape = _cape | mat("bael_crimson_cloth", color=(0.30, 0.05, 0.07), roughness=0.88) | flat() | unwrap() | group("bael/body")
+
+# Crimson emissive Solomonic runes, demonic eyes & gauntlet focus
+_chest_rune_v = box(0.06, 0.04, 0.50) | rot(-8, 0, 0) | move(0.0, -0.32, 1.98)
+_chest_rune_h = box(0.44, 0.04, 0.055) | rot(-8, 0, 0) | move(0.0, -0.33, 2.08)
+_chest_rune_d1 = box(0.28, 0.04, 0.04) | rot(0, 45, 0) | move(0.0, -0.32, 1.90)
+_chest_rune_d2 = box(0.28, 0.04, 0.04) | rot(0, -45, 0) | move(0.0, -0.32, 1.90)
+_pauldron_rune_l = box(0.05, 0.18, 0.05) | rot(0, -25, 0) | move(-0.68, -0.14, 2.34)
+_pauldron_rune_r = _pauldron_rune_l | mirror("x")
+_eye_l = box(0.058, 0.04, 0.025) | rot(0, 15, 0) | move(-0.075, -0.215, 2.66)
+_eye_r = _eye_l | mirror("x")
+_tasset_rune = box(0.05, 0.03, 0.34) | rot(10, 0, 0) | move(0.0, -0.255, 1.06)
+
+bael_runes = _chest_rune_v | add(_chest_rune_h) | add(_chest_rune_d1) | add(_chest_rune_d2) | add(_pauldron_rune_l) | add(_pauldron_rune_r) | add(_eye_l) | add(_eye_r) | add(_tasset_rune) | mat("bael_rune_emissive", color=(1.0, 0.14, 0.10), emissive=(2.8, 0.20, 0.12), roughness=0.18) | flat() | unwrap() | group("bael/body")
+
+# 2. CROWN & HORNS (bael/crown) - Triple-tiered Solomonic crown + sweeping demon horns (top Z ~ 3.21m)
+_crown_band = pipe(0.205, 0.17, 0.11, segs=8) | move(0.0, -0.01, 2.78)
+_spire_c = cone(0.055, 0.008, 0.34, segs=4) | move(0.0, -0.18, 3.03)
+_spire_l = cone(0.045, 0.008, 0.27, segs=4) | rot(0, -14, 0) | move(-0.15, -0.11, 2.98)
+_spire_r = _spire_l | mirror("x")
+_spire_back_l = cone(0.04, 0.008, 0.22, segs=4) | rot(-10, -10, 0) | move(-0.13, 0.12, 2.95)
+_spire_back_r = _spire_back_l | mirror("x")
+
+bael_crown_gold = _crown_band | add(_spire_c) | add(_spire_l) | add(_spire_r) | add(_spire_back_l) | add(_spire_back_r) | mat("solomonic_gold", color=(0.56, 0.42, 0.18), metallic=0.86, roughness=0.35) | flat() | unwrap() | group("bael/crown")
+
+_crown_gem = box(0.05, 0.04, 0.09) | rot(0, 45, 0) | move(0.0, -0.205, 2.86)
+bael_crown_gem = _crown_gem | mat("bael_rune_emissive", color=(1.0, 0.14, 0.10), emissive=(2.8, 0.20, 0.12), roughness=0.18) | flat() | unwrap() | group("bael/crown")
+
+# Sweeping obsidian-bone demon horns (peaking at Z=3.21m)
+_horn_l = tube([(-0.16, -0.04, 2.68), (-0.34, -0.02, 2.76), (-0.42, -0.08, 2.95), (-0.35, -0.16, 3.13)], r=0.055, segs=6)
+_horn_tip_l = cone(0.055, 0.006, 0.11, segs=6) | move(0.0, 0.0, 0.055) | rot(30, 18, 0) | move(-0.35, -0.16, 3.13)
+_horn_r = (_horn_l | add(_horn_tip_l)) | mirror("x")
+bael_horns = _horn_l | add(_horn_tip_l) | add(_horn_r) | mat("demon_horn", color=(0.24, 0.18, 0.16), roughness=0.65) | flat() | unwrap() | group("bael/crown")
+
+# 3. WEAPON (bael/weapon) - Solomonic Ritual Scepter-Blade grounded at Z=0, head up to Z=3.02
+_scepter_x = 0.76
+_scepter_y = -0.52
+_shaft = cyl(0.036, 2.38, segs=6) | move(_scepter_x, _scepter_y, 1.19)
+_pommel = cone(0.055, 0.01, 0.18, segs=6) | rot(180, 0, 0) | move(_scepter_x, _scepter_y, 0.09)
+_collar = cyl(0.075, 0.14, segs=6) | move(_scepter_x, _scepter_y, 2.35)
+_cross_bar = box(0.42, 0.05, 0.06) | move(_scepter_x, _scepter_y, 2.42)
+_blade_center = cone(0.09, 0.008, 0.56, segs=4) | scale(1.1, 0.35, 1.0) | move(_scepter_x, _scepter_y, 2.74)
+_wing_l = box(0.06, 0.04, 0.36) | rot(0, -26, 0) | move(_scepter_x - 0.17, _scepter_y, 2.60)
+_wing_r = box(0.06, 0.04, 0.36) | rot(0, 26, 0) | move(_scepter_x + 0.17, _scepter_y, 2.60)
+
+bael_weapon_metal = _shaft | add(_pommel) | add(_collar) | add(_cross_bar) | add(_blade_center) | add(_wing_l) | add(_wing_r) | mat("bael_weapon_iron", color=(0.26, 0.24, 0.28), metallic=0.85, roughness=0.35) | flat() | unwrap() | group("bael/weapon")
+
+_scepter_core = box(0.11, 0.07, 0.14) | rot(0, 45, 0) | move(_scepter_x, _scepter_y, 2.48)
+bael_weapon_core = _scepter_core | mat("bael_rune_emissive", color=(1.0, 0.14, 0.10), emissive=(2.8, 0.20, 0.12), roughness=0.18) | flat() | unwrap() | group("bael/weapon")

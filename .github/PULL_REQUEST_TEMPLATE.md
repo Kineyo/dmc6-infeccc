@@ -8,5 +8,5 @@
 - [ ] Escenas, modelos o recursos
 
 ## Checklist antes de enviar
-- [ ] Probé los cambios en Godot 4 sin errores críticos.
+- [ ] Probé los cambios en Godot 4.7 sin errores críticos.
 - [ ] No incluí archivos temporales (`.godot/`) ni archivos innecesarios.

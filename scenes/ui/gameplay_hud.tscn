@@ -1,0 +1,156 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay_hud.gd" id="1_hud"]
+[ext_resource type="Shader" path="res://assets/shaders/ps3_atmosphere.gdshader" id="2_ps3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ps3"]
+shader = ExtResource("2_ps3")
+shader_parameter/contrast = 1.08
+shader_parameter/saturation = 0.88
+shader_parameter/vignette_intensity = 0.38
+shader_parameter/vignette_softness = 0.55
+shader_parameter/grain_strength = 0.018
+shader_parameter/shadow_tint = Color(0.06, 0.08, 0.11, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.08, 0.07, 0.09, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.28, 0.26, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_player_hp"]
+bg_color = Color(0.68, 0.14, 0.16, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boss_hp"]
+bg_color = Color(0.78, 0.12, 0.18, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="GameplayHUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="PS3AtmosphereOverlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_ps3")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="TopLeftVBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 5
+
+[node name="HPLabel" type="Label" parent="Margin/TopLeftVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Francisco: 100 / 100 HP"
+
+[node name="HPBar" type="ProgressBar" parent="Margin/TopLeftVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 14)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_player_hp")
+value = 100.0
+show_percentage = false
+
+[node name="ObjectiveLabel" type="Label" parent="Margin/TopLeftVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Objetivo: Habla con el Padre en el Convento."
+
+[node name="StatsLabel" type="Label" parent="Margin/TopLeftVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Monedas: 150 | Lore: 0/9"
+
+[node name="YamaghLabel" type="Label" parent="Margin/TopLeftVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Yamagh: Latente [V/Q]"
+
+[node name="ComboLabel" type="Label" parent="Margin"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 28
+text = "COMBO x1"
+horizontal_alignment = 2
+
+[node name="TopCenterVBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="BannerLabel" type="Label" parent="Margin/TopCenterVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = ""
+horizontal_alignment = 1
+
+[node name="BossHealthContainer" type="VBoxContainer" parent="Margin/TopCenterVBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="BossNameLabel" type="Label" parent="Margin/TopCenterVBox/BossHealthContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.8, 0.52, 1)
+theme_override_font_sizes/font_size = 20
+text = "REY BAEL"
+horizontal_alignment = 1
+
+[node name="BossHPBar" type="ProgressBar" parent="Margin/TopCenterVBox/BossHealthContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(460, 18)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_boss_hp")
+value = 100.0
+show_percentage = false
+
+[node name="InteractPrompt" type="Label" parent="Margin"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "[E] Interactuar"
+horizontal_alignment = 1

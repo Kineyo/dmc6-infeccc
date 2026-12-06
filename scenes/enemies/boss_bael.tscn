@@ -1,0 +1,60 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/boss_base.gd" id="1_boss"]
+[ext_resource type="PackedScene" path="res://assets/models/enemies/boss_bael.glb" id="2_model"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.72
+height = 3.22
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_attack"]
+size = Vector3(2.2, 2.2, 2.2)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hurtbox"]
+radius = 0.88
+height = 3.25
+
+[node name="BossBael" type="CharacterBody3D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_boss")
+boss_display_name = "Rey Bael"
+max_hp = 180
+coin_reward = 150
+move_speed = 4.0
+detection_range = 22.0
+lose_interest_range = 36.0
+attack_range = 3.1
+attack_damage = 18
+attack_knockback = 8.5
+telegraph_duration = 0.65
+attack_duration = 0.4
+attack_lunge_speed = 9.0
+attack_cooldown = 1.35
+poise_threshold = 50
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.61, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="VisualMesh" type="Node3D" parent="."]
+
+[node name="Model" parent="VisualMesh" instance=ExtResource("2_model")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="AttackHitbox" type="Area3D" parent="VisualMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -1.45)
+collision_layer = 32
+collision_mask = 64
+monitoring = false
+
+[node name="AttackShape" type="CollisionShape3D" parent="VisualMesh/AttackHitbox"]
+shape = SubResource("BoxShape3D_attack")
+
+[node name="Hurtbox" type="Area3D" parent="."]
+collision_layer = 16
+collision_mask = 8
+
+[node name="HurtboxShape" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.625, 0)
+shape = SubResource("CapsuleShape3D_hurtbox")

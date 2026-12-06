@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource type="Script" path="res://scripts/dmc6_core_system.gd" id="1_core"]
+[ext_resource type="Script" path="res://scripts/mirror_core_system.gd" id="1_core"]
 [ext_resource type="FontFile" path="res://assets/fonts/BebasNeue-Regular.ttf" id="2_font"]
 
 [node name="MainMenu" type="Control"]
@@ -39,7 +39,7 @@ theme_override_constants/separation = 20
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 64
-text = "DMC6: LA CASA DE LOS LOCOS"
+text = "PROYECT MIRROR"
 horizontal_alignment = 1
 
 [node name="MainButtonsBox" type="VBoxContainer" parent="CenterContainer/MenuLayout"]
@@ -151,8 +151,9 @@ horizontal_alignment = 1
 
 [node name="CreditsText" type="Label" parent="CenterContainer/MenuLayout/CreditsPanel/CreditsVBox"]
 layout_mode = 2
-text = "DMC6: La Casa de los Locos
-Desarrollado con Godot 4.6"
+text = "Proyect Mirror
+Francisco & Yamagh
+Desarrollado con Godot 4.7"
 horizontal_alignment = 1
 
 [node name="BtnBackCredits" type="Button" parent="CenterContainer/MenuLayout/CreditsPanel/CreditsVBox"]

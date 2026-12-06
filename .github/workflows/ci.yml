@@ -1,0 +1,65 @@
+name: CI - Proyect Mirror (Godot 4.7)
+
+on:
+  push:
+    branches: ["main", "dev", "principal"]
+  pull_request:
+    branches: ["main", "dev", "principal"]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.7"
+  GODOT_STATUS: "stable"
+
+jobs:
+  static-audit:
+    name: Static Repo & Script Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile Python helper scripts
+        run: |
+          python3 -m py_compile .github/scripts/validate_repo.py tools/bind_character_textures.py
+
+      - name: Validate res:// paths, .tscn integrity and GDScript static guards
+        run: |
+          python3 .github/scripts/validate_repo.py
+
+  godot-headless-check:
+    name: Godot 4.7 Headless Import & Script Check
+    runs-on: ubuntu-latest
+    needs: static-audit
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Godot ${{ env.GODOT_VERSION }}
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          status: ${{ env.GODOT_STATUS }}
+          use-dotnet: false
+          include-templates: false
+
+      - name: Import project resources headless
+        run: |
+          godot --headless --path . --import --quit
+
+      - name: Check GDScript syntax & compilation across scripts/
+        run: |
+          set -euo pipefail
+          for f in scripts/*.gd; do
+            echo "Checking $f..."
+            godot --headless --path . --script "$f" --check-only --quit
+          done

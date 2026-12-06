@@ -1,0 +1,105 @@
+# Solomonic King Beleth - Armored Horned Demon Warlord with Solomonic Greatsword (~3.4m tall, Z-up, facing -Y)
+
+# 1. BODY (beleth/body)
+# Wide planted warlord sabatons & heavy armored greaves grounded at Z=0
+_foot_l = box(0.28, 0.46, 0.16) | bevel("top_rim", 0.03) | move(-0.34, -0.06, 0.08)
+_greave_l = cone(0.16, 0.19, 0.66, segs=6) | move(0.0, 0.0, 0.33) | rot(4, 0, 0) | move(-0.34, 0.02, 0.14)
+_knee_spike_l = cone(0.16, 0.02, 0.28, segs=4) | rot(78, 0, 0) | move(-0.34, -0.14, 0.80)
+_thigh_l = cone(0.18, 0.23, 0.60, segs=6) | move(0.0, 0.0, 0.30) | rot(-4, 0, 0) | move(-0.34, 0.0, 0.78)
+_legs_l = _foot_l | add(_greave_l) | add(_knee_spike_l) | add(_thigh_l)
+_legs_r = _legs_l | mirror("x")
+
+# Layered warlord pelvis, heavy spiked tassets & massive armored cuirass (Z = 1.30 to 2.58)
+_pelvis = box(0.68, 0.42, 0.30) | bevel("all", 0.03) | move(0.0, 0.0, 1.38)
+_tasset_l = box(0.30, 0.09, 0.58) | rot(-10, -18, 0) | move(-0.38, -0.19, 1.12)
+_tasset_r = _tasset_l | mirror("x")
+_tasset_back_l = box(0.30, 0.09, 0.62) | rot(10, -16, 0) | move(-0.36, 0.21, 1.10)
+_tasset_back_r = _tasset_back_l | mirror("x")
+
+_cuirass = loft([
+    (1.44, [(0.36, 0.0), (0.27, -0.22), (0.0, -0.26), (-0.27, -0.22), (-0.36, 0.0), (-0.28, 0.24), (0.0, 0.28), (0.28, 0.24)]),
+    (1.94, [(0.54, -0.02), (0.40, -0.28), (0.0, -0.35), (-0.40, -0.28), (-0.54, -0.02), (-0.39, 0.28), (0.0, 0.34), (0.39, 0.28)]),
+    (2.42, [(0.64, -0.02), (0.46, -0.30), (0.0, -0.37), (-0.46, -0.30), (-0.64, -0.02), (-0.44, 0.30), (0.0, 0.36), (0.44, 0.30)]),
+    (2.58, [(0.30, -0.02), (0.22, -0.20), (0.0, -0.24), (-0.22, -0.20), (-0.30, -0.02), (-0.22, 0.20), (0.0, 0.24), (0.22, 0.20)])
+])
+
+# Towering spiked warlord pauldrons
+_pauldron_l = cone(0.32, 0.18, 0.38, segs=6) | rot(0, -32, 0) | move(-0.72, -0.02, 2.36)
+_pspike_1l = cone(0.075, 0.008, 0.42, segs=4) | rot(0, -24, 0) | move(-0.82, -0.02, 2.66)
+_pspike_2l = cone(0.060, 0.008, 0.30, segs=4) | rot(0, -58, 0) | move(-0.92, -0.02, 2.48)
+_pauldron_r = _pauldron_l | mirror("x")
+_pspike_1r = _pspike_1l | mirror("x")
+_pspike_2r = _pspike_2l | mirror("x")
+
+# Thick armored arms (continuous tube() + spiked elbow + heavy gauntlets)
+_arm_l = tube([(-0.56, 0.0, 2.30), (-0.78, -0.14, 1.84), (-0.80, -0.54, 1.68)], r=0.125, segs=6)
+_elbow_l = cone(0.09, 0.01, 0.22, segs=4) | rot(-55, -25, 0) | move(-0.80, -0.10, 1.84)
+_gauntlet_l = box(0.20, 0.24, 0.20) | bevel("all", 0.03) | move(-0.80, -0.56, 1.68)
+
+_arm_r = tube([(0.56, 0.0, 2.30), (0.80, -0.16, 1.84), (0.82, -0.54, 1.72)], r=0.125, segs=6)
+_elbow_r = _elbow_l | mirror("x")
+_gauntlet_r = box(0.21, 0.23, 0.21) | bevel("all", 0.03) | move(0.82, -0.54, 1.72)
+
+# Fierce angular war-helm head (Z = 2.54 to 3.00)
+_helm = loft([
+    (2.54, [(0.19, 0.0), (0.15, -0.17), (0.0, -0.22), (-0.15, -0.17), (-0.19, 0.0), (-0.15, 0.16), (0.0, 0.20), (0.15, 0.16)]),
+    (2.76, [(0.22, -0.01), (0.18, -0.20), (0.0, -0.26), (-0.18, -0.20), (-0.22, -0.01), (-0.17, 0.18), (0.0, 0.22), (0.17, 0.18)]),
+    (3.00, [(0.18, 0.0), (0.14, -0.15), (0.0, -0.18), (-0.14, -0.15), (-0.18, 0.0), (-0.14, 0.15), (0.0, 0.18), (0.14, 0.15)])
+])
+_helm_crest = box(0.06, 0.36, 0.18) | rot(-12, 0, 0) | move(0.0, 0.0, 3.04)
+_helm_jaw = box(0.24, 0.14, 0.16) | bevel("top_rim", 0.025) | move(0.0, -0.18, 2.62)
+
+beleth_armor = _legs_l | add(_legs_r) | add(_pelvis) | add(_tasset_l) | add(_tasset_r) | add(_tasset_back_l) | add(_tasset_back_r) | add(_cuirass) | add(_pauldron_l) | add(_pspike_1l) | add(_pspike_2l) | add(_pauldron_r) | add(_pspike_1r) | add(_pspike_2r) | add(_arm_l) | add(_elbow_l) | add(_gauntlet_l) | add(_arm_r) | add(_elbow_r) | add(_gauntlet_r) | add(_helm) | add(_helm_crest) | add(_helm_jaw) | mat("beleth_warsteel", color=(0.15, 0.13, 0.13), metallic=0.84, roughness=0.38) | flat() | unwrap() | group("beleth/body")
+
+# Tarnished bronze-gold warlord collar & waist trim
+_collar_bronze = pipe(0.32, 0.24, 0.09, segs=8) | move(0.0, -0.02, 2.54)
+_belt_bronze = pipe(0.37, 0.28, 0.09, segs=8) | scale(1.02, 0.78, 1.0) | move(0.0, 0.0, 1.44)
+beleth_bronze_trim = _collar_bronze | add(_belt_bronze) | mat("beleth_bronze", color=(0.48, 0.34, 0.16), metallic=0.86, roughness=0.36) | flat() | unwrap() | group("beleth/body")
+
+# Dark ember-crimson warlord loin-tabard & jagged battle-cloak (hem at Z=0.22)
+_loin_tabard = box(0.28, 0.06, 0.88) | rot(6, 0, 0) | move(0.0, -0.25, 0.92)
+_war_cloak = loft([
+    (0.22, [(0.76, 0.36), (0.48, 0.44), (0.0, 0.48), (-0.48, 0.44), (-0.76, 0.36), (-0.56, 0.24), (0.0, 0.28), (0.56, 0.24)]),
+    (1.25, [(0.60, 0.30), (0.38, 0.38), (0.0, 0.42), (-0.38, 0.38), (-0.60, 0.30), (-0.44, 0.20), (0.0, 0.24), (0.44, 0.20)]),
+    (2.40, [(0.52, 0.22), (0.32, 0.28), (0.0, 0.32), (-0.32, 0.28), (-0.52, 0.22), (-0.38, 0.14), (0.0, 0.18), (0.38, 0.14)])
+])
+beleth_cloth = _loin_tabard | add(_war_cloak) | mat("beleth_crimson_cloth", color=(0.28, 0.06, 0.05), roughness=0.88) | flat() | unwrap() | group("beleth/body")
+
+# Burning molten orange-crimson warlord visor eyes & chest furnace sigils
+_eye_l = box(0.065, 0.04, 0.025) | rot(0, 18, 0) | move(-0.08, -0.245, 2.80)
+_eye_r = _eye_l | mirror("x")
+_chest_core = box(0.14, 0.05, 0.14) | rot(0, 45, 0) | move(0.0, -0.34, 2.10)
+_chest_bar_l = box(0.28, 0.04, 0.045) | rot(0, 22, 0) | move(-0.22, -0.32, 2.18)
+_chest_bar_r = _chest_bar_l | mirror("x")
+_chest_v_l = box(0.04, 0.04, 0.30) | rot(-8, 12, 0) | move(-0.14, -0.33, 1.98)
+_chest_v_r = _chest_v_l | mirror("x")
+_tabard_sigil = box(0.05, 0.04, 0.42) | rot(6, 0, 0) | move(0.0, -0.28, 0.94)
+
+beleth_embers = _eye_l | add(_eye_r) | add(_chest_core) | add(_chest_bar_l) | add(_chest_bar_r) | add(_chest_v_l) | add(_chest_v_r) | add(_tabard_sigil) | mat("beleth_molten_ember", color=(1.0, 0.26, 0.05), emissive=(2.8, 0.45, 0.05), roughness=0.18) | flat() | unwrap() | group("beleth/body")
+
+# 2. HORNS (beleth/horns) - Massive sweeping warlord horns soaring to Z = 3.40m
+_horn_l = tube([(-0.18, -0.02, 2.82), (-0.42, -0.04, 2.88), (-0.64, -0.14, 3.04), (-0.60, -0.22, 3.24)], r=0.072, segs=6)
+_horn_tip_l = cone(0.070, 0.008, 0.18, segs=6) | move(0.0, 0.0, 0.09) | rot(24, 20, 0) | move(-0.60, -0.22, 3.24)
+_horn_r = (_horn_l | add(_horn_tip_l)) | mirror("x")
+
+_brow_horn = cone(0.048, 0.006, 0.24, segs=4) | rot(25, 0, 0) | move(0.0, -0.22, 2.98)
+_cheek_horn_l = cone(0.04, 0.005, 0.20, segs=4) | rot(65, 35, 0) | move(-0.20, -0.16, 2.66)
+_cheek_horn_r = _cheek_horn_l | mirror("x")
+
+beleth_horns_mesh = _horn_l | add(_horn_tip_l) | add(_horn_r) | add(_brow_horn) | add(_cheek_horn_l) | add(_cheek_horn_r) | mat("beleth_horn_bone", color=(0.24, 0.17, 0.14), roughness=0.62) | flat() | unwrap() | group("beleth/horns")
+
+# 3. WEAPON (beleth/weapon) - Colossal Solomonic Greatsword angled aggressively forward (tip ~ 3.36m)
+_sw_pommel = cone(0.07, 0.01, 0.14, segs=6) | rot(180, 0, 0) | move(0.0, 0.0, -0.28)
+_sw_grip = cyl(0.036, 0.44, segs=6) | move(0.0, 0.0, -0.02)
+_sw_guard = box(0.54, 0.09, 0.09) | bevel("all", 0.015) | move(0.0, 0.0, 0.22)
+_sw_guard_horn_l = cone(0.045, 0.008, 0.18, segs=4) | rot(0, -35, 0) | move(-0.26, 0.0, 0.30)
+_sw_guard_horn_r = _sw_guard_horn_l | mirror("x")
+_sw_blade_base = box(0.24, 0.055, 1.38) | move(0.0, 0.0, 0.94)
+_sw_blade_tip = cone(0.14, 0.006, 0.42, segs=4) | scale(1.0, 0.32, 1.0) | move(0.0, 0.0, 1.84)
+
+_greatsword_raw = _sw_pommel | add(_sw_grip) | add(_sw_guard) | add(_sw_guard_horn_l) | add(_sw_guard_horn_r) | add(_sw_blade_base) | add(_sw_blade_tip)
+beleth_sword_metal = _greatsword_raw | rot(38, 8, 0) | move(0.82, -0.54, 1.72) | mat("beleth_sword_steel", color=(0.28, 0.26, 0.30), metallic=0.88, roughness=0.32) | flat() | unwrap() | group("beleth/weapon")
+
+_sw_rune_strip = box(0.055, 0.068, 1.10) | move(0.0, 0.0, 0.90)
+_sw_guard_gem = box(0.10, 0.105, 0.10) | rot(0, 45, 0) | move(0.0, 0.0, 0.22)
+beleth_sword_runes = (_sw_rune_strip | add(_sw_guard_gem)) | rot(38, 8, 0) | move(0.82, -0.54, 1.72) | mat("beleth_molten_ember", color=(1.0, 0.26, 0.05), emissive=(2.8, 0.45, 0.05), roughness=0.18) | flat() | unwrap() | group("beleth/weapon")

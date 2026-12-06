@@ -1,0 +1,76 @@
+# Weathered Low Poly PS3 Coastal Houses Cluster (coastal_houses.forma)
+# Refined: clean spacing (no roof overlap), recessed/proud warm emissive window panes,
+# timber cross-beams, chimney caps, porch awnings, and stone steps. Z-up meters, grounded at Z=0.
+
+# --- HOUSE A: Two-story Fisher's Cottage (left, at x=-5.2) ---
+ha_plinth = box(5.4, 6.2, 0.5) | move(-5.2, 0.0, 0.25) | mat("stone_base", color=(0.24, 0.25, 0.27), roughness=0.92) | flat() | unwrap() | group("houses/house_a")
+ha_lower = box(5.0, 5.8, 2.9) | move(-5.2, 0.0, 1.95) | mat("plaster_aged", color=(0.48, 0.45, 0.40), roughness=0.88) | flat() | unwrap() | group("houses/house_a")
+ha_upper = box(5.3, 6.1, 2.2) | move(-5.2, 0.0, 4.50) | mat("plaster_dark", color=(0.40, 0.39, 0.36), roughness=0.88) | flat() | unwrap() | group("houses/house_a")
+
+# Timber framing + diagonal braces
+ha_belt = box(5.44, 6.24, 0.22) | move(-5.2, 0.0, 3.40) | mat("timber_dark", color=(0.22, 0.16, 0.11), roughness=0.84) | flat() | unwrap() | group("houses/house_a_timber")
+_post = box(0.22, 0.22, 5.1)
+ha_posts = inst(_post | mat("timber_dark", color=(0.22, 0.16, 0.11), roughness=0.84) | flat() | unwrap(), at=[(-7.75, -2.95, 3.05), (-2.65, -2.95, 3.05), (-7.75, 2.95, 3.05), (-2.65, 2.95, 3.05)], group="houses/house_a_timber", name="ha_post")
+ha_mid_post = box(0.18, 0.18, 2.2) | move(-5.2, -3.02, 4.5) | mat("timber_dark", color=(0.22, 0.16, 0.11), roughness=0.84) | flat() | unwrap() | group("houses/house_a_timber")
+
+# Pitched roof + ridge beam + chimney with cap
+_ha_roof_pts = [(-3.0, 0.0), (3.0, 0.0), (0.0, 2.4)]
+ha_roof = extrude2d(_ha_roof_pts, -3.3, 3.3) | rot(90, 0, 0) | move(-5.2, 0.0, 5.60) | mat("slate_roof", color=(0.15, 0.17, 0.22), roughness=0.78) | flat() | unwrap() | group("houses/house_a_roof")
+ha_ridge = box(0.24, 6.75, 0.24) | move(-5.2, 0.0, 8.0) | mat("timber_dark", color=(0.20, 0.15, 0.10), roughness=0.85) | flat() | unwrap() | group("houses/house_a_roof")
+ha_chimney = box(0.75, 0.75, 2.4) | move(-6.8, 1.4, 7.1) | mat("chimney_stone", color=(0.26, 0.25, 0.27), roughness=0.92) | flat() | unwrap() | group("houses/house_a_roof")
+ha_chimney_cap = box(0.94, 0.94, 0.18) | move(-6.8, 1.4, 8.35) | mat("stone_base", color=(0.20, 0.21, 0.23), roughness=0.90) | flat() | unwrap() | group("houses/house_a_roof")
+
+# Doorway (2.5m tall) & Porch Awning
+ha_door_frame = box(1.5, 0.24, 2.7) | move(-5.2, -2.96, 1.85) | mat("timber_dark", color=(0.22, 0.16, 0.11), roughness=0.84) | flat() | unwrap() | group("houses/house_a_door")
+ha_door_leaf = box(1.2, 0.16, 2.52) | move(-5.2, -3.02, 1.76) | mat("wood_door", color=(0.30, 0.21, 0.14), roughness=0.82) | flat() | unwrap() | group("houses/house_a_door")
+ha_step = box(1.9, 0.8, 0.45) | move(-5.2, -3.30, 0.225) | mat("stone_base", color=(0.24, 0.25, 0.27), roughness=0.92) | flat() | unwrap() | group("houses/house_a_door")
+ha_awning = box(2.1, 0.85, 0.14) | rot(18, 0, 0) | move(-5.2, -3.32, 3.25) | mat("slate_roof", color=(0.15, 0.17, 0.22), roughness=0.78) | flat() | unwrap() | group("houses/house_a_door")
+
+# Hollow/backed window frames with proud glowing panes
+_win_frame = box(0.96, 0.12, 1.16)
+_win_glass = box(0.74, 0.08, 0.94)
+_win_mullion = box(0.08, 0.10, 0.96)
+ha_win_f1 = _win_frame | move(-6.5, -2.92, 2.15) | mat("timber_dark", color=(0.22, 0.16, 0.11), roughness=0.84) | flat() | unwrap() | group("houses/house_a_win")
+ha_win_g1 = _win_glass | move(-6.5, -2.99, 2.15) | mat("window_glow", color=(0.98, 0.74, 0.34), emissive=(0.92, 0.60, 0.16), roughness=0.25) | flat() | unwrap() | group("houses/house_a_win")
+ha_win_f2 = _win_frame | move(-3.9, -2.92, 2.15) | mat("timber_dark", color=(0.22, 0.16, 0.11), roughness=0.84) | flat() | unwrap() | group("houses/house_a_win")
+ha_win_g2 = _win_glass | move(-3.9, -2.99, 2.15) | mat("window_glow", color=(0.98, 0.74, 0.34), emissive=(0.92, 0.60, 0.16), roughness=0.25) | flat() | unwrap() | group("houses/house_a_win")
+ha_win_f3 = _win_frame | move(-6.4, -3.07, 4.55) | mat("timber_dark", color=(0.22, 0.16, 0.11), roughness=0.84) | flat() | unwrap() | group("houses/house_a_win")
+ha_win_g3 = _win_glass | move(-6.4, -3.14, 4.55) | mat("window_glow", color=(0.98, 0.74, 0.34), emissive=(0.92, 0.60, 0.16), roughness=0.25) | flat() | unwrap() | group("houses/house_a_win")
+ha_win_f4 = _win_frame | move(-4.0, -3.07, 4.55) | mat("timber_dark", color=(0.22, 0.16, 0.11), roughness=0.84) | flat() | unwrap() | group("houses/house_a_win")
+ha_win_g4 = _win_glass | move(-4.0, -3.14, 4.55) | mat("window_glow", color=(0.98, 0.74, 0.34), emissive=(0.92, 0.60, 0.16), roughness=0.25) | flat() | unwrap() | group("houses/house_a_win")
+
+# --- HOUSE B: Tall Narrow Merchant House (center, at (1.5, 1.2), rot -10 deg) ---
+hb_plinth = box(4.4, 5.2, 0.5) | rot(0, 0, -10) | move(1.5, 1.2, 0.25) | mat("stone_base", color=(0.22, 0.23, 0.25), roughness=0.92) | flat() | unwrap() | group("houses/house_b")
+hb_lower = box(4.1, 4.9, 3.0) | rot(0, 0, -10) | move(1.5, 1.2, 2.0) | mat("stone_wall", color=(0.33, 0.34, 0.36), roughness=0.90) | flat() | unwrap() | group("houses/house_b")
+hb_upper = box(4.5, 5.3, 2.4) | rot(0, 0, -10) | move(1.5, 1.2, 4.7) | mat("plaster_aged", color=(0.50, 0.47, 0.42), roughness=0.88) | flat() | unwrap() | group("houses/house_b")
+hb_belt = box(4.62, 5.42, 0.20) | rot(0, 0, -10) | move(1.5, 1.2, 3.5) | mat("timber_dark", color=(0.22, 0.16, 0.11), roughness=0.84) | flat() | unwrap() | group("houses/house_b_timber")
+
+_hb_roof_pts = [(-2.55, 0.0), (2.55, 0.0), (0.0, 2.6)]
+hb_roof = extrude2d(_hb_roof_pts, -2.9, 2.9) | rot(90, 0, -10) | move(1.5, 1.2, 5.9) | mat("slate_roof", color=(0.14, 0.16, 0.20), roughness=0.78) | flat() | unwrap() | group("houses/house_b_roof")
+hb_ridge = box(0.22, 5.95, 0.22) | rot(0, 0, -10) | move(1.5, 1.2, 8.5) | mat("timber_dark", color=(0.20, 0.15, 0.10), roughness=0.85) | flat() | unwrap() | group("houses/house_b_roof")
+hb_chimney = box(0.7, 0.7, 2.3) | move(1.2, 1.1, 7.45) | rot(0, 0, -10) | move(1.5, 1.2, 0) | mat("chimney_stone", color=(0.25, 0.24, 0.26), roughness=0.92) | flat() | unwrap() | group("houses/house_b_roof")
+hb_chimney_cap = box(0.88, 0.88, 0.16) | move(1.2, 1.1, 8.65) | rot(0, 0, -10) | move(1.5, 1.2, 0) | mat("stone_base", color=(0.20, 0.21, 0.23), roughness=0.90) | flat() | unwrap() | group("houses/house_b_roof")
+
+hb_door_frame = box(1.4, 0.22, 2.75) | move(0, -2.46, 1.88) | rot(0, 0, -10) | move(1.5, 1.2, 0) | mat("timber_dark", color=(0.22, 0.16, 0.11), roughness=0.84) | flat() | unwrap() | group("houses/house_b_door")
+hb_door_leaf = box(1.15, 0.14, 2.55) | move(0, -2.51, 1.78) | rot(0, 0, -10) | move(1.5, 1.2, 0) | mat("wood_door", color=(0.27, 0.19, 0.12), roughness=0.82) | flat() | unwrap() | group("houses/house_b_door")
+hb_step = box(1.75, 0.75, 0.45) | move(0, -2.85, 0.225) | rot(0, 0, -10) | move(1.5, 1.2, 0) | mat("stone_base", color=(0.22, 0.23, 0.25), roughness=0.92) | flat() | unwrap() | group("houses/house_b_door")
+
+hb_win_f1 = _win_frame | move(-0.9, -2.66, 4.7) | rot(0, 0, -10) | move(1.5, 1.2, 0) | mat("timber_dark", color=(0.22, 0.16, 0.11), roughness=0.84) | flat() | unwrap() | group("houses/house_b_win")
+hb_win_g1 = _win_glass | move(-0.9, -2.72, 4.7) | rot(0, 0, -10) | move(1.5, 1.2, 0) | mat("window_glow", color=(0.98, 0.74, 0.34), emissive=(0.92, 0.60, 0.16), roughness=0.25) | flat() | unwrap() | group("houses/house_b_win")
+hb_win_f2 = _win_frame | move(0.9, -2.66, 4.7) | rot(0, 0, -10) | move(1.5, 1.2, 0) | mat("timber_dark", color=(0.22, 0.16, 0.11), roughness=0.84) | flat() | unwrap() | group("houses/house_b_win")
+hb_win_g2 = _win_glass | move(0.9, -2.72, 4.7) | rot(0, 0, -10) | move(1.5, 1.2, 0) | mat("window_glow", color=(0.98, 0.74, 0.34), emissive=(0.92, 0.60, 0.16), roughness=0.25) | flat() | unwrap() | group("houses/house_b_win")
+
+# --- HOUSE C: Low Coastal Stone & Timber Cottage (right, at (8.0, -0.6), rot +14 deg) ---
+hc_plinth = box(4.8, 4.4, 0.45) | rot(0, 0, 14) | move(8.0, -0.6, 0.225) | mat("stone_base", color=(0.23, 0.24, 0.26), roughness=0.92) | flat() | unwrap() | group("houses/house_c")
+hc_body = box(4.5, 4.1, 3.0) | rot(0, 0, 14) | move(8.0, -0.6, 1.95) | mat("plaster_aged", color=(0.45, 0.44, 0.40), roughness=0.88) | flat() | unwrap() | group("houses/house_c")
+_hc_roof_pts = [(-2.55, 0.0), (2.55, 0.0), (0.0, 2.0)]
+hc_roof = extrude2d(_hc_roof_pts, -2.35, 2.35) | rot(90, 0, 14) | move(8.0, -0.6, 3.45) | mat("slate_roof", color=(0.17, 0.19, 0.23), roughness=0.78) | flat() | unwrap() | group("houses/house_c_roof")
+hc_ridge = box(0.20, 4.85, 0.20) | rot(0, 0, 14) | move(8.0, -0.6, 5.45) | mat("timber_dark", color=(0.20, 0.15, 0.10), roughness=0.85) | flat() | unwrap() | group("houses/house_c_roof")
+hc_chimney = box(0.65, 0.65, 1.8) | move(-1.1, 1.0, 5.0) | rot(0, 0, 14) | move(8.0, -0.6, 0) | mat("chimney_stone", color=(0.25, 0.25, 0.27), roughness=0.92) | flat() | unwrap() | group("houses/house_c_roof")
+hc_chimney_cap = box(0.82, 0.82, 0.14) | move(-1.1, 1.0, 5.95) | rot(0, 0, 14) | move(8.0, -0.6, 0) | mat("stone_base", color=(0.20, 0.21, 0.23), roughness=0.90) | flat() | unwrap() | group("houses/house_c_roof")
+
+hc_door_frame = box(1.35, 0.22, 2.65) | move(-0.75, -2.06, 1.78) | rot(0, 0, 14) | move(8.0, -0.6, 0) | mat("timber_dark", color=(0.22, 0.16, 0.11), roughness=0.84) | flat() | unwrap() | group("houses/house_c_door")
+hc_door_leaf = box(1.10, 0.14, 2.50) | move(-0.75, -2.11, 1.70) | rot(0, 0, 14) | move(8.0, -0.6, 0) | mat("wood_door", color=(0.28, 0.20, 0.13), roughness=0.82) | flat() | unwrap() | group("houses/house_c_door")
+hc_step = box(1.65, 0.70, 0.42) | move(-0.75, -2.42, 0.21) | rot(0, 0, 14) | move(8.0, -0.6, 0) | mat("stone_base", color=(0.23, 0.24, 0.26), roughness=0.92) | flat() | unwrap() | group("houses/house_c_door")
+hc_win_f1 = _win_frame | move(1.0, -2.06, 2.0) | rot(0, 0, 14) | move(8.0, -0.6, 0) | mat("timber_dark", color=(0.22, 0.16, 0.11), roughness=0.84) | flat() | unwrap() | group("houses/house_c_win")
+hc_win_g1 = _win_glass | move(1.0, -2.12, 2.0) | rot(0, 0, 14) | move(8.0, -0.6, 0) | mat("window_glow", color=(0.98, 0.74, 0.34), emissive=(0.92, 0.60, 0.16), roughness=0.25) | flat() | unwrap() | group("houses/house_c_win")

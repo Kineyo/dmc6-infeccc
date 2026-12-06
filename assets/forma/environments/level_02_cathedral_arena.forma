@@ -1,0 +1,81 @@
+# Level 02: Ruined Gothic Cathedral & Ritual Arena for King Paimon
+# Refined: grounded cleanly at Z=0.00 (floor slab Z=0.0..0.30), gothic arch colonnade spans,
+# shattered rose window with 8 tracery spokes & gothic sanctuary gable, semi-open 3/4 sightline.
+# Target: ~36m W x 44m D, Z-up meters.
+
+# --- 1. MAIN CATHEDRAL FLOOR & PROCESSION WALKWAY (grounded at Z=0.00, walkable surface Z=0.30) ---
+floor_nave = box(16.0, 24.0, 0.30) | move(0.0, -9.0, 0.15) | mat("stone_floor", color=(0.22, 0.22, 0.25), roughness=0.92) | flat() | unwrap() | group("cathedral/floor")
+floor_transept = box(34.0, 24.0, 0.30) | move(0.0, 10.0, 0.15) | mat("stone_floor", color=(0.22, 0.22, 0.25), roughness=0.92) | flat() | unwrap() | group("cathedral/floor")
+
+# Front entry steps at Y=-21.5 descending to Z=0.0
+entry_step_1 = box(9.0, 1.0, 0.15) | move(0.0, -21.5, 0.075) | mat("stone_trim", color=(0.34, 0.33, 0.36), roughness=0.86) | flat() | unwrap() | group("cathedral/stairs")
+
+# Procession aisle runner & stone border strips (walkable Z=0.34)
+runner_main = box(6.4, 21.0, 0.06) | move(0.0, -9.5, 0.33) | mat("stone_runner", color=(0.30, 0.27, 0.29), roughness=0.88) | flat() | unwrap() | group("cathedral/walkway")
+runner_trim_l = box(0.45, 21.0, 0.08) | move(-3.45, -9.5, 0.34) | mat("stone_trim", color=(0.36, 0.34, 0.37), roughness=0.86) | flat() | unwrap() | group("cathedral/walkway")
+runner_trim_r = box(0.45, 21.0, 0.08) | move(3.45, -9.5, 0.34) | mat("stone_trim", color=(0.36, 0.34, 0.37), roughness=0.86) | flat() | unwrap() | group("cathedral/walkway")
+
+# --- 2. ELEVATED RITUAL ARENA FOR KING PAIMON (walkable top Z=1.20m, 26m wide octagonal dais) ---
+arena_dais_1 = cyl(14.0, 0.45, segs=8) | move(0.0, 10.5, 0.525) | mat("basalt_dark", color=(0.17, 0.17, 0.20), roughness=0.92) | flat() | unwrap() | group("cathedral/arena")
+arena_dais_2 = cyl(12.6, 0.45, segs=8) | move(0.0, 10.5, 0.975) | mat("stone_floor", color=(0.25, 0.24, 0.27), roughness=0.90) | flat() | unwrap() | group("cathedral/arena")
+
+# Broad monumental stairs (9m wide) connecting walkway (Z=0.30) to arena (Z=1.20)
+step_1 = box(9.4, 1.2, 0.225) | move(0.0, -3.2, 0.4125) | mat("stone_trim", color=(0.34, 0.33, 0.36), roughness=0.86) | flat() | unwrap() | group("cathedral/stairs")
+step_2 = box(9.0, 1.1, 0.225) | move(0.0, -2.4, 0.6375) | mat("stone_trim", color=(0.34, 0.33, 0.36), roughness=0.86) | flat() | unwrap() | group("cathedral/stairs")
+step_3 = box(8.6, 1.1, 0.225) | move(0.0, -1.6, 0.8625) | mat("stone_trim", color=(0.34, 0.33, 0.36), roughness=0.86) | flat() | unwrap() | group("cathedral/stairs")
+step_4 = box(8.2, 1.1, 0.225) | move(0.0, -0.8, 1.0875) | mat("stone_trim", color=(0.34, 0.33, 0.36), roughness=0.86) | flat() | unwrap() | group("cathedral/stairs")
+
+# Glowing Solomonic Ritual Ring inlaid on arena floor (Z=1.225m)
+ritual_ring_out = pipe(6.2, 5.75, 0.05, segs=16) | move(0.0, 10.5, 1.225) | mat("rune_gold", color=(0.90, 0.64, 0.22), emissive=(0.68, 0.42, 0.12), roughness=0.32) | flat() | unwrap() | group("cathedral/sigil")
+ritual_ring_in = pipe(3.2, 2.85, 0.05, segs=8) | move(0.0, 10.5, 1.225) | mat("rune_crimson", color=(0.86, 0.18, 0.15), emissive=(0.72, 0.14, 0.10), roughness=0.30) | flat() | unwrap() | group("cathedral/sigil")
+
+# --- 3. BROKEN GOTHIC COLONNADE ALONG PROCESSION WALKWAY ---
+_col_tall = box(1.3, 1.3, 0.45) | move(0, 0, 0.225) | add(cyl(0.46, 5.6, segs=8) | move(0, 0, 3.25)) | add(box(1.25, 1.25, 0.35) | move(0, 0, 6.22)) | mat("stone_ash", color=(0.28, 0.27, 0.30), roughness=0.90) | flat() | unwrap()
+_col_broken = box(1.3, 1.3, 0.45) | move(0, 0, 0.225) | add(cyl(0.46, 3.1, segs=8) | move(0, 0, 2.0)) | add(cone(0.46, 0.18, 0.65, segs=6) | move(0, 0, 3.85)) | mat("stone_ash", color=(0.28, 0.27, 0.30), roughness=0.90) | flat() | unwrap()
+
+col_tall_inst = inst(_col_tall, at=[(-6.2, -16.0, 0.30), (6.2, -16.0, 0.30), (-6.2, -8.0, 0.30), (6.2, -8.0, 0.30), (-11.8, 4.0, 0.30), (11.8, 4.0, 0.30), (-11.8, 12.0, 0.30), (11.8, 12.0, 0.30)], group="cathedral/colonnade", name="col_tall")
+col_broken_inst = inst(_col_broken, at=[(-6.2, -12.0, 0.30), (6.2, -12.0, 0.30), (-6.2, -4.0, 0.30), (6.2, -4.0, 0.30), (-14.5, 8.0, 0.30), (14.5, 8.0, 0.30)], group="cathedral/colonnade", name="col_broken")
+
+# Gothic arched spans connecting front and mid colonnade bays (curved soffit + keystone)
+_arch_outer = box(13.6, 0.9, 3.0) | move(0, 0, 8.0)
+_arch_cut = cyl(5.6, 1.2, segs=12, axis=y) | move(0, 0, 4.5)
+_gothic_span = _arch_outer | cut(_arch_cut) | mat("stone_trim", color=(0.34, 0.33, 0.36), roughness=0.88) | flat() | unwrap()
+arch_beam_1 = _gothic_span | move(0.0, -16.0, 0.0) | group("cathedral/colonnade")
+arch_beam_2 = _gothic_span | move(0.0, -8.0, 0.0) | group("cathedral/colonnade")
+
+# Low ruined nave boundary walls keeping combat arena semi-open & framed
+wall_side_l = box(1.2, 22.0, 1.45) | move(-7.6, -9.0, 1.025) | mat("basalt_dark", color=(0.18, 0.18, 0.21), roughness=0.92) | flat() | unwrap() | group("cathedral/walls")
+wall_side_r = box(1.2, 22.0, 1.45) | move(7.6, -9.0, 1.025) | mat("basalt_dark", color=(0.18, 0.18, 0.21), roughness=0.92) | flat() | unwrap() | group("cathedral/walls")
+arena_wall_l = box(1.4, 21.0, 1.65) | move(-16.2, 10.5, 1.125) | mat("basalt_dark", color=(0.18, 0.18, 0.21), roughness=0.92) | flat() | unwrap() | group("cathedral/walls")
+arena_wall_r = box(1.4, 21.0, 1.65) | move(16.2, 10.5, 1.125) | mat("basalt_dark", color=(0.18, 0.18, 0.21), roughness=0.92) | flat() | unwrap() | group("cathedral/walls")
+
+# --- 4. GRAND RUINED SANCTUARY APSE BACKDROP (+Y = +21.5m) ---
+apse_wall_l = box(6.5, 1.8, 9.5) | move(-8.5, 21.2, 5.05) | mat("stone_ash", color=(0.25, 0.24, 0.28), roughness=0.90) | flat() | unwrap() | group("cathedral/sanctuary")
+apse_wall_r = box(6.5, 1.8, 9.5) | move(8.5, 21.2, 5.05) | mat("stone_ash", color=(0.25, 0.24, 0.28), roughness=0.90) | flat() | unwrap() | group("cathedral/sanctuary")
+_gable_pts = [(-5.4, 0.0), (5.4, 0.0), (0.0, 5.6)]
+_srose_hole = cyl(2.25, 2.2, segs=12, axis=y) | move(0.0, 21.4, 9.1)
+_apse_c_base = box(10.6, 1.8, 7.2) | move(0.0, 21.4, 3.90)
+_apse_c_gable = extrude2d(_gable_pts, -0.9, 0.9) | rot(90, 0, 0) | move(0.0, 21.4, 7.50)
+apse_wall_c = _apse_c_base | add(_apse_c_gable) | cut(_srose_hole) | mat("stone_ash", color=(0.25, 0.24, 0.28), roughness=0.90) | flat() | unwrap() | group("cathedral/sanctuary")
+
+apse_spire_l = box(2.6, 2.6, 12.0) | move(-6.0, 20.8, 6.3) | add(cone(1.9, 0.15, 3.5, segs=4) | rot(0, 0, 45) | move(-6.0, 20.8, 14.05)) | mat("basalt_dark", color=(0.17, 0.17, 0.20), roughness=0.90) | flat() | unwrap() | group("cathedral/sanctuary")
+apse_spire_r = box(2.6, 2.6, 12.0) | move(6.0, 20.8, 6.3) | add(cone(1.9, 0.15, 3.5, segs=4) | rot(0, 0, 45) | move(6.0, 20.8, 14.05)) | mat("basalt_dark", color=(0.17, 0.17, 0.20), roughness=0.90) | flat() | unwrap() | group("cathedral/sanctuary")
+
+# Shattered Rose Window Frame + Tracery Spokes on sanctuary backdrop (Z=9.1m)
+_srose_out = cyl(2.6, 1.4, segs=12, axis=y)
+_srose_in = cyl(2.05, 1.6, segs=12, axis=y)
+sanctuary_rose = _srose_out | cut(_srose_in) | move(0.0, 21.2, 9.1) | mat("stone_trim", color=(0.38, 0.36, 0.39), roughness=0.85) | flat() | unwrap() | group("cathedral/sanctuary")
+sanctuary_glow = cyl(2.10, 0.25, segs=12, axis=y) | move(0.0, 21.2, 9.1) | mat("rune_crimson", color=(0.86, 0.20, 0.16), emissive=(0.72, 0.15, 0.12), roughness=0.32) | flat() | unwrap() | group("cathedral/sanctuary")
+_s_spoke = box(0.22, 0.45, 4.2) | mat("stone_trim", color=(0.38, 0.36, 0.39), roughness=0.85) | flat() | unwrap()
+s_spoke_1 = _s_spoke | move(0.0, 21.15, 9.1) | group("cathedral/sanctuary")
+s_spoke_2 = _s_spoke | rot(0, 90, 0) | move(0.0, 21.15, 9.1) | group("cathedral/sanctuary")
+s_spoke_3 = _s_spoke | rot(0, 45, 0) | move(0.0, 21.15, 9.1) | group("cathedral/sanctuary")
+s_spoke_4 = _s_spoke | rot(0, -45, 0) | move(0.0, 21.15, 9.1) | group("cathedral/sanctuary")
+
+# --- 5. FLAMING RITUAL BRAZIERS ALONG WALKWAY & ARENA PERIMETER ---
+_brazier_proto = cyl(0.55, 0.9, segs=8) | move(0, 0, 0.45) | add(cone(0.38, 0.72, 0.40, segs=8) | move(0, 0, 1.1)) | mat("wrought_iron", color=(0.15, 0.15, 0.18), metallic=0.70, roughness=0.50) | flat() | unwrap()
+_flame_proto = cone(0.34, 0.04, 0.75, segs=6) | move(0, 0, 1.62) | mat("fire_flame", color=(1.0, 0.56, 0.16), emissive=(0.98, 0.46, 0.10), roughness=0.22) | flat() | unwrap()
+
+_brazier_pts = [(-4.2, -14.0, 0.30), (4.2, -14.0, 0.30), (-4.2, -6.0, 0.30), (4.2, -6.0, 0.30), (-9.2, 6.0, 1.20), (9.2, 6.0, 1.20), (-9.2, 15.0, 1.20), (9.2, 15.0, 1.20)]
+braziers = inst(_brazier_proto, at=_brazier_pts, group="cathedral/braziers", name="brazier_stand")
+brazier_flames = inst(_flame_proto, at=_brazier_pts, group="cathedral/braziers", name="brazier_fire")

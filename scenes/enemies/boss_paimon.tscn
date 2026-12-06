@@ -1,0 +1,60 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/boss_base.gd" id="1_boss"]
+[ext_resource type="PackedScene" path="res://assets/models/enemies/boss_paimon.glb" id="2_model"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.7
+height = 3.14
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_attack"]
+size = Vector3(2.1, 2.1, 2.4)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hurtbox"]
+radius = 0.85
+height = 3.18
+
+[node name="BossPaimon" type="CharacterBody3D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_boss")
+boss_display_name = "Rey Paimon"
+max_hp = 230
+coin_reward = 200
+move_speed = 4.6
+detection_range = 24.0
+lose_interest_range = 38.0
+attack_range = 3.4
+attack_damage = 21
+attack_knockback = 9.0
+telegraph_duration = 0.58
+attack_duration = 0.38
+attack_lunge_speed = 10.5
+attack_cooldown = 1.2
+poise_threshold = 55
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.57, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="VisualMesh" type="Node3D" parent="."]
+
+[node name="Model" parent="VisualMesh" instance=ExtResource("2_model")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="AttackHitbox" type="Area3D" parent="VisualMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -1.55)
+collision_layer = 32
+collision_mask = 64
+monitoring = false
+
+[node name="AttackShape" type="CollisionShape3D" parent="VisualMesh/AttackHitbox"]
+shape = SubResource("BoxShape3D_attack")
+
+[node name="Hurtbox" type="Area3D" parent="."]
+collision_layer = 16
+collision_mask = 8
+
+[node name="HurtboxShape" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.59, 0)
+shape = SubResource("CapsuleShape3D_hurtbox")

@@ -1,0 +1,202 @@
+# Proyect Mirror - Yamagh Stage 1 Gray-Mesh (~10,000 GLB triangles)
+# Low Poly PS3 Gothic Style | Z-up meters | Grounded at Z=0 (overall height ~0.76m)
+# Facing -Y (front) | Uniform clay_gray material
+
+def clay_part(expr, grp) = expr | mat("clay_gray", color=(0.56, 0.56, 0.58), roughness=0.78) | flat() | unwrap(angle=45, margin=0.015) | group(grp)
+
+def poly_ring(n, rx, ry, cx=0.0, cy=0.0, twist=0.0) = [
+    (cx + rx*cos(2*pi*i/n + twist), cy + ry*sin(2*pi*i/n + twist)) for i in range(n)
+]
+
+# ==============================================================================
+# 1. CORE (Sculpted Spectral Demon Body, Skull-Mask, Fangs, Dorsal Spines, Tattered Wings & Mantle, Arcane Core)
+# ==============================================================================
+# 10-point contoured spectral body & wisp tail across 9 Z rings
+_yamagh_body = loft([
+    (0.060, [(0.0, 0.025), (0.014, 0.032), (0.020, 0.050), (0.014, 0.068), (0.0, 0.075), (-0.014, 0.068), (-0.020, 0.050), (-0.014, 0.032)]),
+    (0.145, [(0.0, -0.025), (0.028, -0.015), (0.042, 0.025), (0.032, 0.068), (0.0, 0.088), (-0.032, 0.068), (-0.042, 0.025), (-0.028, -0.015)]),
+    (0.245, [(0.0, -0.065), (0.055, -0.045), (0.078, 0.015), (0.062, 0.078), (0.0, 0.105), (-0.062, 0.078), (-0.078, 0.015), (-0.055, -0.045)]),
+    (0.355, [(0.0, -0.095), (0.082, -0.065), (0.110, 0.005), (0.092, 0.082), (0.0, 0.120), (-0.092, 0.082), (-0.110, 0.005), (-0.082, -0.065)]),
+    (0.435, [(0.0, -0.118), (0.088, -0.082), (0.108, -0.005), (0.092, 0.078), (0.0, 0.112), (-0.092, 0.078), (-0.108, -0.005), (-0.088, -0.082)]),
+    (0.500, [(0.0, -0.125), (0.080, -0.088), (0.098, -0.005), (0.084, 0.072), (0.0, 0.102), (-0.084, 0.072), (-0.098, -0.005), (-0.080, -0.088)]),
+    (0.560, [(0.0, -0.092), (0.058, -0.062), (0.074, 0.00), (0.062, 0.058), (0.0, 0.082), (-0.062, 0.058), (-0.074, 0.00), (-0.058, -0.062)]),
+    (0.598, [(0.0, -0.032), (0.024, -0.020), (0.032, 0.00), (0.025, 0.025), (0.0, 0.036), (-0.025, 0.025), (-0.032, 0.00), (-0.024, -0.020)])
+])
+
+# Sculpted demonic skull-mask plates (disjoint exports -> zero boolean self-intersections, inv=0)
+_brow_plate_l = box(0.080, 0.048, 0.024) | bevel("all", 0.005) | rot(16, 14, -12) | move(-0.042, -0.104, 0.518)
+_brow_plate_r = _brow_plate_l | mirror("x")
+_cheek_l = box(0.052, 0.042, 0.038) | bevel("all", 0.005) | rot(-10, 16, -14) | move(-0.068, -0.090, 0.458)
+_cheek_r = _cheek_l | mirror("x")
+_nasal_crest = box(0.020, 0.030, 0.048) | bevel("all", 0.004) | rot(-18, 0, 0) | move(0.0, -0.122, 0.488)
+_chin_plate = box(0.052, 0.044, 0.048) | bevel("all", 0.005) | rot(-24, 0, 0) | move(0.0, -0.102, 0.422)
+
+# Recessed slanted glowing eyes
+_eye_l = box(0.044, 0.024, 0.016) | bevel("all", 0.003) | rot(0, 18, -14) | move(-0.044, -0.112, 0.488)
+_eye_r = _eye_l | mirror("x")
+
+# 5 Segmented jagged dorsal spine blades
+_spine1 = cone(0.032, 0.003, 0.095, segs=6) | rot(-50, 0, 0) | move(0.0, 0.115, 0.485)
+_spine2 = cone(0.034, 0.003, 0.105, segs=6) | rot(-58, 0, 0) | move(0.0, 0.125, 0.415)
+_spine3 = cone(0.030, 0.003, 0.092, segs=6) | rot(-66, 0, 0) | move(0.0, 0.120, 0.340)
+_spine4 = cone(0.025, 0.003, 0.078, segs=6) | rot(-72, 0, 0) | move(0.0, 0.105, 0.265)
+_spine5 = cone(0.020, 0.003, 0.065, segs=6) | rot(-78, 0, 0) | move(0.0, 0.088, 0.195)
+
+# Layered tattered shadow wings (angled slightly forward-outward from +Y so halo clears behind!) + radiating wing-finger ribs
+_wing_upper_l = loft([
+    (0.32, [(-0.095, 0.010), (-0.135, 0.040), (-0.095, 0.065)]),
+    (0.41, [(-0.105, 0.015), (-0.245, 0.095), (-0.170, 0.085), (-0.110, 0.070)]),
+    (0.50, [(-0.100, 0.015), (-0.345, 0.145), (-0.260, 0.120), (-0.185, 0.095), (-0.115, 0.075)]),
+    (0.57, [(-0.105, 0.025), (-0.395, 0.190), (-0.315, 0.165), (-0.235, 0.130), (-0.145, 0.090)]),
+    (0.61, [(-0.130, 0.045), (-0.375, 0.195), (-0.300, 0.165), (-0.220, 0.125), (-0.150, 0.095)])
+])
+_wing_lower_l = loft([
+    (0.16, [(-0.055, 0.005), (-0.120, 0.045), (-0.065, 0.055)]),
+    (0.25, [(-0.080, 0.010), (-0.230, 0.095), (-0.140, 0.080), (-0.085, 0.065)]),
+    (0.34, [(-0.095, 0.015), (-0.295, 0.135), (-0.200, 0.105), (-0.105, 0.075)])
+])
+# Leading spar + 2 secondary wing finger ribs + lower wing rib + tattered shoulder pauldrons
+_wing_spar_l = tube([(-0.095, 0.020, 0.45), (-0.20, 0.085, 0.51), (-0.32, 0.155, 0.57), (-0.39, 0.195, 0.60)], r=0.014, segs=8)
+_wing_rib1_l = tube([(-0.10, 0.030, 0.42), (-0.22, 0.095, 0.46), (-0.34, 0.145, 0.50)], r=0.009, segs=6)
+_wing_rib2_l = tube([(-0.09, 0.025, 0.36), (-0.19, 0.075, 0.38), (-0.29, 0.130, 0.34)], r=0.009, segs=6)
+_wing_rib3_l = tube([(-0.07, 0.015, 0.27), (-0.15, 0.055, 0.25), (-0.23, 0.095, 0.24)], r=0.008, segs=6)
+_wing_claw_l = cone(0.016, 0.002, 0.055, segs=6) | rot(-30, -38, 0) | move(-0.39, 0.195, 0.615)
+
+# Tattered shoulder mantle drapes tapering to jagged points flanking chest
+_mantle_l = loft([
+    (0.21, [(-0.118, -0.025), (-0.130, -0.005), (-0.122, 0.015), (-0.108, 0.00)]),
+    (0.28, [(-0.122, -0.045), (-0.155, -0.01), (-0.135, 0.035), (-0.108, 0.01)]),
+    (0.38, [(-0.115, -0.05), (-0.152, -0.01), (-0.132, 0.035), (-0.100, 0.01)]),
+    (0.47, [(-0.095, -0.045), (-0.125, -0.01), (-0.110, 0.030), (-0.085, 0.01)])
+])
+_mantle_r = _mantle_l | mirror("x")
+# Armored obsidian collar plates & rib ridges flanking core sigil
+_rib_l1 = box(0.068, 0.026, 0.018) | bevel("all", 0.004) | rot(10, 18, -15) | move(-0.068, -0.092, 0.378)
+_rib_l2 = box(0.062, 0.024, 0.018) | bevel("all", 0.004) | rot(10, 22, -15) | move(-0.064, -0.088, 0.335)
+_rib_l3 = box(0.052, 0.022, 0.016) | bevel("all", 0.004) | rot(10, 26, -15) | move(-0.056, -0.080, 0.292)
+_rib_r1 = _rib_l1 | mirror("x")
+_rib_r2 = _rib_l2 | mirror("x")
+_rib_r3 = _rib_l3 | mirror("x")
+
+_wing_upper_r = _wing_upper_l | mirror("x")
+_wing_lower_r = _wing_lower_l | mirror("x")
+_wing_spar_r = _wing_spar_l | mirror("x")
+_wing_rib1_r = _wing_rib1_l | mirror("x")
+_wing_rib2_r = _wing_rib2_l | mirror("x")
+_wing_rib3_r = _wing_rib3_l | mirror("x")
+_wing_claw_r = _wing_claw_l | mirror("x")
+
+# Faceted arcane crystal chest core + beveled Solomonic frame
+_core_frame_d = box(0.062, 0.024, 0.062) | bevel("all", 0.005) | rot(0, 45, 0) | move(0.0, -0.096, 0.335)
+_core_bar_v = box(0.015, 0.028, 0.110) | bevel("all", 0.003) | move(0.0, -0.098, 0.335)
+_core_bar_h = box(0.092, 0.028, 0.015) | bevel("all", 0.003) | move(0.0, -0.098, 0.335)
+_core_crystal = loft([
+    (0.300, poly_ring(8, 0.008, 0.006)),
+    (0.335, poly_ring(8, 0.025, 0.019)),
+    (0.370, poly_ring(8, 0.008, 0.006))
+]) | move(0.0, -0.108, 0.0)
+
+# ==============================================================================
+# 2. HORNS (22-Ring Ridged & Spiraled Solomonic Horns, Collars, Crown Spikes, Fangs)
+# ==============================================================================
+def horn_ring(i) = (
+    poly_ring(
+        14,
+        (0.029 - i*0.00102) * (1.0 + 0.17*sin(i*1.75)),
+        (0.027 - i*0.00095) * (1.0 + 0.17*sin(i*1.75)),
+        cx = -0.062 - 0.145*sin(i*0.073) + 0.038*(i/23.0)*(i/23.0),
+        cy = -0.032 + 0.009*i - 0.00015*i*i,
+        twist = i*0.15
+    )
+)
+_horn_l = loft([(0.525 + i*0.0102, horn_ring(i)) for i in range(24)])
+_horn_r = _horn_l | mirror("x")
+
+_horn_collar_l = torus(0.031, 0.008, segs=16) | rot(-20, -35, 0) | move(-0.088, -0.022, 0.545)
+_horn_collar_r = _horn_collar_l | mirror("x")
+
+_crown_center = cone(0.022, 0.003, 0.085, segs=8) | rot(-10, 0, 0) | move(0.0, -0.042, 0.600)
+_crown_side_l = cone(0.014, 0.002, 0.055, segs=8) | rot(-15, -22, 0) | move(-0.040, -0.045, 0.585)
+_crown_side_r = _crown_side_l | mirror("x")
+
+_fang_l1 = cone(0.011, 0.002, 0.044, segs=8) | rot(-18, 10, 0) | move(-0.046, -0.106, 0.435)
+_fang_l2 = cone(0.008, 0.002, 0.032, segs=8) | rot(-15, 6, 0) | move(-0.022, -0.112, 0.432)
+_fang_r1 = _fang_l1 | mirror("x")
+_fang_r2 = _fang_l2 | mirror("x")
+
+# ==============================================================================
+# 3. AURA (Dual Engraved Solomonic Halo Rings, Radial Rune Teeth, Grounding Seal & Inner Star, Orbiting Shards)
+# ==============================================================================
+# Positioned at y=0.205 behind the swept wings so halo frames Yamagh cleanly!
+_halo_outer = torus(0.245, 0.011, segs=28) | rot(82, 0, 0) | move(0.0, 0.215, 0.460)
+_halo_inner = torus(0.192, 0.007, segs=24) | rot(82, 15, 0) | move(0.0, 0.195, 0.460)
+
+def halo_tooth(k) = (
+    box(0.018, 0.022, 0.026) | bevel("all", 0.003)
+    | move(0.245*cos(k*pi/6), 0.0, 0.245*sin(k*pi/6))
+    | rot(-8, 0, 0)
+    | move(0.0, 0.215, 0.460)
+)
+_halo_teeth_a = halo_tooth(0) | add(halo_tooth(1)) | add(halo_tooth(2)) | add(halo_tooth(3)) | add(halo_tooth(4)) | add(halo_tooth(5))
+_halo_teeth_b = halo_tooth(6) | add(halo_tooth(7)) | add(halo_tooth(8)) | add(halo_tooth(9)) | add(halo_tooth(10)) | add(halo_tooth(11))
+
+# Grounding Solomonic Summoning Seal Ring at Z=0.00..0.020 + 6-point Solomonic Hexagram + 6 radial seal points
+_ground_ring = torus(0.150, 0.009, segs=24) | move(0.0, 0.0, 0.009)
+_ground_ring_in = torus(0.105, 0.005, segs=18) | move(0.0, 0.0, 0.007)
+_hex_bar1 = box(0.22, 0.008, 0.008) | bevel("all", 0.002) | rot(0, 0, 0) | move(0.0, 0.062, 0.007)
+_hex_bar2 = box(0.22, 0.008, 0.008) | bevel("all", 0.002) | rot(0, 0, 60) | move(0.054, -0.031, 0.007)
+_hex_bar3 = box(0.22, 0.008, 0.008) | bevel("all", 0.002) | rot(0, 0, -60) | move(-0.054, -0.031, 0.007)
+_hex_bar4 = _hex_bar1 | rot(0, 0, 180)
+_hex_bar5 = _hex_bar2 | rot(0, 0, 180)
+_hex_bar6 = _hex_bar3 | rot(0, 0, 180)
+def ground_spike(k) = (
+    box(0.036, 0.016, 0.012) | bevel("all", 0.002)
+    | rot(0, 0, k*60)
+    | move(0.150*cos(k*pi/3), 0.150*sin(k*pi/3), 0.009)
+)
+_ground_teeth = ground_spike(0) | add(ground_spike(1)) | add(ground_spike(2)) | add(ground_spike(3)) | add(ground_spike(4)) | add(ground_spike(5))
+
+# 4 Orbiting faceted arcane crystal shards
+_shard_proto = (
+    loft([
+        (-0.036, poly_ring(8, 0.003, 0.003)),
+        (0.000, poly_ring(8, 0.022, 0.022)),
+        (0.036, poly_ring(8, 0.003, 0.003))
+    ])
+)
+_shard1 = _shard_proto | rot(15, 20, 0) | move(-0.24, -0.07, 0.35)
+_shard2 = _shard_proto | rot(-15, -20, 0) | move(0.24, -0.07, 0.35)
+_shard3 = _shard_proto | scale(0.85, 0.85, 0.85) | rot(20, 0, 15) | move(-0.12, -0.14, 0.16)
+_shard4 = _shard_proto | scale(0.85, 0.85, 0.85) | rot(-20, 0, -15) | move(0.12, -0.14, 0.16)
+
+# ==============================================================================
+# EXPORT GROUPS (Uniform clay_gray for Stage 1 Gray-Mesh Validation)
+# ==============================================================================
+g_core_body = clay_part(_yamagh_body, "yamagh/core")
+g_core_brows = clay_part(_brow_plate_l | add(_brow_plate_r), "yamagh/core")
+g_core_cheeks = clay_part(_cheek_l | add(_cheek_r), "yamagh/core")
+g_core_nose_chin = clay_part(_nasal_crest | add(_chin_plate), "yamagh/core")
+g_core_eyes = clay_part(_eye_l | add(_eye_r), "yamagh/core")
+g_core_spines = clay_part(_spine1 | add(_spine2) | add(_spine3) | add(_spine4) | add(_spine5), "yamagh/core")
+g_core_wings_hi = clay_part(_wing_upper_l | add(_wing_upper_r), "yamagh/core")
+g_core_wings_lo = clay_part(_wing_lower_l | add(_wing_lower_r), "yamagh/core")
+g_core_wing_ribs = clay_part(_wing_spar_l | add(_wing_spar_r) | add(_wing_rib1_l) | add(_wing_rib1_r) | add(_wing_rib2_l) | add(_wing_rib2_r) | add(_wing_rib3_l) | add(_wing_rib3_r) | add(_wing_claw_l) | add(_wing_claw_r), "yamagh/core")
+g_core_mantle = clay_part(_mantle_l | add(_mantle_r), "yamagh/core")
+g_core_ribs = clay_part(_rib_l1 | add(_rib_l2) | add(_rib_l3) | add(_rib_r1) | add(_rib_r2) | add(_rib_r3), "yamagh/core")
+g_core_sigil = clay_part(_core_frame_d | add(_core_bar_v) | add(_core_bar_h), "yamagh/core")
+g_core_crystal = clay_part(_core_crystal, "yamagh/core")
+
+g_horns_main = clay_part(_horn_l | add(_horn_r), "yamagh/horns")
+g_horns_collars = clay_part(_horn_collar_l | add(_horn_collar_r), "yamagh/horns")
+g_horns_crown = clay_part(_crown_center | add(_crown_side_l) | add(_crown_side_r), "yamagh/horns")
+g_horns_fangs = clay_part(_fang_l1 | add(_fang_l2) | add(_fang_r1) | add(_fang_r2), "yamagh/horns")
+
+g_aura_halo_outer = clay_part(_halo_outer, "yamagh/aura")
+g_aura_halo_inner = clay_part(_halo_inner, "yamagh/aura")
+g_aura_halo_teeth = clay_part(_halo_teeth_a | add(_halo_teeth_b), "yamagh/aura")
+g_aura_ground_seal = clay_part(_ground_ring, "yamagh/aura")
+g_aura_ground_inner = clay_part(_ground_ring_in, "yamagh/aura")
+g_aura_ground_hex_a = clay_part(_hex_bar1 | add(_hex_bar2) | add(_hex_bar3), "yamagh/aura")
+g_aura_ground_hex_b = clay_part(_hex_bar4 | add(_hex_bar5) | add(_hex_bar6), "yamagh/aura")
+g_aura_ground_teeth = clay_part(_ground_teeth, "yamagh/aura")
+g_aura_shards = clay_part(_shard1 | add(_shard2) | add(_shard3) | add(_shard4), "yamagh/aura")

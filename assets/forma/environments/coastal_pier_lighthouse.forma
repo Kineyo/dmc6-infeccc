@@ -1,0 +1,76 @@
+# Coastal Wooden Pier & Stone Lighthouse (coastal_pier_lighthouse.forma)
+# Z-up meters, grounded at Z=0. Pier deck at Z=1.6m, lighthouse rising to Z=17.6m.
+
+# --- 1. WOODEN PIER ON PILINGS (Y = -9.0 .. +2.5, X = -1.9 .. +1.9) ---
+# Longitudinal timber stringers
+stringer_l = box(0.28, 12.0, 0.32) | move(-1.55, -3.5, 1.38) | mat("timber_dark", color=(0.21, 0.15, 0.10), roughness=0.86) | flat() | unwrap() | group("pier/structure")
+stringer_c = box(0.28, 12.0, 0.32) | move(0.0, -3.5, 1.38) | mat("timber_dark", color=(0.21, 0.15, 0.10), roughness=0.86) | flat() | unwrap() | group("pier/structure")
+stringer_r = box(0.28, 12.0, 0.32) | move(1.55, -3.5, 1.38) | mat("timber_dark", color=(0.21, 0.15, 0.10), roughness=0.86) | flat() | unwrap() | group("pier/structure")
+
+# Deck planks instanced along Y
+_plank_proto = box(3.8, 0.44, 0.14) | mat("timber_plank", color=(0.30, 0.22, 0.15), roughness=0.84) | flat() | unwrap()
+pier_planks = inst(_plank_proto, at=[(0.0, -9.25 + i * 0.50, 1.60) for i in range(24)], group="pier/deck", name="plank")
+
+# Land-side wooden ramp (Y = +2.35 .. +5.15, smoothly meeting deck Z=1.67 -> Z=0.0)
+pier_ramp = box(3.6, 3.1, 0.18) | rot(-30, 0, 0) | move(0.0, 3.72, 0.84) | mat("timber_plank", color=(0.28, 0.20, 0.14), roughness=0.85) | flat() | unwrap() | group("pier/deck")
+pier_curb_r = box(0.14, 10.8, 0.14) | move(1.78, -3.4, 1.72) | mat("timber_dark", color=(0.20, 0.14, 0.09), roughness=0.86) | flat() | unwrap() | group("pier/rails")
+
+# Pier dockside lantern post & warm glow near lighthouse seawall
+pier_lamp_post = box(0.14, 0.14, 2.3) | move(1.55, -8.5, 2.82) | mat("wrought_iron", color=(0.14, 0.14, 0.16), metallic=0.65, roughness=0.55) | flat() | unwrap() | group("pier/lantern")
+pier_lamp_arm = box(0.45, 0.10, 0.10) | move(1.35, -8.5, 3.92) | mat("wrought_iron", color=(0.14, 0.14, 0.16), metallic=0.65, roughness=0.55) | flat() | unwrap() | group("pier/lantern")
+pier_lamp_glow = cyl(0.16, 0.28, segs=6) | move(1.18, -8.5, 3.72) | mat("beacon_amber", color=(1.0, 0.78, 0.32), emissive=(0.95, 0.62, 0.16), roughness=0.22) | flat() | unwrap() | group("pier/lantern")
+pier_lamp_cap = cone(0.24, 0.04, 0.18, segs=6) | move(1.18, -8.5, 3.94) | mat("wrought_iron", color=(0.14, 0.14, 0.16), metallic=0.65, roughness=0.55) | flat() | unwrap() | group("pier/lantern")
+
+# Heavy timber pilings grounded at Z=0, rising above deck as mooring bollards (Z=2.35)
+_piling_proto = cyl(0.20, 2.35, segs=6) | move(0, 0, 1.175) | mat("timber_wet", color=(0.17, 0.13, 0.09), roughness=0.90) | flat() | unwrap()
+pilings_l = inst(_piling_proto, at=[(-1.75, -8.5 + i * 2.6, 0.0) for i in range(5)], group="pier/pilings", name="piling_l")
+pilings_r = inst(_piling_proto, at=[(1.75, -8.5 + i * 2.6, 0.0) for i in range(5)], group="pier/pilings", name="piling_r")
+
+# Cross-bracing beams between piling pairs
+_xbeam_proto = box(3.9, 0.24, 0.26) | mat("timber_dark", color=(0.21, 0.15, 0.10), roughness=0.86) | flat() | unwrap()
+pier_xbeams = inst(_xbeam_proto, at=[(0.0, -8.5 + i * 2.6, 1.15) for i in range(5)], group="pier/structure", name="xbeam")
+
+# Wooden side rails along left edge
+rail_top_l = box(0.12, 10.6, 0.10) | move(-1.75, -3.3, 2.28) | mat("timber_plank", color=(0.28, 0.20, 0.14), roughness=0.85) | flat() | unwrap() | group("pier/rails")
+rail_mid_l = box(0.10, 10.6, 0.08) | move(-1.75, -3.3, 1.95) | mat("timber_plank", color=(0.28, 0.20, 0.14), roughness=0.85) | flat() | unwrap() | group("pier/rails")
+
+# --- 2. STONE BREAKWATER HEAD & LIGHTHOUSE TOWER (at (0, -12.6, 0)) ---
+# Stone seawall platform connected directly to pier end (Y = -9.5 .. -15.8)
+seawall_base = cyl(3.6, 1.85, segs=8) | move(0.0, -12.6, 0.925) | mat("stone_wet", color=(0.22, 0.23, 0.25), roughness=0.92) | flat() | unwrap() | group("lighthouse/base")
+seawall_cap = cyl(3.75, 0.24, segs=8) | move(0.0, -12.6, 1.85) | mat("stone_trim", color=(0.35, 0.36, 0.38), roughness=0.86) | flat() | unwrap() | group("lighthouse/base")
+pier_bridge = box(3.6, 1.4, 0.26) | move(0.0, -9.6, 1.65) | mat("stone_trim", color=(0.33, 0.34, 0.36), roughness=0.88) | flat() | unwrap() | group("lighthouse/base")
+
+# Lighthouse octagonal plinth & doorway facing +Y (toward pier, >= 2.4m tall)
+lh_plinth = cyl(2.55, 2.2, segs=8) | move(0.0, -12.6, 3.05) | mat("stone_dark", color=(0.26, 0.27, 0.29), roughness=0.90) | flat() | unwrap() | group("lighthouse/tower")
+lh_door_frame = box(1.55, 0.45, 2.8) | move(0.0, -10.22, 3.35) | mat("stone_trim", color=(0.40, 0.40, 0.43), roughness=0.86) | flat() | unwrap() | group("lighthouse/door")
+lh_door_leaf = box(1.18, 0.24, 2.55) | move(0.0, -10.12, 3.22) | mat("dark_oak", color=(0.22, 0.15, 0.10), roughness=0.82) | flat() | unwrap() | group("lighthouse/door")
+
+# Tapered octagonal stone shaft (Z=4.15 .. 13.65)
+lh_shaft = cone(2.25, 1.48, 9.5, segs=8) | move(0.0, -12.6, 8.90) | mat("stone_wall", color=(0.42, 0.42, 0.44), roughness=0.88) | flat() | unwrap() | group("lighthouse/tower")
+
+# Dark stone belt rings along tower shaft
+lh_ring_1 = cyl(2.08, 0.28, segs=8) | move(0.0, -12.6, 7.2) | mat("stone_dark", color=(0.22, 0.23, 0.26), roughness=0.90) | flat() | unwrap() | group("lighthouse/tower")
+lh_ring_2 = cyl(1.82, 0.28, segs=8) | move(0.0, -12.6, 10.4) | mat("stone_dark", color=(0.22, 0.23, 0.26), roughness=0.90) | flat() | unwrap() | group("lighthouse/tower")
+
+# Vertical slit windows with stone frames & warm glow along shaft
+lh_slit_f1 = box(0.46, 0.30, 1.30) | move(0.0, -10.65, 7.8) | mat("stone_dark", color=(0.22, 0.23, 0.26), roughness=0.90) | flat() | unwrap() | group("lighthouse/windows")
+lh_slit_1 = box(0.28, 0.20, 1.08) | move(0.0, -10.56, 7.8) | mat("window_glow", color=(0.98, 0.72, 0.32), emissive=(0.88, 0.56, 0.16), roughness=0.25) | flat() | unwrap() | group("lighthouse/windows")
+lh_slit_f2 = box(0.46, 0.30, 1.30) | move(0.0, -10.92, 11.2) | mat("stone_dark", color=(0.22, 0.23, 0.26), roughness=0.90) | flat() | unwrap() | group("lighthouse/windows")
+lh_slit_2 = box(0.28, 0.20, 1.08) | move(0.0, -10.83, 11.2) | mat("window_glow", color=(0.98, 0.72, 0.32), emissive=(0.88, 0.56, 0.16), roughness=0.25) | flat() | unwrap() | group("lighthouse/windows")
+
+# Corbelled stone gallery deck + wrought-iron balcony railing (Z=13.65 .. 14.95)
+lh_corbel = cone(1.50, 2.10, 0.65, segs=8) | move(0.0, -12.6, 13.95) | mat("stone_trim", color=(0.40, 0.40, 0.43), roughness=0.85) | flat() | unwrap() | group("lighthouse/gallery")
+lh_gallery = cyl(2.15, 0.24, segs=8) | move(0.0, -12.6, 14.40) | mat("stone_dark", color=(0.22, 0.23, 0.26), roughness=0.88) | flat() | unwrap() | group("lighthouse/gallery")
+lh_rail_ring = pipe(2.05, 1.94, 0.10, segs=8) | move(0.0, -12.6, 15.25) | mat("wrought_iron", color=(0.14, 0.14, 0.16), metallic=0.65, roughness=0.55) | flat() | unwrap() | group("lighthouse/gallery")
+_bal_post = box(0.08, 0.08, 0.85) | move(0, 0, 0.425) | mat("wrought_iron", color=(0.14, 0.14, 0.16), metallic=0.65, roughness=0.55) | flat() | unwrap()
+lh_rail_posts = inst(_bal_post, at=[(1.95 * cos(i * 45), -12.6 + 1.95 * sin(i * 45), 14.52) for i in range(8)], group="lighthouse/gallery", name="rail_post")
+
+# Glowing Amber Beacon & Lantern Cage (Z=14.52 .. 16.32)
+lh_beacon = cyl(1.12, 1.75, segs=8) | move(0.0, -12.6, 15.40) | mat("beacon_amber", color=(1.0, 0.78, 0.32), emissive=(1.0, 0.68, 0.16), roughness=0.20) | flat() | unwrap() | group("lighthouse/beacon")
+_mullion = box(0.12, 0.12, 1.85) | move(0, 0, 0.925) | mat("wrought_iron", color=(0.14, 0.14, 0.16), metallic=0.70, roughness=0.50) | flat() | unwrap()
+lh_mullions = inst(_mullion, at=[(1.22 * cos(i * 45), -12.6 + 1.22 * sin(i * 45), 14.52) for i in range(8)], group="lighthouse/beacon", name="mullion")
+
+# Lantern Cupola & Finial (Z=16.28 .. 18.2m)
+lh_roof_rim = cyl(1.48, 0.18, segs=8) | move(0.0, -12.6, 16.36) | mat("wrought_iron", color=(0.15, 0.16, 0.18), metallic=0.65, roughness=0.52) | flat() | unwrap() | group("lighthouse/roof")
+lh_cupola = cone(1.38, 0.14, 1.45, segs=8) | move(0.0, -12.6, 17.18) | mat("slate_copper", color=(0.16, 0.21, 0.22), metallic=0.35, roughness=0.68) | flat() | unwrap() | group("lighthouse/roof")
+lh_finial = cyl(0.06, 0.75, segs=6) | move(0.0, -12.6, 18.25) | mat("wrought_iron", color=(0.15, 0.16, 0.18), metallic=0.70, roughness=0.50) | flat() | unwrap() | group("lighthouse/roof")
