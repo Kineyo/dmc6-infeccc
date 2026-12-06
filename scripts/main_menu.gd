@@ -404,6 +404,9 @@ func load_settings() -> void:
 	if sfx_slider:
 		sfx_slider.set_value_no_signal(sfx_v)
 	if camera_sens_slider:
+		camera_sens_slider.min_value = 0.05
+		camera_sens_slider.max_value = 2.5
+		camera_sens_slider.step = 0.05
 		camera_sens_slider.set_value_no_signal(cam_sens_v)
 	_update_camera_sens_label(cam_sens_v)
 	if touch_mode_option:

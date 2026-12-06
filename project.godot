@@ -85,6 +85,10 @@ yamagh_curse={
 ]
 }
 
+[display]
+
+display_server/driver.linux="x11"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

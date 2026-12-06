@@ -162,7 +162,7 @@ func resume_game() -> void:
 	if main_pause_box:
 		main_pause_box.visible = true
 	get_tree().paused = false
-	if not OS.has_feature("mobile"):
+	if not OS.has_feature("mobile") and not DisplayServer.is_touchscreen_available():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	pause_closed.emit()
 
@@ -289,6 +289,9 @@ func _load_settings() -> void:
 	if sfx_slider:
 		sfx_slider.set_value_no_signal(sfx_v)
 	if sensitivity_slider:
+		sensitivity_slider.min_value = 0.05
+		sensitivity_slider.max_value = 2.5
+		sensitivity_slider.step = 0.05
 		sensitivity_slider.set_value_no_signal(sens_v)
 	_update_sensitivity_label(sens_v)
 	if touch_mode_option:

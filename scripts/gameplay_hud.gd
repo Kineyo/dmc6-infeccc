@@ -27,6 +27,7 @@ const JOYSTICK_SPRINT_THRESHOLD: float = 0.82
 @onready var touch_yamagh: Button = get_node_or_null("%TouchYamagh") as Button
 @onready var pause_menu: Control = get_node_or_null("%PauseMenu") as Control
 
+var _touch_mode_setting: int = 0
 var _banner_timer: float = 0.0
 var _joystick_touch_id: int = -1
 var _joystick_vec: Vector2 = Vector2.ZERO
@@ -169,8 +170,9 @@ func reload_settings() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(SETTINGS_PATH) == OK:
 		touch_mode = clampi(int(cfg.get_value("controls", "touch_mode", 0)), 0, 2)
+	_touch_mode_setting = touch_mode
 
-	var should_show := (touch_mode == 1) or (touch_mode == 0 and OS.has_feature("mobile"))
+	var should_show := (touch_mode == 1) or (touch_mode == 0 and (OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()))
 	if touch_controls:
 		touch_controls.visible = should_show
 		if not should_show:
@@ -220,6 +222,11 @@ func _is_hub_modal_open() -> bool:
 
 
 func _input(event: InputEvent) -> void:
+	if touch_controls and not touch_controls.visible and _touch_mode_setting == 0 and event is InputEventScreenTouch:
+		var auto_touch := event as InputEventScreenTouch
+		if auto_touch.pressed:
+			touch_controls.visible = true
+
 	if not touch_controls or not touch_controls.visible:
 		return
 	if get_tree().paused or _is_hub_modal_open():

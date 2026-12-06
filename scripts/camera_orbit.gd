@@ -11,7 +11,7 @@ extends Node3D
 @export var pivot_offset: Vector3 = Vector3(0.0, 1.45, 0.0)
 
 @export_group("Damping & Mouse Orbit")
-@export var sensitivity: float = 0.0028
+@export var sensitivity: float = 0.0020
 @export var follow_damping: float = 9.0
 @export var rotation_damping: float = 12.0
 @export var allow_mouse_pitch: bool = true
@@ -33,6 +33,7 @@ var _target_yaw: float = 0.0
 var _target_pitch: float = 0.0
 var _camera_sensitivity_mult: float = 1.0
 var _camera_touch_id: int = -1
+var _skip_next_mouse_motion: bool = false
 
 
 func _ready() -> void:
@@ -58,14 +59,15 @@ func _ready() -> void:
 	if camera:
 		camera.fov = camera_fov
 
-	if not OS.has_feature("mobile"):
+	if not OS.has_feature("mobile") and not DisplayServer.is_touchscreen_available():
+		_skip_next_mouse_motion = true
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func reload_settings() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(SETTINGS_PATH) == OK:
-		_camera_sensitivity_mult = clampf(float(cfg.get_value("controls", "camera_sensitivity", 1.0)), 0.2, 2.5)
+		_camera_sensitivity_mult = clampf(float(cfg.get_value("controls", "camera_sensitivity", 1.0)), 0.05, 2.5)
 	else:
 		_camera_sensitivity_mult = 1.0
 
@@ -112,19 +114,29 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if not OS.has_feature("mobile") and event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
+		if mb.device == -1:
+			return
 		if mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
 			if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+				_skip_next_mouse_motion = true
 				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 				get_viewport().set_input_as_handled()
 				return
 
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var mm := event as InputEventMouseMotion
+		if mm.device == -1:
+			return
+		if _skip_next_mouse_motion:
+			_skip_next_mouse_motion = false
+			return
+		# Clamp single-frame pointer-warp spikes on X11 / Wayland / xwayland-satellite.
+		var rel := mm.relative.limit_length(85.0)
 		var mouse_sens := sensitivity * _camera_sensitivity_mult
-		_target_yaw -= mm.relative.x * mouse_sens
+		_target_yaw -= rel.x * mouse_sens
 		if allow_mouse_pitch:
 			_target_pitch = clampf(
-				_target_pitch - mm.relative.y * mouse_sens,
+				_target_pitch - rel.y * mouse_sens,
 				deg_to_rad(min_pitch_deg),
 				deg_to_rad(max_pitch_deg)
 			)
