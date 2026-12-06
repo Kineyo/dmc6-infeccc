@@ -182,6 +182,11 @@ jobs:
           set -euo pipefail
           SDK_PATH="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           echo "Using Android SDK at: $SDK_PATH"
+          LATEST_BT=$(ls -1d "$SDK_PATH"/build-tools/* 2>/dev/null | sort -V | tail -n 1 || true)
+          if [ -n "$LATEST_BT" ]; then
+            echo "$LATEST_BT" >> "$GITHUB_PATH"
+            echo "Added build-tools to PATH: $LATEST_BT"
+          fi
 
           KEYSTORE_PATH="$HOME/android_release.keystore"
           if [ -n "${ANDROID_KEYSTORE_BASE64}" ]; then
