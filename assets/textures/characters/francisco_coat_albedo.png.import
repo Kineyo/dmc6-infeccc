@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dccd27w25674x"
 path.s3tc="res://.godot/imported/francisco_coat_albedo.png-911011d236d0439d7cc50136f435d7be.s3tc.ctex"
+path.etc2="res://.godot/imported/francisco_coat_albedo.png-911011d236d0439d7cc50136f435d7be.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/characters/francisco_coat_albedo.png"
-dest_files=["res://.godot/imported/francisco_coat_albedo.png-911011d236d0439d7cc50136f435d7be.s3tc.ctex"]
+dest_files=["res://.godot/imported/francisco_coat_albedo.png-911011d236d0439d7cc50136f435d7be.s3tc.ctex", "res://.godot/imported/francisco_coat_albedo.png-911011d236d0439d7cc50136f435d7be.etc2.ctex"]
 
 [params]
 

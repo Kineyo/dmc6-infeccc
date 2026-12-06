@@ -45,6 +45,8 @@ func _populate_levels() -> void:
 			continue
 		var d: Dictionary = lvl
 		var btn := Button.new()
+		btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		btn.custom_minimum_size.y = 44
 		var completed := bool(d.get("completed", false))
 		var unlocked := bool(d.get("unlocked", false))
 		var lvl_name := str(d.get("name", "Nivel"))

@@ -22,6 +22,10 @@ var _body_inside: bool = false
 var _player_in_range: bool = false
 var _player_dist_sq: float = INF
 var _last_prompt_shown: String = ""
+var _anim_time: float = 0.0
+var _npc_visual: Node3D
+var _npc_head: Node3D
+var _base_visual_y: float = 0.0
 
 
 func _ready() -> void:
@@ -33,9 +37,18 @@ func _ready() -> void:
 	monitorable = true
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+	_anim_time = randf() * TAU
+	if interaction_type == InteractionType.DIALOGUE or interaction_type == InteractionType.PRIEST_CONVENT:
+		_npc_visual = get_parent().get_node_or_null("VisualMesh") as Node3D
+		if not _npc_visual:
+			_npc_visual = get_parent().find_child("*Model*", false, false) as Node3D
+		if _npc_visual:
+			_base_visual_y = _npc_visual.position.y
+			_npc_head = _npc_visual.find_child("head", true, false) as Node3D
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	_anim_time += delta
 	var player := get_tree().get_first_node_in_group("player") as Node3D
 	var in_distance := false
 	_player_dist_sq = INF
@@ -47,6 +60,14 @@ func _physics_process(_delta: float) -> void:
 
 	_player_in_range = _body_inside or in_distance
 	_refresh_hud_prompt()
+
+	if _npc_visual:
+		var breath := sin(_anim_time * 2.0)
+		_npc_visual.position.y = _base_visual_y + breath * 0.018
+		_npc_visual.rotation.z = sin(_anim_time * 1.1) * 0.025
+		if _npc_head:
+			_npc_head.rotation.y = sin(_anim_time * 0.85) * 0.14
+			_npc_head.rotation.x = breath * 0.04
 
 
 func _unhandled_input(event: InputEvent) -> void:

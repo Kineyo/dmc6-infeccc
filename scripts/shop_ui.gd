@@ -50,6 +50,8 @@ func _populate_shop() -> void:
 		var price := int(item.get("price", 0))
 		var item_id := str(item.get("id", ""))
 		var btn := Button.new()
+		btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		btn.custom_minimum_size.y = 44
 		var state := "Comprado" if purchased else "%d monedas" % price
 		btn.text = "[%s] %s — %s (%s)" % [str(item.get("type", "")), str(item.get("name", "")), str(item.get("description", "")), state]
 		btn.disabled = purchased or current_money < price

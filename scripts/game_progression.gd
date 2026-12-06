@@ -11,6 +11,8 @@ const SAVE_PATH: String = "user://mirror_savegame.dat"
 
 func _ready() -> void:
 	_ensure_input_map()
+	if FileAccess.file_exists(SAVE_PATH):
+		load_progress()
 
 
 func _ensure_input_map() -> void:
@@ -184,7 +186,7 @@ var quests: Array[Dictionary] = [
 		"title": "Cirios del Convento",
 		"giver": "Sacristán Tomás (Tablón)",
 		"description": "Purifica los altares profanados tras derrotar a Bael.",
-		"required_level": 2,
+		"required_level": 1,
 		"reward_money": 200,
 		"reward_buff": "Llama de Yamagh (+Ataque)",
 		"accepted": false,
@@ -220,7 +222,7 @@ var shop_catalog: Array[Dictionary] = [
 ]
 
 
-func reset_progress() -> void:
+func _init_default_state() -> void:
 	money = 150
 	talked_to_priest_intro = false
 	current_objective = "Habla con el Padre en el Convento del Pueblo."
@@ -235,6 +237,10 @@ func reset_progress() -> void:
 		q["completed"] = false
 	for item in shop_catalog:
 		item["purchased"] = false
+
+
+func reset_progress() -> void:
+	_init_default_state()
 	save_progress()
 	progression_updated.emit()
 
@@ -334,6 +340,7 @@ func accept_quest(quest_id: String) -> bool:
 	for q in quests:
 		if q["id"] == quest_id and not q["accepted"]:
 			q["accepted"] = true
+			_complete_eligible_quests()
 			save_progress()
 			quest_updated.emit(quest_id)
 			progression_updated.emit()
@@ -373,25 +380,38 @@ func save_progress() -> void:
 		file.store_var(data)
 
 
+func _assign_string_array(target: Array[String], raw_value: Variant) -> void:
+	if typeof(raw_value) != TYPE_ARRAY:
+		return
+	var filtered: Array[String] = []
+	for entry in raw_value:
+		if entry is String:
+			filtered.append(entry)
+	target.assign(filtered)
+
+
 func load_progress() -> void:
 	if not FileAccess.file_exists(SAVE_PATH):
 		return
 	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
-	if not file or file.get_len() == 0:
+	if not file or file.get_length() == 0:
 		return
 	var raw_data: Variant = file.get_var()
 	if typeof(raw_data) != TYPE_DICTIONARY:
 		return
 	var data: Dictionary = raw_data
+	_init_default_state()
 	money = int(data.get("money", 150))
 	talked_to_priest_intro = bool(data.get("talked_to_priest_intro", false))
 	current_objective = str(data.get("current_objective", current_objective))
-	if typeof(data.get("inventory_items")) == TYPE_ARRAY:
-		inventory_items.assign(data["inventory_items"])
-	if typeof(data.get("active_buffs")) == TYPE_ARRAY:
-		active_buffs.assign(data["active_buffs"])
+	_assign_string_array(inventory_items, data.get("inventory_items"))
+	_assign_string_array(active_buffs, data.get("active_buffs"))
 	if typeof(data.get("collected_lore")) == TYPE_ARRAY:
-		collected_lore.assign(data["collected_lore"])
+		var filtered_lore: Array[int] = []
+		for entry in data["collected_lore"]:
+			if entry is int:
+				filtered_lore.append(entry)
+		collected_lore.assign(filtered_lore)
 	if typeof(data.get("levels")) == TYPE_ARRAY:
 		var saved_levels: Array = data["levels"]
 		for i in range(mini(levels.size(), saved_levels.size())):

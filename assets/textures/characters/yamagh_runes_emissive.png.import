@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ts3abiio7pq0"
 path.s3tc="res://.godot/imported/yamagh_runes_emissive.png-d374bf2329a4a6feba318bf64a123fba.s3tc.ctex"
+path.etc2="res://.godot/imported/yamagh_runes_emissive.png-d374bf2329a4a6feba318bf64a123fba.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/characters/yamagh_runes_emissive.png"
-dest_files=["res://.godot/imported/yamagh_runes_emissive.png-d374bf2329a4a6feba318bf64a123fba.s3tc.ctex"]
+dest_files=["res://.godot/imported/yamagh_runes_emissive.png-d374bf2329a4a6feba318bf64a123fba.s3tc.ctex", "res://.godot/imported/yamagh_runes_emissive.png-d374bf2329a4a6feba318bf64a123fba.etc2.ctex"]
 
 [params]
 

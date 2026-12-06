@@ -4,7 +4,8 @@
 # Boots grounded cleanly at Z=0
 _boot_l = box(0.11, 0.22, 0.12) | bevel("top_rim", 0.02) | move(-0.13, -0.04, 0.06)
 _boot_r = box(0.11, 0.22, 0.12) | bevel("top_rim", 0.02) | move(0.13, -0.02, 0.06)
-boots = _boot_l | add(_boot_r) | mat("leather_dark", color=(0.08, 0.07, 0.07), roughness=0.85) | flat() | unwrap() | group("cultist/body")
+boot_l = _boot_l | mat("leather_dark", color=(0.08, 0.07, 0.07), roughness=0.85) | flat() | unwrap() | group("cultist/leg_l")
+boot_r = _boot_r | mat("leather_dark", color=(0.08, 0.07, 0.07), roughness=0.85) | flat() | unwrap() | group("cultist/leg_r")
 
 # Lower tattered robe (flared 8-sided skirt with angular gothic silhouette)
 robe_lower = loft([
@@ -42,11 +43,13 @@ _pauldron_r = sphere(0.11) | scale(1.0, 0.9, 1.1) | move(0.24, -0.02, 1.40)
 _pauldron_l = sphere(0.11) | scale(1.0, 0.9, 1.1) | move(-0.24, -0.02, 1.40)
 _sleeve_r = cone(0.085, 0.13, 0.44, segs=6) | rot(-45, 0, 14) | move(0.29, -0.18, 1.22)
 _sleeve_l = cone(0.085, 0.125, 0.42, segs=6) | rot(-32, 0, -16) | move(-0.28, -0.12, 1.23)
-cultist_sleeves = _pauldron_r | add(_pauldron_l) | add(_sleeve_r) | add(_sleeve_l) | mat("robe_charcoal", color=(0.11, 0.10, 0.13), roughness=0.92) | flat() | unwrap() | group("cultist/body")
+cultist_sleeve_r = _pauldron_r | add(_sleeve_r) | mat("robe_charcoal", color=(0.11, 0.10, 0.13), roughness=0.92) | flat() | unwrap() | group("cultist/arm_r")
+cultist_sleeve_l = _pauldron_l | add(_sleeve_l) | mat("robe_charcoal", color=(0.11, 0.10, 0.13), roughness=0.92) | flat() | unwrap() | group("cultist/arm_l")
 
 _hand_r = box(0.08, 0.09, 0.08) | rot(-15, 0, 10) | move(0.35, -0.33, 1.04)
 _hand_l = box(0.075, 0.09, 0.08) | rot(-10, 0, -15) | move(-0.33, -0.23, 1.06)
-cultist_hands = _hand_r | add(_hand_l) | mat("skin_pale", color=(0.48, 0.44, 0.41), roughness=0.78) | flat() | unwrap() | group("cultist/body")
+cultist_hand_r = _hand_r | mat("skin_pale", color=(0.48, 0.44, 0.41), roughness=0.78) | flat() | unwrap() | group("cultist/arm_r")
+cultist_hand_l = _hand_l | mat("skin_pale", color=(0.48, 0.44, 0.41), roughness=0.78) | flat() | unwrap() | group("cultist/arm_l")
 
 # 2. HEAD (cultist/head)
 # Open cowl hood: back/top overhang + side flaps framing a recessed dark face opening

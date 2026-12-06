@@ -49,6 +49,8 @@ func _populate_quests() -> void:
 		var q_id := str(q.get("id", ""))
 		var unlocked: bool = completed_levels + 1 >= req_level
 		var btn := Button.new()
+		btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		btn.custom_minimum_size.y = 44
 		var status := "Completado" if completed else ("Aceptado" if accepted else ("Disponible" if unlocked else "Requiere Nivel %d" % req_level))
 		btn.text = "%s (%s) — %s | Recompensa: %d monedas + %s" % [str(q.get("title", "")), str(q.get("giver", "")), status, int(q.get("reward_money", 0)), str(q.get("reward_buff", ""))]
 		btn.disabled = (not unlocked) or accepted or completed
